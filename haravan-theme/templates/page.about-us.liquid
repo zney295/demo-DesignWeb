@@ -1,0 +1,72 @@
+<h1 class="d-none">{{page.title}}</h1>
+<div class="layout-aboutus">
+  {%-if settings.pageabout_s_hero_show-%}
+  <section class="section section-hero">
+    <div class="box-media">
+      {%-if settings.pageabout_s_hero_type == 'video'-%}
+      <div class="box-video">
+        <video class="pc" autoplay="" loop="" muted="" playsinline="" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
+          <source src="{{settings.pageabout_s_hero_file}}" type="video/mp4">
+        </video>
+      </div>
+      {%-else-%}
+      <div class="box-image">
+        <img class="lazyload" data-src="{{settings.pageabout_s_hero_image}}"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+      {%-endif-%}
+    </div>
+    <div class="box-content">
+      <div class="inner">
+        <h2>{{settings.pageabout_s_hero_title}}</h2>
+        <div class="text">{{settings.pageabout_s_hero_text | newline_to_br}}</div>
+      </div>
+    </div>
+  </section>
+  {%-endif-%}
+  <div class="layout-wrapper">
+    {%-if settings.pageabout_s_intro_show-%}
+    <section class="section section-intro">
+      <div class="container-fluid">
+        <div class="box-wrapper">
+          <div class="coll">
+            <div class="box-banner">
+              <img src="{{settings.pageabout_s_intro_banner}}">
+            </div>
+          </div>
+          <div class="coll">
+            <div class="box-content">
+              <div class="inner">
+                <h2>{{settings.pageabout_s_intro_subtitle}} <span>{{settings.pageabout_s_intro_title}}</span></h2>
+                <div class="text">
+                  <div class="text-bottom">{{settings.pageabout_s_intro_text | newline_to_br}}</div>
+                  <div class="text-img"><img src="{{settings.pageabout_s_intro_imgtext}}"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    {%-endif-%}
+    {%-if settings.pageabout_s_intro2_show-%}
+    <section class="section section-counter">
+      <div class="container">
+        <div class="counter-listing">
+          {%-for i in (1..4)-%}
+            {%-capture show-%}pageabout_s_intro2_show{{i}}{%-endcapture-%}
+            {%-capture number-%}pageabout_s_intro2_number{{i}}{%-endcapture-%}
+            {%-capture text-%}pageabout_s_intro2_text{{i}}{%-endcapture-%}
+            {%-if settings[show]-%}
+            <div class="counter-item">
+              <div class="counter--number"><span class="counter" data-counter="{{settings[number]}}">{{settings[number]}}</span></div>
+              <div class="counter-content">{{settings[text]}}</div>
+            </div>
+            {%-endif-%}
+          {%-endfor-%}
+        </div>
+      </div>
+    </section>
+    {%-endif-%}
+  </div>
+</div>

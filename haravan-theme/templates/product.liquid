@@ -1,0 +1,284 @@
+{%- assign main_product = product -%} {%- assign sale = 0 -%}
+{% if product.compare_at_price > product.price %}{%- assign sale = product.compare_at_price | minus: product.price | divided_by: product.compare_at_price | times: 100 | ceil -%}{% endif %}
+
+{%- assign tabs = product.metafields.hrvptabs.tabs -%} {%- assign check_pro_tab = false -%}
+{%- if tabs -%}	{%- assign check_pro_tab = true -%}	{%- assign tabList = tabs | append: '' | split: '@@###@@' -%} {%- endif -%}
+{% if check_pro_tab %}
+<!-- TAB 0-->{% assign tab0 = tabList[0] %} {% assign tab0Title = tab0 | split: '@@##@@' | first %} {% assign tab0Content = tab0 | split: '@@##@@' | last %}
+<!-- TAB 1-->{% assign tab1 = tabList[1] %} {% assign tab1Title = tab1 | split: '@@##@@' | first %} {% assign tab1Content = tab1 | split: '@@##@@' | last %}
+<!-- TAB 2-->{% assign tab2 = tabList[2] %} {% assign tab2Title = tab2 | split: '@@##@@' | first %} {% assign tab2Content = tab2 | split: '@@##@@' | last %}
+<!-- TAB 3-->{% assign tab3 = tabList[3] %} {% assign tab3Title = tab3 | split: '@@##@@' | first %} {% assign tab3Content = tab3 | split: '@@##@@' | last %}
+<!-- TAB 4-->{% assign tab4 = tabList[4] %} {% assign tab4Title = tab4 | split: '@@##@@' | first %} {% assign tab4Content = tab4 | split: '@@##@@' | last %}
+{% endif %}
+
+<div class="productdetail-layout" id="productdetail-page">
+  <div class="productdetail-inner">
+    <div class="breadcrumb-wrapper"><div class="container-fluid">{%include 'breadcrumb'%}</div></div>
+    <div class="productdetail-wrapper">
+      <div class="productdetail-head">
+        <div class="productdetail-block">
+          <div class="container-fluid">
+            <div class="productdetail-main">
+              <div class="productdetail-media">
+                {%- if product.images.size > 0 -%}
+                <div class="gallery-container">
+                  <div class="swiper gallery-main">
+                    <div class="swiper-wrapper">
+                      {%- for thumb in product.images -%}
+                      <div class="swiper-slide" id="gallery-scroll-{{forloop.index}}">
+                        <div class="product-gallery boxlazy-img" data-image="{{ thumb.src | product_img_url : 'master' }}">  
+                          <div class="boxlazy-img--insert lazy-img--prod">
+                            <a class="boxlazy-img--aspect" data-fancybox="gallery" href="{{ thumb.src | product_img_url : 'master' }}">	
+                              <img src="{{ thumb.src | product_img_url : 'master' }}" alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}">
+                            </a>		
+                          </div>
+                        </div>
+                      </div>	
+                      {%- endfor -%}
+                    </div>
+                    <div class="swiper-control d-none">
+                      <div class="swiper-button swiper-prev"><svg width="43" height="92" viewBox="0 0 43 92" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="mask0_314_1190" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="43" height="92"><path d="M0 0H43V92H0V0Z" fill="white"/></mask><g mask="url(#mask0_314_1190)"><mask id="mask1_314_1190" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-10" y="-29" width="52" height="151"><path d="M41.8674 -28.2175L41.8674 121.04H-9.62298L-9.62298 -28.2175L41.8674 -28.2175Z" fill="white"/></mask><g mask="url(#mask1_314_1190)"><path d="M-9.62307 121.04L-9.62307 -28.2176H-0.185261V-0.882309C-0.185837 2.94913 1.23973 6.6562 3.83719 9.57774C6.43465 12.4993 10.0351 14.4453 13.9964 15.0688C21.7776 16.2976 28.8488 20.1229 33.9502 25.8631C39.0516 31.6033 41.8518 38.8856 41.8518 46.4123C41.8518 53.939 39.0516 61.2213 33.9502 66.9615C28.8488 72.7017 21.7776 76.527 13.9964 77.7558C10.035 78.3792 6.43451 80.3252 3.83703 83.2467C1.23954 86.1683 -0.185974 89.8755 -0.185261 93.7069V121.042L-9.62307 121.04Z" fill="white" fill-opacity="0.5"/></g></g><path d="M30 46.5C30 46.7845 29.9111 47.0156 29.7333 47.1933C29.5556 47.3711 29.3244 47.46 29.04 47.46H17.4133L21.68 51.8333C21.8933 51.9756 22 52.1889 22 52.4733C22 52.7578 21.9111 53.0067 21.7333 53.22C21.5556 53.4333 21.3244 53.54 21.04 53.54C20.7556 53.54 20.5067 53.4333 20.2933 53.22L14.32 47.2467C14.1067 47.0333 14 46.7845 14 46.5C14 46.2156 14.1067 45.9667 14.32 45.7533L20.2933 39.78C20.5778 39.4956 20.8978 39.4067 21.2533 39.5133C21.6089 39.62 21.84 39.8689 21.9467 40.26C22.0533 40.6511 21.9644 40.9533 21.68 41.1667L17.4133 45.54H29.04C29.3244 45.54 29.5556 45.6289 29.7333 45.8067C29.9111 45.9845 30 46.2156 30 46.5Z" fill="currentColor" fill-opacity="0.5"/></svg></div>
+                      <div class="swiper-button swiper-next"><svg width="43" height="92" viewBox="0 0 43 92" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="mask0_314_1202" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="43" height="92"><path d="M43 0H0V92H43V0Z" fill="white"/></mask><g mask="url(#mask0_314_1202)"><mask id="mask1_314_1202" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="1" y="-29" width="52" height="151"><path d="M1.13257 -28.2175L1.13257 121.04H52.623L52.623 -28.2175L1.13257 -28.2175Z" fill="white"/></mask><g mask="url(#mask1_314_1202)"><path d="M52.6231 121.04L52.6231 -28.2176H43.1853V-0.882309C43.1858 2.94913 41.7603 6.6562 39.1628 9.57774C36.5653 12.4993 32.9649 14.4453 29.0036 15.0688C21.2224 16.2976 14.1512 20.1229 9.04978 25.8631C3.94837 31.6033 1.14819 38.8856 1.14819 46.4123C1.14819 53.939 3.94837 61.2213 9.04978 66.9615C14.1512 72.7017 21.2224 76.527 29.0036 77.7558C32.965 78.3792 36.5655 80.3252 39.163 83.2467C41.7605 86.1683 43.186 89.8755 43.1853 93.7069V121.042L52.6231 121.04Z" fill="white" fill-opacity="0.5"/></g></g><path d="M13 46.5C13 46.7845 13.0889 47.0156 13.2667 47.1933C13.4444 47.3711 13.6756 47.46 13.96 47.46H25.5867L21.32 51.8333C21.1067 51.9756 21 52.1889 21 52.4733C21 52.7578 21.0889 53.0067 21.2667 53.22C21.4444 53.4333 21.6756 53.54 21.96 53.54C22.2444 53.54 22.4933 53.4333 22.7067 53.22L28.68 47.2467C28.8933 47.0333 29 46.7845 29 46.5C29 46.2156 28.8933 45.9667 28.68 45.7533L22.7067 39.78C22.4222 39.4956 22.1022 39.4067 21.7467 39.5133C21.3911 39.62 21.16 39.8689 21.0533 40.26C20.9467 40.6511 21.0356 40.9533 21.32 41.1667L25.5867 45.54H13.96C13.6756 45.54 13.4444 45.6289 13.2667 45.8067C13.0889 45.9845 13 46.2156 13 46.5Z" fill="currentColor" fill-opacity="0.5"/></svg></div>
+                    </div>
+                  </div>
+                  <div class="swiper gallery-thumbs" data-size="{{product.images.size}}">
+                    <div class="swiper-wrapper">
+                      {%- for thumb in product.images -%}
+                      <div class="swiper-slide" data-spy="scroll" data-id="#gallery-scroll-{{forloop.index}}">
+                        <div class="product-thumb boxlazy-img" data-image="{{ thumb.src | product_img_url : 'compact' }}">
+                          <div class="boxlazy-img--insert lazy-img--prod">
+                            <div class="boxlazy-img--aspect">
+                              <img src="{{ thumb.src | product_img_url : 'compact' }}" alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}">
+                            </div>
+                          </div>
+                        </div>	
+                      </div>
+                      {%- endfor -%}
+                    </div>
+                  </div>             
+                </div>
+                {% else %}
+                <div class="wrapbox-image no-gallery">
+                  <div class="product-gallery">
+                    <img src="{%if product.images.size > 0%}{{ product.featured_image.src | product_img_url: 'master' }}{%else%}https://cdn.hstatic.net/files/200001179192/file/no-image.jpg{%endif%}" alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}"/>
+                  </div>			
+                </div>
+                {%endif%}
+              </div>
+              <div class="productdetail-info">
+                <div class="prd-info--heading">
+                  <h1 class="prd-info--title">{{product.title}}</h1>
+                  <div class="prd-info--prices">
+  									<div class="prd-price" id="prd-price">
+  										<span class="price" itemprop="price" content="{{ product.price | divided_by: 100 }}"></span>
+                      <span class="price-compare d-none"><del></del><span class="price-percent"></span></span>
+  									</div>
+  								</div>
+                </div>
+                <div class="prd-info--variants" id="prd-variants">
+  								<input type="hidden" id="product-select" value="" data-sku="" />
+  								<div class="select-swatch prd-options">
+  									<div id="variant-swatch-1" class="swatch swatch-color">
+  										<div class="swatch-header color"><span class="title"><span>Màu sắc: </span> <span></span></span></div>
+  										<div class="select-swap select-swap--color" data-option="option1" data-index="1">
+  											{%-for i in (1..4)-%}
+  											<div class="swatch-element no-img--loading"><label class="aspect-ratio"></label></div>
+  											{%-endfor-%}
+  										</div>
+  									</div>
+  									<div id="variant-swatch-2" class="swatch swatch-size">
+  										<div class="swatch-header size">
+  											<span class="title"><span>Chọn size</span></span>
+  											{%-if settings.size_guide_show-%}
+                          {%-if tab1Title -%}
+    											<a href="#" class="btn-sizeguide">{{tab1Title}}</a>
+                          {%-endif-%}
+                        {%-endif-%}
+  										</div>
+  										<div class="select-swap select-swap--size " data-option="option2" data-index="2">
+  											{%-for i in (1..6)-%}
+  											<div class="swatch-element no-img--loading"><label class="aspect-ratio"></label></div>
+  											{%-endfor-%}
+  										</div>
+  									</div>
+  								</div>
+  								<div class="prd-variant-selector-error d-none"><span></span></div>
+  							</div>
+  							<div class="prd-info--actions">
+  								<div class="prd-quantity">
+  									<span>QUANTITY</span>
+  									<div class="prd-quantity--wrapper">
+  										<button type="button" class="qty-btn btn-minus" aria-label="-" onclick="WEBDS.Helper.minusQuantity(this)"><img src="{{ 'pd-minus.svg' | asset_url }}" width="40" height="45" alt=""></button>
+  										<input class="input-quantity" name="quantity" type="text" value="1" max=""/>
+  										<button type="button" class="qty-btn btn-plus" aria-label="+" onclick="WEBDS.Helper.plusQuantity(this)"><img src="{{ 'pd-plus.svg' | asset_url }}" width="42" height="45" alt=""></button>
+  									</div>
+  								</div>
+  								<div class="prd-controls">
+                    {% comment %}
+  									<button type="button" id="btn-buynow" class="btn buy-now has-svg outline-2"> 
+                      <span>MUA HÀNG</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185H0C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg>
+                    </button>
+                    {% endcomment %}
+                    <button type="button" id="btn-addtocart" class="btn add-cart has-svg btn-second"> 
+                      <span class="text">ADD TO CART</span>
+                      <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g clip-path="url(#clip0_21303_1672)"><path d="M5.25 18.0005C6.07842 18.0005 6.74999 17.3289 6.74999 16.5005C6.74999 15.6721 6.07842 15.0005 5.25 15.0005C4.42157 15.0005 3.75 15.6721 3.75 16.5005C3.75 17.3289 4.42157 18.0005 5.25 18.0005Z" fill="currentColor"/><path d="M12.75 18.0005C13.5784 18.0005 14.25 17.3289 14.25 16.5005C14.25 15.6721 13.5784 15.0005 12.75 15.0005C11.9216 15.0005 11.25 15.6721 11.25 16.5005C11.25 17.3289 11.9216 18.0005 12.75 18.0005Z" fill="currentColor"/><path d="M14.8125 9.8715C14.7037 10.2676 14.4679 10.6171 14.1412 10.8661C13.8145 11.1152 13.415 11.25 13.0042 11.25H5.41275C5.35143 11.2495 5.29249 11.2262 5.24742 11.1846C5.20236 11.143 5.1744 11.0861 5.169 11.025L4.527 6H7.875C8.17337 6 8.45952 5.88147 8.6705 5.6705C8.88147 5.45952 9 5.17337 9 4.875C9 4.57663 8.88147 4.29048 8.6705 4.0795C8.45952 3.86853 8.17337 3.75 7.875 3.75H4.23975L4.04325 2.20425C3.97195 1.59707 3.68023 1.03719 3.22345 0.630869C2.76666 0.224545 2.1766 5.47516e-05 1.56525 0L1.125 0C0.826631 0 0.540483 0.118526 0.329505 0.329505C0.118526 0.540483 0 0.826631 0 1.125C0 1.42337 0.118526 1.70952 0.329505 1.9205C0.540483 2.13147 0.826631 2.25 1.125 2.25H1.56525C1.62657 2.25051 1.68551 2.27383 1.73058 2.31543C1.77564 2.35703 1.8036 2.41391 1.809 2.475L2.934 11.295C3.00514 11.9024 3.2969 12.4626 3.75386 12.8691C4.21082 13.2756 4.80115 13.5001 5.41275 13.5H13.0042C13.9073 13.4995 14.7852 13.2026 15.5033 12.655C16.2213 12.1074 16.7399 11.3392 16.9792 10.4685L16.9912 10.4235C17.0371 10.2568 17.044 10.0817 17.0112 9.91189C16.9784 9.74209 16.907 9.58212 16.8024 9.44442C16.6977 9.30672 16.5628 9.19499 16.408 9.11791C16.2532 9.04084 16.0827 9.00049 15.9097 9C15.6636 8.99995 15.4243 9.08061 15.2284 9.22963C15.0325 9.37864 14.8909 9.58779 14.8252 9.825L14.8125 9.8715Z" fill="currentColor"/><path d="M16.875 2.25H15.75V1.125C15.75 0.826631 15.6315 0.540483 15.4205 0.329505C15.2095 0.118526 14.9234 0 14.625 0C14.3266 0 14.0405 0.118526 13.8295 0.329505C13.6185 0.540483 13.5 0.826631 13.5 1.125V2.25H12.375C12.0766 2.25 11.7905 2.36853 11.5795 2.5795C11.3685 2.79048 11.25 3.07663 11.25 3.375C11.25 3.67337 11.3685 3.95952 11.5795 4.1705C11.7905 4.38147 12.0766 4.5 12.375 4.5H13.5V5.625C13.5 5.92337 13.6185 6.20952 13.8295 6.4205C14.0405 6.63147 14.3266 6.75 14.625 6.75C14.9234 6.75 15.2095 6.63147 15.4205 6.4205C15.6315 6.20952 15.75 5.92337 15.75 5.625V4.5H16.875C17.1734 4.5 17.4595 4.38147 17.6705 4.1705C17.8815 3.95952 18 3.67337 18 3.375C18 3.07663 17.8815 2.79048 17.6705 2.5795C17.4595 2.36853 17.1734 2.25 16.875 2.25Z" fill="currentColor"/></g><defs><clipPath id="clip0_21303_1672"><rect width="18" height="18" fill="white"/></clipPath></defs></svg></span>
+                    </button>
+  								</div>
+  							</div>
+            <div class="productdetail-tab">
+              <div class="tabnav">
+                <div class="tabnav-listing">
+                  <a href="#tab-content-1" class="item active"><span>{{settings.product_tab1_title}}</span></a>
+                  {%-if tab0 -%}
+                  <a href="#tab-content-2" class="item"><span>{{tab0Title}}</span> </a>
+                  {%-endif-%}
+                  {%-if tab1 -%}
+                  <a href="#tab-content-3" class="item"><span>{{tab1Title}}</span> </a>
+                  {%-endif-%}
+                  {%-if settings.product_tab4_show-%}
+                  <a href="#tab-content-4" class="item"><span>{{settings.product_tab4_title}}</span></a>
+                  {%-endif-%}
+                </div>
+              </div>
+              <div class="tabcontents">
+                <div id="tab-content-1" class="tabpand fade in active show">
+                  <div class="productdetail-desc">				
+                    <div class="description-content">
+                      {%-assign checkDescript = product.description | strip_html-%}
+                      {%-assign content = product.description | split : '<hr>'-%}
+  
+                      {%-if checkDescript != ''-%}
+                      {%-if product.description contains '<hr>'-%}
+                      {%-assign desc0 = content[0]-%}
+                      {%-assign desc1 = content[1]-%}
+                      {%-else-%}
+                      {%-assign desc0 =  product.description-%}
+                      {%-assign desc1 = 'Chưa có video đánh giá dành cho sản phẩm này'-%}
+                      {%-endif-%}
+                      {%-else-%}
+                      {%-assign desc0 = 'Chưa có mô tả cho sản phẩm này'-%}
+                      {%-assign desc1 = 'Chưa có video đánh giá dành cho sản phẩm này'-%}
+                      {%-endif-%}
+  
+                      <div class="description-productdetail detail--content detail--expandable"  itemprop="description">
+                        <div class="expandable--inner content-style-list" id="expandable-toggle">	{{ desc0 }} </div>
+                        <div class="expandable--trigger "><button class="btn btn-toggle "><span>Xem thêm</span></button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {%-if tab0 -%}
+                <div id="tab-content-2" class="tabpand fade in">
+                  <div class="productdetail-desc">				
+                    <div class="description-content">
+                      <div class="description-productdetail detail--content detail--expandable">
+                        <div class="expandable--inner">{{ tab0Content }} </div>
+                        <div class="expandable--trigger "><button class="btn btn-toggle "><span>Xem thêm</span></button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {%-endif-%}
+                {%-if tab1 -%}
+                <div id="tab-content-3" class="tabpand fade in">
+                  <div class="productdetail-desc">				
+                    <div class="description-content">
+                      <div class="description-productdetail detail--content detail--expandable">
+                        <div class="expandable--inner">{{ tab1Content }} </div>
+                        <div class="expandable--trigger "><button class="btn btn-toggle "><span>Xem thêm</span></button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {%-endif-%}
+                {%-if settings.product_tab4_show-%}
+                <div id="tab-content-4" class="tabpand fade in">
+                  <div class="productdetail-desc">				
+                    <div class="description-content">
+                      <div class="description-productdetail detail--content detail--expandable">
+                        <div class="expandable--inner">{{ pages[settings.product_tab4_page].content }} </div>
+                        <div class="expandable--trigger "><button class="btn btn-toggle "><span>Xem thêm</span></button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {%-endif-%}
+              </div>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="productdetail-body">
+        {%-if settings.product_related_show-%}
+        <section class="section section-collection section-similar swiper-style swiper-loop d-none" id="collection-slider-ppd">
+        	<div class="container-fluid">
+        		<div class="s-wrapper">
+              <div class="s-heading"><div class="title"><h2>{{settings.product_related_subtitle}} <span>{{settings.product_related_title}}</span></h2></div></div>
+        			<div class="s-content">
+                <div class="s-slider--main">
+          				<div class="swiper">
+          			 		<div class="products-slide swiper-wrapper" data-view="4">	
+          						{%-for i in (1..8)-%}
+          						<div class="swiper-slide">
+          							<div class="product-loop product-loading {{forloop.index}}">
+          								{%-include 'product-loop-loading'-%}
+          							</div>
+          						</div>
+          						{%-endfor-%}
+          					</div>
+          				</div>
+                  <div class="swiper-navcontrol d-none">
+                    <div class="swiper-button swiper-prev glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M21.6994 14.2285L15.3275 19.6886C15.2249 19.7766 15.1425 19.8858 15.086 20.0086C15.0295 20.1315 15.0003 20.2651 15.0003 20.4003C15.0003 20.5355 15.0295 20.6692 15.086 20.792C15.1425 20.9149 15.2249 21.024 15.3275 21.112L21.6994 26.5722C22.3076 27.0933 23.2471 26.6613 23.2471 25.8605L23.2471 14.9386C23.2471 14.1378 22.3076 13.7058 21.6994 14.2285Z" fill="#333333"/></svg></span></div>
+                    <div class="swiper-button swiper-next glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M18.5477 26.5711L24.9195 21.111C25.0222 21.0229 25.1046 20.9138 25.1611 20.7909C25.2176 20.6681 25.2468 20.5344 25.2468 20.3992C25.2468 20.264 25.2176 20.1304 25.1611 20.0076C25.1046 19.8847 25.0222 19.7755 24.9195 19.6875L18.5477 14.2274C17.9395 13.7063 17 14.1383 17 14.9391L17 25.861C17 26.6617 17.9395 27.0938 18.5477 26.5711Z" fill="#333333"/></svg></span></div>
+                  </div>
+                </div>
+        			</div>              
+        		</div>
+        	</div>
+        </section>
+        {%-endif-%}
+      </div>
+    </div>
+  </div>
+</div>
+{%-assign data_media = '' -%}
+{%-for image in product.images-%}
+  {%- capture media -%}
+    {
+      "alt": "{{image.alt}}",
+      "src": "{{image.src}}"
+    }
+  {%- endcapture -%}
+  {%- assign data_media = data_media | append: ',' | append: media -%}
+{%-endfor-%}
+
+<script>
+	var productInfo = window.productDetail.data;
+  var productMedia = [{{ data_media | remove_first: ',' }}];
+  var icon_color = productMedia.filter(img => img.alt.indexOf('Color ') > -1);
+	let spreadSheet = '{{settings.size_guide_data}}';
+	{%unless settings.use_size_guide_default-%}
+		{%for tag in product.tags-%}
+			{%if tag contains "size_guide_sheet"-%}
+				spreadSheet = '{{settings[tag]}}';
+				{%break-%}
+			{%endif-%}
+		{%endfor-%}
+	{%endunless-%} 
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+

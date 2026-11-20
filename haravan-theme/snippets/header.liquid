@@ -1,0 +1,61 @@
+<header class="main-header">
+  <div class="main-header--inner">
+		<div class="container-fluid">
+			<div class="main-header--grid">
+				<div class="main-header--left">
+					<div class="main-header--icon h-menu">
+						<a href="#" data-id="js-click-menumobile" aria-label="Menu">
+							<span class="icon">{%- assign icon = 'burger' -%}{%- include 'icon-mc' -%}</span>
+							<span class="text">MENU</span>
+						</a>
+					</div>
+				</div>
+				<div class="main-header--logo" itemscope="" itemtype="http://schema.org/Organization">
+					<a href="{{shop.url}}" itemprop="url"><img itemprop="logo" src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" width="170" height="60"/></a>
+					{% if template == 'index' %}<h1 style="display:none">{{ shop.name }}</h1>{% endif %}
+				</div>
+				<div class="main-header--action">
+					<div class="main-header--action-list">
+						<div class="main-header--icon h-search">
+							<a href="#" data-id="js-click-search" aria-label="Search">
+								<span class="icon">{%- assign icon = 'search' -%}{%- include 'icon-mc' -%}</span>
+							</a>
+						</div>
+						<div class="main-header--icon h-account">
+							<a href="{%if customer%}/account{%else%}/account/login{%endif%}">
+								<span class="text">{%if customer%}ACCOUNT{%else%}SIGN IN{%endif%}</span>
+							</a>
+						</div>
+						<div class="main-header--icon h-wishlist">
+							<a href="/pages/danh-sach-yeu-thich" aria-label="Favourites">
+								<span class="icon">{%- assign icon = 'favorite' -%}{%- include 'icon-mc' -%}</span>
+							</a>
+						</div>
+						<div class="main-header--icon h-cart">
+							<a href="#" data-id="js-click-h-cart" aria-label="Cart">
+								<span class="icon"><img class="icon-bag" src="{{ 'icon-bag.png' | asset_url }}" width="24" height="24" alt="" decoding="async"></span>
+								<span class="count{% if cart.item_count == 0 %} is-empty{% endif %}">
+									<svg class="count-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 15" width="16" height="15" aria-hidden="true" focusable="false"><path d="M11.666 0C10.915 0.012 10.181 0.221 9.537 0.608C8.893 0.994 8.363 1.543 8 2.2C7.636 1.543 7.105 0.994 6.461 0.608C5.818 0.221 5.083 0.012 4.333 0C3.136 0.052 2.008 0.576 1.197 1.456C0.385 2.337-.046 3.503 0 4.7C0 7.731 3.19 11.042 5.866 13.287C6.463 13.789 7.219 14.064 8 14.064C8.78 14.064 9.535 13.789 10.133 13.287C12.809 11.042 16 7.731 16 4.7C16.045 3.503 15.614 2.337 14.802 1.456C13.99 0.576 12.863 0.052 11.666 0Z"/></svg>
+									<span class="count-text">{{cart.item_count}}</span>
+								</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+  </div>
+	<div class="header-search">
+		<div class="header-search--bar wpo-wrapper-search">
+			<form action="/search" class="searchform ultimate-search header-search--form">
+				<input type="hidden" name="type" value="product" />
+				<input required id="inputSearchAuto" class="input-search" name="q" maxlength="40" autocomplete="off" type="text" placeholder="Type here" aria-label="Search">
+				<button type="submit" class="btn-search" id="search-header-btn" aria-label="button search">{%- assign icon = 'search-sm' -%}{%- include 'icon-mc' -%}</button>
+			</form>
+			<div id="ajaxSearchResults" class="smart-search-wrapper ajaxSearchResults" style="display: none">
+				<div class="resultsContent"></div>
+			</div>
+		</div>
+	</div>
+	<div class="header-search--overlay js-close-search"></div>
+</header>

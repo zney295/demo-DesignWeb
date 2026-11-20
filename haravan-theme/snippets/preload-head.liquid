@@ -1,0 +1,57 @@
+<!----- Preload Font ----->
+<link rel="preconnect" href="https://product.hstatic.net" />
+<link rel="preconnect" href="https://theme.hstatic.net" />
+<link rel="preconnect" href="https://file.hstatic.net" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Eczar:wght@400..800&family=Inter:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<!----- Preload IMG // ----->
+{%-if template contains 'collection'%}
+	{%-if collection.image != blank-%}
+	<link rel="preload" href="{{ collection.image.src }}" as="image" media="(max-width: 992px)">
+	{%- endif -%}
+{%- endif -%}
+
+<!----- Preload CSS ----->
+<link rel="preload stylesheet" href="{{ 'libs.css' | asset_url }}" as="style">
+<link rel="preload stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" as="style"/>
+<link rel="preload stylesheet" href="https://cdn.plyr.io/3.8.3/plyr.css">
+<link rel="preload stylesheet" href="{{ 'jquery-ui.css' | asset_url }}" as="style">
+<link rel="preload stylesheet" href="{{ 'general.scss.css' | asset_url }}" as="style">
+<link rel="preload stylesheet" href="{{ 'swatch-color.css' | asset_url }}" as="style">
+{%-if template contains 'index' or template contains 'collection' or template contains 'product' or template contains 'cart'-%}  
+<link rel="preload stylesheet" href="{{ 'main.scss.css' | asset_url }}" as="style">
+{%- endif -%}
+{%-if template contains 'page' or template contains 'article' or template contains 'blog' or template contains 'search'-%}  
+<link rel="preload stylesheet" href="{{ 'pages.scss.css' | asset_url }}" as="style">
+{%- endif -%}
+{%-if template contains 'page.ldp'-%} 
+<link rel="preload stylesheet" href="{{ 'ldps.scss.css' | asset_url }}" as="style">
+{%- endif -%}
+{%-if template contains 'customers' -%} 
+<link rel="preload stylesheet" href="{{ 'customers.scss.css' | asset_url }}" as="style">
+{%- endif -%}
+
+
+<!----- Preload JS ----->
+<link rel="preload" type="text/javascript" as="script" href="{{ 'jquery.min.js' | asset_url }}">
+<link rel="preload" type="text/javascript" as="script" href="{{ 'libs.js' | asset_url }}">
+<link rel="preload" type="text/javascript" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js">
+<link rel="preload" type="text/javascript" as="script" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js">
+<link rel="preload" type="text/javascript" as="script" href="https://cdn.plyr.io/3.8.3/plyr.js">
+<link rel="preload" type="text/javascript" as="script" href="{{ 'general.js' | asset_url }}" fetchpriority="high">
+<link rel="preload" type="text/javascript" as="script" href="{{ 'main.js' | asset_url }}" fetchpriority="low"> 
+{%-if template contains 'page.ldp'-%} 
+<link rel="preload" type="text/javascript" as="script" href="{{ 'ldps.js' | asset_url }}" fetchpriority="low"> 
+{%- endif -%}
+
+
+
+
+
+
+
+
+
+

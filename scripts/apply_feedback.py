@@ -59,7 +59,7 @@ target.write_text(coming, encoding='utf-8')
 # mistakenly added image banner. Place it immediately before the real footer.
 count = 0
 for path in DIST.rglob('*.html'):
-    if '__editor' in path.parts or 'page-2' in path.parts:
+    if any(part in path.parts for part in ('__editor', 'page-2', 'cart', 'checkout')):
         continue
     text = path.read_text(encoding='utf-8')
     text = remove_block(text, 'div', 'banner-thanks')
@@ -79,8 +79,6 @@ for path in DIST.rglob('*.html'):
     text = re.sub(r'(</footer>)[\t \r\n]*', r'\1\n', text)
     text = text.replace('<footer', banner + '\n<footer', 1)
     text = text.replace('</footer>', '</footer>\n</section>', 1)
-    if 'checkout' in path.parts:
-        text = text.replace('<header>', '<header class="checkout-header">')
     path.write_text(text, encoding='utf-8')
     count += 1
 print(f'Applied Canva feedback; one pinned photo scene on {count} storefront pages.')

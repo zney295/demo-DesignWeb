@@ -1,0 +1,89 @@
+{%- if settings.region_popup_show -%}
+{%- assign rp_intl_url = settings.region_popup_intl_url | strip -%}
+{%- assign rp_more_url = settings.region_popup_more_url | strip -%}
+<div class="popup-region" id="popup-region" hidden>
+	<div class="popup-region--overlay js-popup-region-close"></div>
+	<div class="popup-region--dialog" role="dialog" aria-modal="true" aria-labelledby="popup-region-title">
+		<div class="popup-region--top">
+			<span class="popup-region--globe">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+					<g clip-path="url(#clip0_3002_1494)">
+					  <path d="M12 0C9.62663 0 7.30655 0.703788 5.33316 2.02236C3.35977 3.34094 1.8217 5.21509 0.913451 7.4078C0.00519943 9.60051 -0.232441 12.0133 0.230582 14.3411C0.693605 16.6689 1.83649 18.8071 3.51472 20.4853C5.19295 22.1635 7.33115 23.3064 9.65892 23.7694C11.9867 24.2324 14.3995 23.9948 16.5922 23.0866C18.7849 22.1783 20.6591 20.6402 21.9776 18.6668C23.2962 16.6935 24 14.3734 24 12C23.9966 8.81846 22.7312 5.76821 20.4815 3.51852C18.2318 1.26883 15.1815 0.00344108 12 0V0ZM20.647 7H17.426C16.705 5.32899 15.7556 3.76609 14.605 2.356C17.1515 3.04893 19.3223 4.71747 20.647 7ZM16.5 12C16.4918 13.0181 16.3314 14.0293 16.024 15H7.97601C7.66866 14.0293 7.50821 13.0181 7.50001 12C7.50821 10.9819 7.66866 9.97068 7.97601 9H16.024C16.3314 9.97068 16.4918 10.9819 16.5 12ZM8.77801 17H15.222C14.3732 18.6757 13.2882 20.2208 12 21.588C10.7114 20.2212 9.62625 18.676 8.77801 17ZM8.77801 7C9.62677 5.32427 10.7119 3.77916 12 2.412C13.2886 3.77877 14.3738 5.32396 15.222 7H8.77801ZM9.40001 2.356C8.24767 3.76578 7.29659 5.3287 6.57401 7H3.35301C4.67886 4.71643 6.85166 3.04775 9.40001 2.356ZM2.46101 9H5.90001C5.64076 9.97915 5.50636 10.9871 5.50001 12C5.50636 13.0129 5.64076 14.0209 5.90001 15H2.46101C1.84635 13.0472 1.84635 10.9528 2.46101 9ZM3.35301 17H6.57401C7.29659 18.6713 8.24767 20.2342 9.40001 21.644C6.85166 20.9522 4.67886 19.2836 3.35301 17ZM14.605 21.644C15.7556 20.2339 16.705 18.671 17.426 17H20.647C19.3223 19.2825 17.1515 20.9511 14.605 21.644ZM21.539 15H18.1C18.3592 14.0209 18.4936 13.0129 18.5 12C18.4936 10.9871 18.3592 9.97915 18.1 9H21.537C22.1517 10.9528 22.1517 13.0472 21.537 15H21.539Z" fill="#4C4C4C"/>
+					</g>
+					<defs>
+					  <clipPath id="clip0_3002_1494">
+						<rect width="24" height="24" fill="white"/>
+					  </clipPath>
+					</defs>
+				</svg>
+			</span>
+			<button type="button" class="popup-region--close js-popup-region-close" aria-label="Đóng">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+					<path d="M17.9999 5.99982C17.8124 5.81235 17.5581 5.70703 17.2929 5.70703C17.0278 5.70703 16.7735 5.81235 16.5859 5.99982L11.9999 10.5858L7.41394 5.99982C7.22641 5.81235 6.9721 5.70703 6.70694 5.70703C6.44178 5.70703 6.18747 5.81235 5.99994 5.99982C5.81247 6.18735 5.70715 6.44165 5.70715 6.70682C5.70715 6.97198 5.81247 7.22629 5.99994 7.41382L10.5859 11.9998L5.99994 16.5858C5.81247 16.7733 5.70715 17.0277 5.70715 17.2928C5.70715 17.558 5.81247 17.8123 5.99994 17.9998C6.18747 18.1873 6.44178 18.2926 6.70694 18.2926C6.9721 18.2926 7.22641 18.1873 7.41394 17.9998L11.9999 13.4138L16.5859 17.9998C16.7735 18.1873 17.0278 18.2926 17.2929 18.2926C17.5581 18.2926 17.8124 18.1873 17.9999 17.9998C18.1874 17.8123 18.2927 17.558 18.2927 17.2928C18.2927 17.0277 18.1874 16.7733 17.9999 16.5858L13.4139 11.9998L17.9999 7.41382C18.1874 7.22629 18.2927 6.97198 18.2927 6.70682C18.2927 6.44165 18.1874 6.18735 17.9999 5.99982Z" fill="#404040"/>
+				</svg>
+			</button>
+		</div>
+		<div class="popup-region--logo"><img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}"></div>
+		<div class="popup-region--head">
+			{%- if settings.region_popup_title != blank -%}<h4 class="popup-region--title" id="popup-region-title">{{ settings.region_popup_title }}</h4>{%- endif -%}
+			{%- if settings.region_popup_desc != blank -%}<p class="popup-region--desc">{{ settings.region_popup_desc }}</p>{%- endif -%}
+		</div>
+		<div class="popup-region--list">
+			<button type="button" class="popup-region--item js-popup-region-vn">
+				<span class="popup-region--item-icon"><img src="{{ settings.popup_region_vn }}" width="45" height="45" alt=""></span>
+				<span class="popup-region--item-info">
+					<span class="popup-region--item-title">{{ settings.region_popup_vn_title }}</span>
+					{%- if settings.region_popup_vn_text != blank -%}<span class="popup-region--item-text">{{ settings.region_popup_vn_text }}</span>{%- endif -%}
+				</span>
+			</button>
+			<div class="popup-region--group">
+				<button type="button" class="popup-region--item js-popup-region-intl" aria-expanded="false" aria-controls="popup-region-intl-links">
+					<span class="popup-region--item-icon"><img src="{{ settings.popup_region_intl }}" width="44" height="44" alt=""></span>
+					<span class="popup-region--item-info">
+						<span class="popup-region--item-title">{{ settings.region_popup_intl_title }}</span>
+						{%- if settings.region_popup_intl_text != blank -%}<span class="popup-region--item-text">{{ settings.region_popup_intl_text }}</span>{%- endif -%}
+					</span>
+					<span class="popup-region--chevron">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 15L12 8L19 15" stroke="#2B2124" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</span>
+				</button>
+				<div class="popup-region--sub" id="popup-region-intl-links">
+					<a class="popup-region--link js-popup-region-link" href="{{ rp_more_url | default: 'javascript:void(0)' }}">
+						<span class="popup-region--link-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2.5H7C5.89543 2.5 5 3.39543 5 4.5V19.5C5 20.6046 5.89543 21.5 7 21.5H17C18.1046 21.5 19 20.6046 19 19.5V7.5L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 2.5V7.5H19M9 12.5H15M9 16.5H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</span>
+						<span class="popup-region--link-info">
+							<span class="popup-region--link-title">{{ settings.region_popup_more_title | default: 'Explore more' }}</span>
+							<span class="popup-region--link-text">{{ settings.region_popup_more_text | default: 'Laundry, Sustainability & more' }}</span>
+						</span>
+						<span class="popup-region--link-arrow">
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M1 5H16.5M16.5 5L12.5 1M16.5 5L12.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</span>
+					</a>
+					<a class="popup-region--link is-primary js-popup-region-link" href="{{ rp_intl_url | default: 'javascript:void(0)' }}">
+						<span class="popup-region--link-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 7.5H19L18 21.5H6L5 7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10V6.5C9 4.84315 10.3431 3.5 12 3.5C13.6569 3.5 15 4.84315 15 6.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+						</span>
+						<span class="popup-region--link-info">
+							<span class="popup-region--link-title">{{ settings.region_popup_shop_title | default: 'Shop internationally' }}</span>
+							<span class="popup-region--link-text">{{ settings.region_popup_shop_text | default: 'Go to our international store' }}</span>
+						</span>
+						<span class="popup-region--link-arrow">
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M1 5H16.5M16.5 5L12.5 1M16.5 5L12.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</span>
+					</a>
+				</div>
+			</div>
+		</div>
+		<label class="popup-region--remember">
+			<input type="checkbox" class="js-popup-region-remember">
+			<span class="popup-region--checkbox">
+				<svg xmlns="http://www.w3.org/2000/svg" width="11" height="8" viewBox="0 0 11 8" fill="none">
+					<path d="M10.2168 0.134883L3.88313 6.46813C3.84055 6.51088 3.78994 6.54481 3.73422 6.56795C3.67849 6.5911 3.61874 6.60302 3.5584 6.60302C3.49806 6.60302 3.43831 6.5911 3.38259 6.56795C3.32686 6.54481 3.27626 6.51088 3.23367 6.46813L0.784341 4.01651C0.741757 3.97376 0.691151 3.93983 0.635426 3.91669C0.5797 3.89354 0.519953 3.88163 0.459612 3.88163C0.39927 3.88163 0.339523 3.89354 0.283798 3.91669C0.228072 3.93983 0.177466 3.97376 0.134883 4.01651V4.01651C0.0921307 4.05909 0.0582083 4.1097 0.0350617 4.16542C0.0119151 4.22115 0 4.2809 0 4.34124C0 4.40158 0.0119151 4.46133 0.0350617 4.51705C0.0582083 4.57278 0.0921307 4.62338 0.134883 4.66597L2.58513 7.11576C2.84361 7.37375 3.19389 7.51865 3.55909 7.51865C3.92429 7.51865 4.27457 7.37375 4.53305 7.11576L10.8663 0.783883C10.909 0.741307 10.9428 0.69073 10.966 0.635047C10.9891 0.579364 11.001 0.519669 11.001 0.459383C11.001 0.399096 10.9891 0.339401 10.966 0.283718C10.9428 0.228035 10.909 0.177458 10.8663 0.134883C10.8237 0.0921309 10.7731 0.0582084 10.7174 0.0350618C10.6617 0.0119152 10.6019 0 10.5416 0C10.4812 0 10.4215 0.0119152 10.3658 0.0350618C10.31 0.0582084 10.2594 0.0921309 10.2168 0.134883Z" fill="#404040"/>
+				</svg>
+			</span>
+			<span class="popup-region--remember-text">{{ settings.region_popup_remember }}</span>
+		</label>
+	</div>
+</div>
+{%- endif -%}

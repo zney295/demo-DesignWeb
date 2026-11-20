@@ -1,0 +1,88 @@
+{%- assign isLang = 'vi' -%}
+{%- assign setupTitlePage = 'Lịch sử đơn hàng' -%}
+{%- assign setupText1Page = 'Đơn hàng' -%}
+{%- assign setupText2Page = 'Số lượng' -%}
+{%- assign setupText3Page = 'Thành tiền' -%}
+{%- assign setupText4Page = 'CHI TIẾT' -%}
+{%- assign setupText5Page = 'Bạn chưa đặt mua sản phẩm' -%}
+
+{%- if cart.attributes.language == 'en' -%}
+	{%- assign isLang = 'en' -%}
+	{%- assign setupTitlePage = 'Order History' -%}
+	{%- assign setupText1Page = 'Order' -%}
+	{%- assign setupText2Page = 'Quantity' -%}
+	{%- assign setupText3Page = 'Total' -%}
+	{%- assign setupText4Page = 'DETAILS' -%}
+	{%- assign setupText5Page = 'You have not ordered the product yet' -%}
+{%-endif-%}
+
+<div class="layout-account {%if settings.hrloyalty_icon_used%}layoutAccount-hidden{%endif%}">
+	<div class="container">
+		<div class="customers-wrapper">
+			<div class="customers-sidebar">{% include 'sidebar-account' with language: isLang %}</div>
+			<div class="customers-details" >
+				<div class="customers-details__wrap">
+					<div class="customers-header"><h1>{{setupTitlePage}}</h1></div>	
+					<div class="customers-details__tables" id="customer_orders">	
+						<div class="customer-table-wrap">							
+							<div class="customer-table-bg">		
+								{% if customer.orders.size != 0 %}
+								<div class="table-responsive-overflow">
+									<div class="table-responsive">
+										<div class="table table-customers">
+											<div class="tbody">
+												{%- for order in customer.orders -%}
+													{%-assign countitem = 0-%}
+													{%-for item in order.line_items-%}
+														{%-assign countitem = countitem | plus: 1-%}
+													{%-endfor-%}
+													<div class="tbody-item {% cycle 'odd', 'even' %} {% if order.cancelled %}cancelled_order{% endif %} status_{{ order.fulfillment_status }}">
+														<div class="tbody-item--top">
+															<div class="coll">
+																<div class="title">{{setupText1Page}} {{ order.name | link_to: order.customer_url }}</div>
+																<div class="text">
+																	<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+																		<path d="M12.4878 6.80469V12.8047L16.4878 14.8047M22.4878 12.8047C22.4878 18.3275 18.0106 22.8047 12.4878 22.8047C6.96495 22.8047 2.48779 18.3275 2.48779 12.8047C2.48779 7.28184 6.96495 2.80469 12.4878 2.80469C18.0106 2.80469 22.4878 7.28184 22.4878 12.8047Z" stroke="#000102" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+																	</svg>
+																	<span>{{ order.created_at | date: '%d, %m, %Y' }}</span>
+																</div>
+															</div>
+															<div class="coll">
+																<div class="title">{{setupText2Page}}</div>
+																<div class="text">{{ countitem }}</div>
+															</div>
+															<div class="coll">
+																<div class="title">{{setupText3Page}}</div>
+																<div class="text">{{ order.total_price | money }}</div>
+															</div>
+															<div class="coll">
+																<a href="{{order.customer_url}}" data-target="{{order.name}}-l" class="btn-collape">
+																	<span>{{setupText4Page}}</span>
+																	<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.23779 9.30469L12.2378 15.3047L18.2378 9.30469" stroke="#000102" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+																</a>
+															</div>
+														</div>
+													</div>
+												{%- endfor -%}
+											</div>
+										</div>
+									</div>
+								</div>
+								{%- else -%}
+								<div class="alert alert-warning">{{setupText5Page}}</div>
+								{%- endif -%}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+  
+

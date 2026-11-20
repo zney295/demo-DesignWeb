@@ -1,0 +1,50 @@
+{%-assign key_search = search.terms | split: "adjacent" | last | split: ')' | first-%}
+<div class="search-page" id="search-page" >
+	<div class="search-wrapper">
+		<div class="container">
+			<div class="search-heading">
+				<h1>Tìm kiếm</h1>
+			</div>
+			<div class="search-content">
+				<div class="expanded-message d-none">
+					<div class="search-field">
+						<form class="form-search-page" action="">
+							<input type="text" name="q" class="search_box" placeholder="Tìm kiếm" value="{{ key_search }}"  />
+							<input type="submit" alt="Go" id="go" value="Tìm kiếm"/>
+						</form>
+					</div>
+					<div class="message-txt">
+						<p>Rất tiếc, chúng tôi không tìm thấy kết quả cho từ khóa của bạn</p>
+						<p>{Vui lòng kiểm tra chính tả, sử dụng các từ tổng quát hơn và thử lại!</p>
+					</div>
+				</div>
+				<div class="search-results">
+					<div class="count-results">
+						<span class="search-result-count" data-resultcount="" data-searchkeyword="">
+							0 kết quả cho từ khoá
+							<span class="search-keywords"></span>
+						</span>
+					</div>
+					<div class="grid-products js-results-render" data-view="4">
+						{%-for i in (1..20)-%}
+						<div class="product-tile product-loop product-loading {{forloop.index}}">{% include 'product-loop-loading' %}</div>
+						{%-endfor-%}
+					</div>
+					<div class="results-more d-none justify-content-center">
+						<button class="btn-osk btn-more" id="js-btn-more" type="button" data-url="" aria-disabled="false" data-current="" data-pages="">
+							<span class="btn-content">Xem thêm</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+
+

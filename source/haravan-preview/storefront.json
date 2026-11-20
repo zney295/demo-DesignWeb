@@ -1,0 +1,327 @@
+{
+  "menus": {
+    "clothing": {
+      "links": [
+        {
+          "title": "100% Cotton",
+          "handle": "100-cotton",
+          "url": "/collections/100-cotton"
+        },
+        {
+          "title": "Top",
+          "handle": "top",
+          "url": "/collections/top"
+        },
+        {
+          "title": "Bottom",
+          "handle": "bottom",
+          "url": "/collections/bottom"
+        },
+        {
+          "title": "Skirt",
+          "handle": "skirt",
+          "url": "/collections/skirt"
+        },
+        {
+          "title": "Dresss",
+          "handle": "dresss",
+          "url": "/collections/dresss"
+        }
+      ]
+    },
+    "accessories": {
+      "links": [
+        {
+          "title": "Bag",
+          "handle": "bag",
+          "url": "/collections/bags"
+        },
+        {
+          "title": "Pouch",
+          "handle": "pouch",
+          "url": "/collections/pouch"
+        },
+        {
+          "title": "Socks",
+          "handle": "socks",
+          "url": "/collections/socks"
+        },
+        {
+          "title": "Others",
+          "handle": "others",
+          "url": "/collections/others"
+        }
+      ]
+    },
+    "season": {
+      "links": [
+        {
+          "title": "Spring + Summer",
+          "handle": "spring-summer",
+          "url": "/collections/spring-summer"
+        },
+        {
+          "title": "Fall + Winter",
+          "handle": "fall-winter",
+          "url": "/collections/fall-winter"
+        }
+      ]
+    },
+    "main-menu-new": {
+      "links": [
+        {
+          "title": "ABOUT MANDY",
+          "handle": "about-mandy",
+          "url": "/pages/about-us-1"
+        },
+        {
+          "title": "CLOTHING",
+          "handle": "clothing",
+          "url": "/collections/all"
+        },
+        {
+          "title": "ACCESSORIES",
+          "handle": "accessories",
+          "url": "/collections/accessories"
+        },
+        {
+          "title": "SEASON",
+          "handle": "season",
+          "url": "/collections/season"
+        }
+      ]
+    },
+    "help": {
+      "links": [
+        {
+          "title": "FAQs",
+          "handle": "faqs",
+          "url": "/pages/faqs"
+        },
+        {
+          "title": "Orders",
+          "handle": "orders",
+          "url": "/pages/orders"
+        },
+        {
+          "title": "Shipping",
+          "handle": "shipping",
+          "url": "/pages/shipping"
+        },
+        {
+          "title": "Payment",
+          "handle": "payment",
+          "url": "/pages/payment"
+        },
+        {
+          "title": "Terms",
+          "handle": "terms",
+          "url": "/pages/terms"
+        },
+        {
+          "title": "Return & Exchange",
+          "handle": "return-exchange",
+          "url": "/pages/returns-exchanges"
+        }
+      ]
+    },
+    "menu-phu": {
+      "links": [
+        {
+          "title": "Sign in",
+          "handle": "sign-in",
+          "url": "/account/login"
+        },
+        {
+          "title": "Favourites",
+          "handle": "favourites",
+          "url": "/pages/danh-sach-yeu-thich"
+        },
+        {
+          "title": "Laundry",
+          "handle": "laundry",
+          "url": "/pages/laundry"
+        },
+        {
+          "title": "Sustainability Journey",
+          "handle": "sustainability-journey",
+          "url": "/pages/sustainable"
+        },
+        {
+          "title": "Help",
+          "handle": "help",
+          "url": "/pages/faqs"
+        }
+      ]
+    },
+    "61de0276-399f-488f-a6cc-bd36e1e61fe0": {
+      "links": [
+        {
+          "title": "FAQs",
+          "handle": "faqs",
+          "url": "/pages/faqs"
+        },
+        {
+          "title": "Orders",
+          "handle": "orders",
+          "url": "/pages/orders"
+        },
+        {
+          "title": "Shipping",
+          "handle": "shipping",
+          "url": "/pages/shipping"
+        },
+        {
+          "title": "Payment",
+          "handle": "payment",
+          "url": "/pages/payment"
+        },
+        {
+          "title": "Terms",
+          "handle": "terms",
+          "url": "/pages/terms"
+        },
+        {
+          "title": "Return & Exchange",
+          "handle": "return-exchange",
+          "url": "/pages/returns-exchanges"
+        }
+      ]
+    },
+    "footer1": {
+      "links": [
+        {
+          "title": "About us",
+          "handle": "about-us",
+          "url": "/pages/about-us-1"
+        },
+        {
+          "title": "Garment Care",
+          "handle": "garment-care",
+          "url": "/pages/garment-care"
+        },
+        {
+          "title": "Sustainable Journey",
+          "handle": "sustainable-journey",
+          "url": "/pages/sustainable"
+        }
+      ]
+    },
+    "support": {
+      "links": [
+        {
+          "title": "FAQs",
+          "handle": "faqs",
+          "url": "/pages/faqs"
+        },
+        {
+          "title": "Orders",
+          "handle": "orders",
+          "url": "/pages/orders"
+        },
+        {
+          "title": "Shipping",
+          "handle": "shipping",
+          "url": "/pages/shipping"
+        },
+        {
+          "title": "Payment",
+          "handle": "payment",
+          "url": "/pages/payment"
+        },
+        {
+          "title": "Returns & Exchanges",
+          "handle": "returns-exchanges",
+          "url": "/pages/returns-exchanges"
+        },
+        {
+          "title": "Terms",
+          "handle": "terms",
+          "url": "/pages/terms"
+        }
+      ]
+    }
+  },
+  "collections": {
+    "100-cotton": {
+      "id": 1004839605,
+      "title": "100% COTTON"
+    },
+    "accessories": {
+      "id": 1004839607,
+      "title": "ACCESSORIES"
+    },
+    "all": {
+      "id": 0,
+      "title": "Tất cả sản phẩm"
+    },
+    "bags": {
+      "id": 1004839609,
+      "title": "BAGS"
+    },
+    "bottom": {
+      "id": 1004880830,
+      "title": "Bottom"
+    },
+    "clothing": {
+      "id": 1004839596,
+      "title": "CLOTHING"
+    },
+    "dresss": {
+      "id": 1004880832,
+      "title": "Dresss"
+    },
+    "fall-winter": {
+      "id": 1004880836,
+      "title": "Fall + Winter"
+    },
+    "frontpage": {
+      "id": 1004739398,
+      "title": "Trang chủ"
+    },
+    "hot-products": {
+      "id": 1004739400,
+      "title": "Sản phẩm nổi bật"
+    },
+    "onsale": {
+      "id": 1004739399,
+      "title": "Sản phẩm khuyến mãi"
+    },
+    "others": {
+      "id": 1004880835,
+      "title": "Others"
+    },
+    "pouch": {
+      "id": 1004880833,
+      "title": "Pouch"
+    },
+    "season": {
+      "id": 1004839610,
+      "title": "SEASON"
+    },
+    "set": {
+      "id": 1004816803,
+      "title": "Set"
+    },
+    "skirt": {
+      "id": 1004880831,
+      "title": "Skirt"
+    },
+    "socks": {
+      "id": 1004880834,
+      "title": "Socks"
+    },
+    "spring-summer": {
+      "id": 1004839611,
+      "title": "SPRING SUMMER"
+    },
+    "top": {
+      "id": 1004880829,
+      "title": "Top"
+    },
+    "vay": {
+      "id": 1004816799,
+      "title": "Váy"
+    }
+  }
+}

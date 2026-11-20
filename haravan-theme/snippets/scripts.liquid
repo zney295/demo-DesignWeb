@@ -1,0 +1,36 @@
+{{ 'option_selection.js' | haravan_asset_url | script_tag }}
+{{ 'api.jquery.js' | haravan_asset_url | script_tag }}
+{%-if template contains 'customers'-%}
+{{ 'haravan_common.js' | haravan_asset_url | script_tag }}
+{{ 'customer_area.js'  | haravan_asset_url | script_tag }}
+{%-endif-%}
+{{'libs.js'  | asset_url | script_tag}}
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+<script src="https://cdn.plyr.io/3.8.3/plyr.js"></script>
+{%-if template contains 'customers'-%}
+<script type='text/javascript' src='https://hstatic.net/services/countries.js'></script>
+{%-endif-%}
+<!-- SCRIPT THEME -->
+<script type='text/javascript' src="{{ 'general.js' | asset_url }}"></script>
+{%-if template contains 'page.ldp'-%} 
+	<script type='text/javascript' src="{{ 'ldps.js' | asset_url }}"></script>
+{%-else-%}
+	<script type='text/javascript' src="{{ 'main.js' | asset_url }}"></script>
+{%-endif-%}
+{%- if template contains 'customers' -%}
+	{%comment%}{%- if customer -%}<script type='text/javascript' src="{{ 'customers.js' | asset_url }}"></script>{%- endif -%}{%endcomment%}
+{%- endif -%}
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		var header = document.querySelector('.main-header--inner');
+		if (!header) return;
+		var measureHeader = function() {
+			document.body.style.setProperty('--height-header', header.offsetHeight + 'px');
+		};
+		measureHeader();
+		window.addEventListener('resize', measureHeader, {passive: true});
+		if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureHeader).observe(header);
+	}, false);
+</script>
+

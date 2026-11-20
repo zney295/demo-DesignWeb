@@ -1,0 +1,96 @@
+{% layout settings.customer_layout %}
+{%-if customer-%}
+<script>window.location = "/account"</script>
+{%-else-%}
+<div class="layout-form-account">
+	<div class="container">
+		<div class="wrapbox-form-account login-form-section" id="login-form">
+			<div class="form-account-top d-none"><h1>TÀI KHOẢN CỦA TÔI</h1></div>
+			<div class="form-account-bottom">
+				<div class="account-type">
+					<div class="nav-acc active"><a href="#">Đăng nhập</a></div>
+					<div class="nav-acc"><a href="/account/register">Đăng ký</a></div>
+				</div>
+				<div class="userbox">
+					{% form 'customer_login' %}
+					{{ form.errors | default_errors }}
+					<div class="form-group input-group required">
+						<label for="customer_email" class="form-control-label">Email</label>
+						<input required type="email" name="customer[email]" id="customer_email" placeholder="Email" class="form-control" title="Vui lòng điền vào trường này" />	
+						<div class="invalid-feedback"></div>
+					</div>
+					{% if form.password_needed %}
+					<div class="form-group input-group required account-password-input">
+						<label for="customer_password" class="form-control-label">Mật khẩu</label>
+						<input required type="password" name="customer[password]" placeholder="Mật khẩu" id="customer_password" class="form-control" size="16" title="Vui lòng điền vào trường này" />
+						<div class="invalid-feedback"></div>
+						<button type="button" class="password-mask border-0 p-0" aria-label="eye-hide-icon" data-auto="btnChangePasswordHideEye">
+							<span class="eye-hide-icon">
+								<svg role="img" class="icon__eye-hide" aria-label="icon eye-hide" fill="none" viewBox="0 0 20 20">
+									<path xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" d="M.07.778a.1.1 0 010-.142L.637.071a.1.1 0 01.142 0l19.135 19.134a.1.1 0 010 .142l-.566.566a.1.1 0 01-.142 0l-4.673-4.674a.1.1 0 00-.11-.022A11.41 11.41 0 0110 16.1c-4.411 0-8.216-2.479-9.97-6.056a.1.1 0 010-.088C.98 8.022 2.528 6.41 4.447 5.335a.1.1 0 00.022-.16L.071.779zM5.355 6.06a.1.1 0 00-.116-.018 9.804 9.804 0 00-4.074 3.909.099.099 0 000 .096C2.836 13.041 6.146 15.1 10 15.1c1.262 0 2.465-.22 3.572-.623a.099.099 0 00.035-.163l-1.092-1.092a.102.102 0 00-.132-.009 4 4 0 01-5.596-5.596.102.102 0 00-.01-.132L5.355 6.06zm2.284 2.284a.097.097 0 00-.15.014 3 3 0 004.153 4.153.097.097 0 00.014-.15L7.638 8.345zm8.372 5.958a.1.1 0 00.124.014 10.696 10.696 0 003.835-4.274.099.099 0 000-.087C18.216 6.38 14.411 3.9 10 3.9c-1.265 0-2.48.204-3.612.579a.099.099 0 00-.038.164l9.66 9.66z" fill="#27251F"/>
+								</svg>
+							</span>
+						</button>
+						<button type="button" class="password-mask border-0 p-0 hide" aria-label="eye-show-icon" data-auto="btnChangePasswordShowEye">
+							<span class="eye-show-icon">
+								<svg role="img" class="icon__eye-show" aria-label="icon eye-show" fill="none" viewBox="0 0 20 20">>
+									<g clip-path="url(#clip0_685:4454)"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.845 10.048a.1.1 0 000-.096C17.17 6.959 13.857 4.9 10 4.9S2.83 6.959 1.155 9.952a.099.099 0 000 .096C2.83 13.041 6.143 15.1 10 15.1s7.17-2.059 8.845-5.052zm1.134-.092a.099.099 0 010 .088C18.224 13.62 14.416 16.1 10 16.1c-4.433 0-8.255-2.499-10-6.1 1.745-3.601 5.567-6.1 10-6.1 4.415 0 8.224 2.479 9.979 6.056zM14.004 10c0 2.21-1.793 4-4.004 4a4.002 4.002 0 01-4.004-4c0-2.21 1.793-4 4.004-4a4.002 4.002 0 014.004 4zM10 13a3.001 3.001 0 003.003-3c0-1.657-1.345-3-3.003-3a3.001 3.001 0 00-3.003 3c0 1.657 1.345 3 3.003 3z" fill="#27251F"/></g><defs><clipPath id="clip0_685:4454"><path fill="#fff" d="M0 0h20v20H0z"/></clipPath></defs>
+								</svg>
+							</span>
+						</button>
+					</div>
+					{% endif %}
+					
+					<div class="form-group button-group">
+						<input class="btn-ws btn-login btn-full" type="submit" value="Đăng nhập" />
+						<a id="password-reset" title="Quên mật khẩu" href="#" class="password-forgot">
+							<span>Quên mật khẩu</span>
+							<svg class="icon icon-arrow" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="presentation" viewBox="0 0 14 10">
+								<path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z"></path>
+							</svg>
+						</a>
+					</div>
+					
+					{% endform %}				
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade modal-account" id="modal-account-recover">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header" data-box="">
+					<h4 class="header-title">Quên mật khẩu</h4>
+					<button class="close" type="button" data-dismiss="modal" aria-label="Close">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" role="img" aria-label="icon cross">
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M9.222 9.922a.1.1 0 010 .142L.08 19.206a.1.1 0 000 .14l.56.572a.1.1 0 00.141 0l9.148-9.147a.1.1 0 01.142 0l9.142 9.142a.1.1 0 00.14 0l.572-.56a.1.1 0 000-.142l-9.147-9.147a.1.1 0 010-.142L19.92.78a.1.1 0 000-.14l-.56-.572a.1.1 0 00-.142 0l-9.147 9.147a.1.1 0 01-.142 0L.787.073a.1.1 0 00-.14 0l-.572.56a.1.1 0 000 .141l9.147 9.148z" fill="#27251F"></path>
+						</svg>
+					</button>
+				</div>
+				<div class="modal-body">
+					<div id="recover-password" class="acc-content-box">
+						{% form 'recover_customer_password' %}
+						{{ form.errors | default_errors }}
+						<div class="form-group">Vui lòng nhập địa chỉ email đã đăng ký của bạn để nhận email thông báo khôi phục mật khẩu từ chúng tôi.</div>
+						<div class="form-group input-group">
+							<label for="customer_email" class="form-control-label">Email</label>
+							<input type="email" name="email" id="recover-email" placeholder="Email"  class="form-control" size="30" />
+							<div class="invalid-feedback"></div>
+						</div>
+						<div class="form-group">
+							<input class="btn-ws btn-recover btn-full" type="submit" value="Khôi phục">
+						</div>
+						{% endform %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %}
+
+
+
+
+
+

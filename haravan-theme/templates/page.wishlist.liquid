@@ -1,0 +1,20 @@
+<div class="layout-pageDetail">
+	<div class="breadcrumb-wrapper"><div class="container-fluid">{%include 'breadcrumb'%}</div></div>
+	<div class="container-fluid">
+    <div class="heading-pageDetail">
+      <h1>{{ page.title }}</h1>
+    </div>
+		<div class="inner-pageDetail">
+      <div class="wrapper-pageDetail">
+          <div class="products-grid wishlist-product-list" data-view="4" >
+            {%-for i in (1..4)-%}
+                <div class="product-loop product-loading {{forloop.index}}">
+                  {%-include 'product-loop-loading'-%}
+                </div>
+              {%-endfor-%}
+          </div>          
+      </div>
+		</div>
+	</div>
+</div>
+

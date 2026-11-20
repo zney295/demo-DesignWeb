@@ -1,9 +1,114 @@
 /* Changes requested in the six-page Canva feedback. Original theme stays in assets/. */
 (() => {
   'use strict';
+  const storefrontHomePath = new URL('.', document.currentScript.src).pathname;
   const defaultPlus = '/assets/custom/quick-add.svg';
   let plusImage = defaultPlus;
   const products = new Map();
+  const colourCodes = {
+    burgundy: '#800020', burgudy: '#800020', 'rượu vang': '#800020',
+    aquamarine: '#7fcdbb', teal: '#008080', mint: '#bde1d1', cream: '#fff0d0',
+    ivory: '#fffff0', peach: '#efb391', brown: '#805438', grey: '#999', gray: '#999',
+    pink: '#efb8cc', white: '#fff', black: '#252125', yellow: '#f4dc7b',
+    blue: '#81becd', green: '#819b68', red: '#bd3e55', purple: '#a28abb',
+    xanh: '#81becd', cam: '#f3ab65', vàng: '#f4dc7b', hồng: '#efb8cc',
+    trắng: '#fff', đen: '#252125', đỏ: '#bd3e55', nâu: '#9c775e', tím: '#b6a1cf',
+    be: '#dbccb2', xám: '#b6b6b6', 'xanh ngọc': '#008080', 'xanh olive': '#808000'
+  };
+  const colourIndex = product => product.options.findIndex(option => /màu|color|colour/i.test(option.name || option));
+  function productColours(product) {
+    const index = colourIndex(product);
+    if (index >= 0) return [...new Set(product.variants.map(variant => variant.options[index]).filter(Boolean))];
+    // Older source products encode their colour in the title instead of an option.
+    const title = ' ' + product.title.toLocaleLowerCase().replace(/[-_]/g, ' ') + ' ';
+    return Object.keys(colourCodes).sort((a, b) => b.length - a.length)
+      .filter(value => title.includes(' ' + value + ' ')).slice(0, 1)
+      .map(value => value[0].toLocaleUpperCase() + value.slice(1));
+  }
+  function colourTitle(product, colour) {
+    if (!colour) return product.title;
+    const escaped = colour.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const title = product.title.replace(new RegExp('(^|[\\s-])' + escaped + '(?=$|[\\s-])', 'ig'), ' ').trim();
+    return colour + ' ' + title;
+  }
+  function selectCardColour(card, product, colour) {
+    const index = colourIndex(product);
+    const variant = product.variants.find(item => item.available && (index < 0 || item.options[index] === colour));
+    card.dataset.quickColour = colour || '';
+    card.dataset.selectedVariant = variant?.id || '';
+    card.dataset.displayName = colourTitle(product, colour);
+    const quickAdd = card.querySelector('[data-quick-add]');
+    if (quickAdd) {
+      quickAdd.disabled = !variant;
+      quickAdd.setAttribute('aria-label', (variant ? 'Thêm ' : 'Hết hàng — ') + card.dataset.displayName);
+    }
+    card.querySelectorAll('.product-loop--name a').forEach(link => {
+      if (link.textContent !== card.dataset.displayName) link.textContent = card.dataset.displayName;
+      link.title = card.dataset.displayName;
+    });
+    card.querySelectorAll('a[href*="/products/"]').forEach(link => {
+      const url = new URL(link.href);
+      if (colour && variant) url.searchParams.set('variant', variant.id);
+      else url.searchParams.delete('variant');
+      link.href = url.href;
+    });
+    card.querySelectorAll('[data-colour-palette] button').forEach(button => {
+      const selected = button.dataset.colour === colour;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+  function collectionColours() {
+    const list = document.querySelector('#filter-color ul');
+    if (!list || list.dataset.catalogColours) return;
+    list.dataset.catalogColours = 'true';
+    const picked = (new URLSearchParams(location.search).get('color') || '').split(',');
+    const values = [...new Set([...products.values()].flatMap(productColours))].sort((a, b) => a.localeCompare(b));
+    list.replaceChildren();
+    values.forEach((value, index) => {
+      const item = document.createElement('li');
+      const input = document.createElement('input');
+      input.type = 'checkbox'; input.id = 'catalog-colour-' + index;
+      input.name = 'color-filter'; input.value = value;
+      input.dataset.color = '(colour:product=' + value + ')';
+      input.checked = picked.includes(value);
+      item.classList.toggle('active', input.checked);
+      const label = document.createElement('label');
+      label.htmlFor = input.id; label.title = value;
+      const chip = document.createElement('span');
+      chip.className = 'bg'; chip.style.backgroundColor = colourCodes[value.toLocaleLowerCase()] || '#ece4e8';
+      const name = document.createElement('span'); name.textContent = value;
+      label.append(chip, name); item.append(input, label); list.append(item);
+    });
+    list.addEventListener('change', () => {
+      const url = new URL(location.href);
+      const selected = [...list.querySelectorAll('input:checked')].map(input => input.value);
+      if (selected.length) url.searchParams.set('color', selected.join(','));
+      else url.searchParams.delete('color');
+      history.replaceState(null, '', url);
+    });
+    if (list.querySelector('input:checked')) window.WEBDS?.Collection?.stringFilter();
+  }
+  function productColourHeading() {
+    const product = window.productDetail?.data;
+    const detail = window.WEBDS?.Product?.ProductDetail;
+    const heading = document.querySelector('.prd-info--title');
+    if (!product || !detail || !heading) return;
+    const render = variant => {
+      const index = colourIndex(product);
+      const colour = variant ? (index >= 0 ? variant.options[index] : productColours(product)[0]) : heading.dataset.selectedColour || productColours(product)[0];
+      heading.textContent = colourTitle(product, colour);
+      heading.dataset.selectedColour = colour || '';
+      heading.dataset.selectedVariant = variant?.id || '';
+    };
+    const update = detail.updateProductSelect;
+    detail.updateProductSelect = function (variant) {
+      update.call(this, variant);
+      render(variant);
+    };
+    const id = new URLSearchParams(location.search).get('variant') || document.querySelector('#product-select')?.value;
+    render(product.variants.find(variant => String(variant.id) === id) || window.WEBDS.Product.current_variant || product.variants.find(variant => variant.available) || product.variants[0]);
+  }
   let previewMedia = [];
   fetch('/data/preview-media.json').then(r => r.json()).then(items => {
     previewMedia = items;
@@ -11,6 +116,7 @@
   }).catch(() => {});
   const catalogReady = fetch('/data/products.json').then(r => r.json()).then(items => {
     items.forEach(p => products.set(p.handle, p));
+    collectionColours();
     decorate(document);
   }).catch(() => {});
   function toast(message) {
@@ -42,45 +148,56 @@
       button.append(img);
       old.replaceWith(button);
     });
-    root.querySelectorAll('[data-quick-add]').forEach(button => {
-      const product = products.get(button.dataset.quickAdd);
-      if (product && !product.variants.some(v => v.available)) {
+    root.querySelectorAll('.product-loop--wrap').forEach(card => {
+      const button = card.querySelector('[data-quick-add]');
+      const handle = button?.dataset.quickAdd || card.querySelector('a[href*="/products/"]')?.getAttribute('href')?.split('/products/')[1]?.split(/[?#/]/)[0];
+      const product = products.get(handle);
+      if (button && product && !product.variants.some(v => v.available)) {
         button.disabled = true;
         button.setAttribute('aria-label', product.title + ' — Hết hàng');
       }
-      const card = button.closest('.product-loop--wrap');
-      if (!card) return;
       if (card.closest('#slider-newarrival')) {
-        const plus = button.closest('.product-loop--btn.plus');
+        const plus = button?.closest('.product-loop--btn.plus');
         const head = card.querySelector('.product-loop--head');
         if (plus && head && plus.parentElement !== head) head.append(plus);
       }
-      const colourIndex = product?.options.findIndex(name => /màu|color|colour/i.test(name));
-      if (!product || colourIndex < 0 || card.querySelector('[data-colour-palette]')) return;
+      if (!product) return;
+      const values = productColours(product);
+      if (!values.length) return;
+      const filtered = [...document.querySelectorAll('#filter-color input:checked')].map(input => input.value);
+      const firstAvailable = product.variants.find(variant => variant.available);
+      const defaultColour = colourIndex(product) >= 0 ? firstAvailable?.options[colourIndex(product)] : values[0];
+      const selected = card.dataset.quickColour || values.find(value => filtered.includes(value)) || defaultColour || values[0];
+      if (card.querySelector('[data-colour-palette]')) {
+        selectCardColour(card, product, selected);
+        return;
+      }
       const palette = document.createElement('div');
       palette.className = 'product-loop--swatch';
       palette.dataset.colourPalette = '';
       palette.setAttribute('role', 'group');
       palette.setAttribute('aria-label', 'Màu sắc ' + product.title);
-      const colours = {'xanh':'#81becd','cam':'#f3ab65','vang':'#f4dc7b','hong':'#efb8cc','trang':'#fff','den':'#252125','do':'#bd3e55','nau':'#9c775e','tim':'#b6a1cf','be':'#dbccb2','xam':'#b6b6b6','mint':'#bde1d1','pink':'#efb8cc','white':'#fff','black':'#252125','yellow':'#f4dc7b','blue':'#81becd','green':'#bdd4a3'};
-      [...new Set(product.variants.map(v => v.options[colourIndex]))].forEach(value => {
+      values.forEach(value => {
         const swatch = document.createElement('button');
         swatch.type = 'button'; swatch.className = 'swatch-item';
         swatch.title = value; swatch.setAttribute('aria-label', value); swatch.setAttribute('aria-pressed', 'false');
-        const available = product.variants.some(v => v.available && v.options[colourIndex] === value);
+        swatch.dataset.colour = value;
+        const available = product.variants.some(v => v.available && (colourIndex(product) < 0 || v.options[colourIndex(product)] === value));
         swatch.disabled = !available;
         const colour = document.createElement('span');
-        const key = value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
-        colour.style.backgroundColor = colours[key] || '#ece4e8';
+        colour.style.backgroundColor = colourCodes[value.toLocaleLowerCase()] || '#ece4e8';
         swatch.append(colour);
         swatch.addEventListener('click', event => {
+          event.preventDefault();
           event.stopPropagation();
-          card.dataset.quickColour = value;
-          palette.querySelectorAll('button').forEach(item => {item.classList.toggle('selected', item === swatch); item.setAttribute('aria-pressed', String(item === swatch));});
+          selectCardColour(card, product, value);
         });
         palette.append(swatch);
       });
-      card.querySelector('.product-loop--body')?.append(palette);
+      const oldPalette = card.querySelector('.product-loop--swatch');
+      if (oldPalette) oldPalette.replaceWith(palette);
+      else card.querySelector('.product-loop--body')?.append(palette);
+      selectCardColour(card, product, selected);
     });
   }
   const imageKey = url => (url || '').replace(/_(compact|grande|master|1024x1024)(?=\.)/, '');
@@ -151,13 +268,13 @@
         product = await response.json();
       }
       const selectedColour = button.closest('.product-loop--wrap')?.dataset.quickColour;
-      const colourIndex = product.options.findIndex(name => /màu|color|colour/i.test(name));
-      const variant = product.variants.find(v => v.available && (!selectedColour || v.options[colourIndex] === selectedColour));
+      const index = colourIndex(product);
+      const variant = product.variants.find(v => v.available && (!selectedColour || index < 0 || v.options[index] === selectedColour));
       if (!variant) throw new Error('Sản phẩm đã hết hàng.');
       const response = await fetch('/cart/add.js', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: variant.id, quantity: 1})});
       if (!response.ok) throw new Error('Chưa thể thêm sản phẩm vào giỏ hàng.');
       if (window.WEBDS?.Helper?.getSidebarCart) window.WEBDS.Helper.getSidebarCart();
-      toast('Đã thêm ' + product.title + ' vào giỏ hàng');
+      toast('Đã thêm ' + colourTitle(product, selectedColour) + ' vào giỏ hàng');
     } catch (error) {
       toast(error.message);
     } finally {
@@ -299,7 +416,10 @@
     syncMotion();
   }
   function ready() {
-    autumnLeaves();
+    if (location.pathname === storefrontHomePath || location.pathname === storefrontHomePath + 'index.html') {
+      autumnLeaves();
+    }
+    productColourHeading();
     decorate(document);
     // Start loading a full screen before an image scrolls into view, including
     // cards returned by AJAX. This also works if the old lazy loader is delayed.

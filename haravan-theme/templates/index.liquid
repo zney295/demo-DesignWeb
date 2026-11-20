@@ -1,0 +1,320 @@
+{%-if settings.home_slider_show-%}
+<section class="section section-mainslider swiper-style">
+	<div class="swiper swiper-banner" id="homepage-slider">
+		<div class="swiper-wrapper">	
+			{%- assign first_slide_rendered = false -%}
+			{%-for i in (1..5)-%}
+			{%-capture show -%}home_slider_show_{{i}}{%-endcapture-%}
+			{%-capture imgdesk -%}home_slider_imgdesk_{{i}}{%-endcapture-%}
+			{%-capture imgmb -%}home_slider_imgmb_{{i}}{%-endcapture-%}
+			{%-capture title -%}home_slider_title_{{i}}{%-endcapture-%}
+			{%-capture link -%}home_slider_link_{{i}}{%-endcapture-%}
+			{%-capture heading -%}home_slider_heading_{{i}}{%-endcapture-%}
+			{%-capture heading2 -%}home_slider_heading2_{{i}}{%-endcapture-%}
+			{%-capture desc -%}home_slider_desc_{{i}}{%-endcapture-%}
+			{%-capture btn -%}home_slider_btn_{{i}}{%-endcapture-%}
+			{%- assign slide_desktop = settings[imgdesk] | default: settings[imgmb] -%}
+			{%- assign slide_mobile = settings[imgmb] | default: slide_desktop -%}
+			{%-if i == 1 or settings[show]-%}
+			{%-if slide_desktop != blank-%}
+			<div class="swiper-slide">
+				<div class="swiper-slide--inner">
+					<div class="media">
+						<picture>
+							<source media="(max-width: 991px)" srcset="{{ slide_mobile | escape }}" />
+							<img src="{{ slide_desktop | escape }}" data-hero-slide="{{ i }}" alt="{{ settings[title] | escape }}" width="1728" height="1000" decoding="async" {% unless first_slide_rendered %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endunless %} />
+						</picture>
+					</div>
+					<div class="content">
+						<a class="link" href="{{settings[link]}}" aria-label="banner" title=""></a>
+						{%-if settings[heading] != blank or settings[heading2] != blank or settings[desc] != blank or settings[btn] != blank-%}
+						<div class="caption">
+							<div class="container-fluid">
+								{%-if settings[heading] != blank or settings[heading2] != blank-%}<h2 class="caption-title">{{settings[heading]}} <span>{{settings[heading2]}}</span></h2>{%-endif-%}
+								{%-if settings[desc] != blank-%}<p class="caption-desc">{{settings[desc]}}</p>{%-endif-%}
+								{%-if settings[btn] != blank-%}
+								<a class="caption-btn" href="{{settings[link]}}">
+									<span>{{settings[btn]}}</span>
+									<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg>
+								</a>
+								{%-endif-%}
+							</div>
+						</div>
+						{%-endif-%}
+					</div>
+				</div>
+			</div>
+			{%- assign first_slide_rendered = true -%}
+			{%-endif-%}
+			{%-endif-%}
+			{%-endfor-%}
+		</div>
+		<div class="swiper-pagination"></div>
+    <div class="swiper-navcontrol">
+      <div class="swiper-button swiper-prev glass-btn"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M21.6994 14.2285L15.3275 19.6886C15.2249 19.7766 15.1425 19.8858 15.086 20.0086C15.0295 20.1315 15.0003 20.2651 15.0003 20.4003C15.0003 20.5355 15.0295 20.6692 15.086 20.792C15.1425 20.9149 15.2249 21.024 15.3275 21.112L21.6994 26.5722C22.3076 27.0933 23.2471 26.6613 23.2471 25.8605L23.2471 14.9386C23.2471 14.1378 22.3076 13.7058 21.6994 14.2285Z" fill="#333333"/></svg></div>
+      <div class="swiper-button swiper-next glass-btn"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M18.5477 26.5711L24.9195 21.111C25.0222 21.0229 25.1046 20.9138 25.1611 20.7909C25.2176 20.6681 25.2468 20.5344 25.2468 20.3992C25.2468 20.264 25.2176 20.1304 25.1611 20.0076C25.1046 19.8847 25.0222 19.7755 24.9195 19.6875L18.5477 14.2274C17.9395 13.7063 17 14.1383 17 14.9391L17 25.861C17 26.6617 17.9395 27.0938 18.5477 26.5711Z" fill="#333333"/></svg></div>
+    </div>
+	</div>
+</section>
+{%-endif-%}
+{%-if settings.home_collection1_show-%}
+<section class="section section-collection section-collection-slider swiper-style swiper-loop" id="slider-collection-1">
+	<div class="container-fluid">
+		<div class="s-wrapper">
+			<div class="s-heading"><div class="title"><h2>{{settings.home_collection1_subtitle}} <span>{{settings.home_collection1_title}}</span></h2></div></div>
+			<div class="s-content">
+        <div class="s-slider--main">
+  				<div class="swiper"
+  						 data-handle="{{collections[settings.home_collection1].url}}" 
+  						 data-id="{{collections[settings.home_collection1].id}}" 
+  						 data-title="{{settings.home_collection1_title}}"
+  						 data-size="{{collections[settings.home_collection1].products.size}}"
+               data-limit="16" data-type="normal" data-perview="4" data-btn-swiper="1">
+  			 		<div class="products-slide swiper-wrapper" data-view="4">	
+  						{%-for i in (1..8)-%}
+  						<div class="swiper-slide">
+  							<div class="product-loop product-loading {{forloop.index}}">
+  								{%-include 'product-loop-loading'-%}
+  							</div>
+  						</div>
+  						{%-endfor-%}
+  					</div>
+  				</div>
+          <div class="swiper-navcontrol d-none">
+            <div class="swiper-button swiper-prev glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M21.6994 14.2285L15.3275 19.6886C15.2249 19.7766 15.1425 19.8858 15.086 20.0086C15.0295 20.1315 15.0003 20.2651 15.0003 20.4003C15.0003 20.5355 15.0295 20.6692 15.086 20.792C15.1425 20.9149 15.2249 21.024 15.3275 21.112L21.6994 26.5722C22.3076 27.0933 23.2471 26.6613 23.2471 25.8605L23.2471 14.9386C23.2471 14.1378 22.3076 13.7058 21.6994 14.2285Z" fill="#333333"/></svg></span></div>
+            <div class="swiper-button swiper-next glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M18.5477 26.5711L24.9195 21.111C25.0222 21.0229 25.1046 20.9138 25.1611 20.7909C25.2176 20.6681 25.2468 20.5344 25.2468 20.3992C25.2468 20.264 25.2176 20.1304 25.1611 20.0076C25.1046 19.8847 25.0222 19.7755 24.9195 19.6875L18.5477 14.2274C17.9395 13.7063 17 14.1383 17 14.9391L17 25.861C17 26.6617 17.9395 27.0938 18.5477 26.5711Z" fill="#333333"/></svg></span></div>
+          </div>
+        </div>
+        <div class="s-action">
+          <a href="{{collections[settings.home_collection1].url}}" class="btn outline-1 has-svg">
+            <span class="text">{{settings.home_collection1_btn}}</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185H0C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+      </div>
+		</div>
+	</div>
+</section>
+{%-endif-%}
+{%-if settings.home_slogan_show-%}
+<section class="section section-slogan">
+	<div class="container-fluid">
+		<div class="slogan-slider">
+        {%-for i in (1..30)-%}
+          <div class="slogan-item">
+  					<div class="slogan-text"><span>{{settings.home_slogan_text}}</span></div>
+            <div class="slogan-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 93 93" fill="none"><path d="M35.5686 6.51591C40.0325 -2.17197 52.4519 -2.17199 56.9157 6.5159L65.0152 22.2797C66.1606 24.509 67.9753 26.3237 70.2047 27.4692L85.9685 35.5686C94.6563 40.0325 94.6564 52.4519 85.9685 56.9157L70.2047 65.0152C67.9753 66.1606 66.1606 67.9753 65.0152 70.2047L56.9157 85.9685C52.4519 94.6563 40.0325 94.6564 35.5686 85.9685L27.4692 70.2047C26.3237 67.9753 24.509 66.1606 22.2797 65.0152L6.51591 56.9157C-2.17197 52.4519 -2.17199 40.0325 6.5159 35.5686L22.2797 27.4692C24.509 26.3237 26.3237 24.509 27.4692 22.2797L35.5686 6.51591Z" fill="#DFDFDF"/></svg></div>
+          </div>
+        {%-endfor-%}
+		</div>
+	</div>
+</section>
+{%-endif-%}
+{%-if settings.home_collection2_show-%}
+<section class="section section-collection section-collection-grid" id="grid-collection-2">
+	<div class="container-fluid">
+    <div class="s-wrapper">
+      <div class="s-heading"><div class="title"><h2>{{settings.home_collection2_subtitle}} <span>{{settings.home_collection2_title}}</span></h2></div></div>
+      <div class="s-content">
+        <div class="s-grid--main">
+            <div class="products-grid" 
+              data-handle="{{collections[settings.home_collection2].url}}" 
+              data-id="{{collections[settings.home_collection2].id}}" 
+              data-title="{{settings.home_collection2_title}}"
+              data-size="{{collections[settings.home_collection2].products.size}}"
+              data-limit="8" data-type="normal" data-view="4" >	
+              {%-for i in (1..8)-%}
+                <div class="product-loop product-loading {{forloop.index}}">
+                  {%-include 'product-loop-loading'-%}
+                </div>
+              {%-endfor-%}
+            </div>
+        </div>
+        <div class="s-action">
+          <a href="{{collections[settings.home_collection2].url}}" class="btn outline-1 has-svg">
+            <span class="text">{{settings.home_collection2_btn}}</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185H0C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+	</div>
+</section>
+{%-endif-%}
+{%-if settings.home_newarrival_show-%}
+{%- assign na_coll = collections[settings.home_newarrival] -%}
+{%- assign na_link = settings.home_newarrival_link | default: na_coll.url -%}
+{%- if na_coll == blank or na_coll.products.size == 0 -%}
+	{%- assign na_coll = collections['all'] -%}
+	{%- assign na_link = na_coll.url -%}
+{%- endif -%}
+{%- capture na_style -%}
+	{%- if settings.home_newarrival_title_color != blank -%}--na-title-color: {{settings.home_newarrival_title_color}};{%- endif -%}
+	{%- if settings.home_newarrival_title_em_color != blank -%}--na-title-em-color: {{settings.home_newarrival_title_em_color}};{%- endif -%}
+	{%- if settings.home_newarrival_desc_color != blank -%}--na-desc-color: {{settings.home_newarrival_desc_color}};{%- endif -%}
+	{%- if settings.home_newarrival_btn_bg != blank -%}--na-btn-bg: {{settings.home_newarrival_btn_bg}};{%- endif -%}
+	{%- if settings.home_newarrival_btn_color != blank -%}--na-btn-color: {{settings.home_newarrival_btn_color}};{%- endif -%}
+	{%- if settings.home_newarrival_btn_border != blank -%}--na-btn-border: {{settings.home_newarrival_btn_border}};{%- endif -%}
+	{%- if settings.home_newarrival_btn_bg_hover != blank -%}--na-btn-bg-hover: {{settings.home_newarrival_btn_bg_hover}};{%- endif -%}
+	{%- if settings.home_newarrival_btn_color_hover != blank -%}--na-btn-color-hover: {{settings.home_newarrival_btn_color_hover}};{%- endif -%}
+{%- endcapture -%}
+<section class="section section-collection section-newarrival swiper-style" id="slider-newarrival"{% if na_style != blank %} style="{{na_style}}"{% endif %}>
+	<div class="container-fluid">
+		<div class="s-wrapper">
+			{%-if settings.home_newarrival_img != blank-%}
+			<div class="s-media">
+				<a href="{{ na_link }}" aria-label="{{settings.home_newarrival_subtitle}} {{settings.home_newarrival_title}}">
+					<img class="lazyload" data-src="{{settings.home_newarrival_img}}" alt="{{settings.home_newarrival_subtitle}} {{settings.home_newarrival_title}}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+				</a>
+			</div>
+			{%-endif-%}
+			<div class="s-main">
+				<div class="s-heading">
+					<div class="title"><h2>{{settings.home_newarrival_subtitle | default: 'New'}} <span>{{settings.home_newarrival_title | default: 'Arrivals'}}</span></h2></div>
+					{%-assign na_desc = settings.home_newarrival_desc | default: 'Mandy Crimson’s pick for the latest drop'-%}
+					<p class="desc">{{na_desc}}</p>
+					<a href="{{na_coll.url}}" class="btn outline-1 has-svg">
+						<span class="text">{{settings.home_newarrival_btn | default: 'View all items'}}</span>
+						<span class="icon">
+              <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_3021_5880)">
+                  <path d="M20.23 8.67128L16.8438 5.25003C16.7624 5.16802 16.6656 5.10293 16.559 5.0585C16.4524 5.01408 16.338 4.99121 16.2225 4.99121C16.107 4.99121 15.9926 5.01408 15.886 5.0585C15.7794 5.10293 15.6826 5.16802 15.6012 5.25003C15.4383 5.41398 15.3468 5.63575 15.3468 5.86691C15.3468 6.09807 15.4383 6.31984 15.6012 6.48378L18.7162 9.62503H0.875C0.642936 9.62503 0.420376 9.71722 0.256282 9.88132C0.0921872 10.0454 0 10.268 0 10.5H0C0 10.7321 0.0921872 10.9547 0.256282 11.1188C0.420376 11.2828 0.642936 11.375 0.875 11.375H18.7688L15.6012 14.5338C15.5192 14.6151 15.4541 14.7119 15.4097 14.8185C15.3653 14.9252 15.3424 15.0395 15.3424 15.155C15.3424 15.2705 15.3653 15.3849 15.4097 15.4915C15.4541 15.5982 15.5192 15.6949 15.6012 15.7763C15.6826 15.8583 15.7794 15.9234 15.886 15.9678C15.9926 16.0122 16.107 16.0351 16.2225 16.0351C16.338 16.0351 16.4524 16.0122 16.559 15.9678C16.6656 15.9234 16.7624 15.8583 16.8438 15.7763L20.23 12.3813C20.7216 11.8891 20.9977 11.2219 20.9977 10.5263C20.9977 9.83066 20.7216 9.16347 20.23 8.67128Z" fill="currentColor"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_3021_5880">
+                    <rect width="21" height="21" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </span>
+					</a>
+				</div>
+				<div class="s-content">
+					<div class="s-slider--main">
+						<div class="swiper" data-perview="3.3">
+							<div class="products-slide swiper-wrapper" data-view="3">
+								{%- capture pl_cate -%}{{ settings.home_newarrival_subtitle | default: 'New' }} {{ settings.home_newarrival_title | default: 'Arrivals' }}{%- endcapture -%}
+								{%- assign pl_cate = pl_cate | strip -%}
+								{%-for item in na_coll.products limit: 12-%}
+								{%-assign pl = item-%}
+								<div class="swiper-slide">
+									<div class="product-loop normal">{%-include 'product-loop-simple'-%}</div>
+								</div>
+								{%-endfor-%}
+							</div>
+						</div>
+						<div class="swiper-navcontrol d-none">
+							<div class="swiper-button swiper-prev glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M21.6994 14.2285L15.3275 19.6886C15.2249 19.7766 15.1425 19.8858 15.086 20.0086C15.0295 20.1315 15.0003 20.2651 15.0003 20.4003C15.0003 20.5355 15.0295 20.6692 15.086 20.792C15.1425 20.9149 15.2249 21.024 15.3275 21.112L21.6994 26.5722C22.3076 27.0933 23.2471 26.6613 23.2471 25.8605L23.2471 14.9386C23.2471 14.1378 22.3076 13.7058 21.6994 14.2285Z" fill="#333333"/></svg></span></div>
+							<div class="swiper-button swiper-next glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M18.5477 26.5711L24.9195 21.111C25.0222 21.0229 25.1046 20.9138 25.1611 20.7909C25.2176 20.6681 25.2468 20.5344 25.2468 20.3992C25.2468 20.264 25.2176 20.1304 25.1611 20.0076C25.1046 19.8847 25.0222 19.7755 24.9195 19.6875L18.5477 14.2274C17.9395 13.7063 17 14.1383 17 14.9391L17 25.861C17 26.6617 17.9395 27.0938 18.5477 26.5711Z" fill="#333333"/></svg></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{%-endif-%}
+{%- if settings.home_bannergif_show -%}
+  <section class="section section-bannergif">
+    <a href="{{ settings.home_bannergif_url }}">
+      <img src="{{ settings.home_bannergif_img }}" alt="{{ settings.home_bannergif_alt }}"/>
+    </a>
+  </section>
+{%-endif-%}
+{%-if settings.home_banners_show -%}
+{%- assign lb_count = 0 -%}
+{%- assign lb_left = '' -%}
+{%- assign lb_right = '' -%}
+{%- assign lb_btn = settings.home_banners_btn | default: 'BUY THIS OUTFIT' -%}
+{%- for i in (1..4) -%}
+  {%- capture show -%}home_banner{{i}}_show{%- endcapture -%}
+  {%- capture img -%}home_banner{{i}}_img{%- endcapture -%}
+  {%- capture imghover -%}home_banner{{i}}_imghover{%- endcapture -%}
+  {%- capture title -%}home_banner{{i}}_title{%- endcapture -%}
+  {%- capture link -%}home_banner{{i}}_url{%- endcapture -%}
+  {%- if settings[show] -%}
+    {%- assign lb_count = lb_count | plus: 1 -%}
+    {%- assign lb_shape = 1 -%}
+    {%- if lb_count == 1 or lb_count == 4 -%}{%- assign lb_shape = 0 -%}{%- endif -%}
+    {%- assign lb_imgs = '' -%}
+    {%- assign lb_colls = '' -%}
+    {%- assign lb_has_coll = false -%}
+    {%- for j in (1..4) -%}
+      {%- capture pimg -%}home_banner{{i}}_popup_img{{j}}{%- endcapture -%}
+      {%- capture pcoll -%}home_banner{{i}}_popup_coll{{j}}{%- endcapture -%}
+      {%- if settings[pimg] != blank -%}
+        {%- assign lb_slide_coll = '' -%}
+        {%- if settings[pcoll] != blank -%}{%- assign lb_pcoll = settings[pcoll] -%}{%- assign lb_slide_coll = collections[lb_pcoll].url -%}{%- endif -%}
+        {%- if lb_slide_coll != blank -%}{%- assign lb_has_coll = true -%}{%- endif -%}
+        {%- assign lb_imgs = lb_imgs | append: settings[pimg] | append: '|' -%}
+        {%- assign lb_colls = lb_colls | append: lb_slide_coll | append: '|' -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- capture lb_item -%}
+    {%- if lb_has_coll -%}
+    <div class="lookbook-card js-lookbook-open{% if lb_shape == 0 %} is-tall{% endif %}" role="button" tabindex="0" data-lookbook-slot="{{ i }}" data-collections="{{lb_colls}}" data-images="{{lb_imgs}}">
+    {%- else -%}
+    <a href="{{settings[link]}}" class="lookbook-card{% if lb_shape == 0 %} is-tall{% endif %}" data-lookbook-slot="{{ i }}">
+    {%- endif -%}
+      <span class="lookbook-card--media">
+        <img class="lookbook-card--primary" src="{{ settings[img] | escape }}" alt="{{ settings[title] | escape }}" width="756" height="{% if lb_shape == 0 %}1034{% else %}745{% endif %}" loading="lazy" decoding="async" />
+        {%- if settings[imghover] != blank -%}
+        <img class="lookbook-card--hover" src="{{ settings[imghover] | escape }}" alt="" width="756" height="{% if lb_shape == 0 %}1034{% else %}745{% endif %}" loading="eager" fetchpriority="low" decoding="async" />
+        {%- endif -%}
+      </span>
+      <span class="lookbook-card--btn">
+        <svg class="lookbook-card--heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 15" aria-hidden="true" focusable="false"><path d="M11.666 0C10.915 0.012 10.181 0.221 9.537 0.608C8.893 0.994 8.363 1.543 8 2.2C7.636 1.543 7.105 0.994 6.461 0.608C5.818 0.221 5.083 0.012 4.333 0C3.136 0.052 2.008 0.576 1.197 1.456C0.385 2.337-.046 3.503 0 4.7C0 7.731 3.19 11.042 5.866 13.287C6.463 13.789 7.219 14.064 8 14.064C8.78 14.064 9.535 13.789 10.133 13.287C12.809 11.042 16 7.731 16 4.7C16.045 3.503 15.614 2.337 14.802 1.456C13.99 0.576 12.863 0.052 11.666 0Z"/></svg>
+        <span class="lookbook-card--btn-text">{{lb_btn}}</span>
+      </span>
+    {%- if lb_has_coll -%}</div>{%- else -%}</a>{%- endif -%}
+    {%- endcapture -%}
+    {%- assign lb_side = lb_count | modulo: 2 -%}
+    {%- if lb_side == 1 -%}
+      {%- assign lb_left = lb_left | append: lb_item -%}
+    {%- else -%}
+      {%- assign lb_right = lb_right | append: lb_item -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="section section-lookbook">
+  <div class="container-fluid">
+    <div class="s-wrapper">
+      <div class="s-heading"><div class="title"><h2{% if settings.home_banners_title_color != blank %} style="color: {{settings.home_banners_title_color}}"{% endif %}>{{settings.home_banners_subtitle}}&nbsp;<span{% if settings.home_banners_title_em_color != blank %} style="color: {{settings.home_banners_title_em_color}}"{% endif %}>{{settings.home_banners_title}}</span>&nbsp;{{settings.home_banners_title2}}</h2></div></div>
+      <div class="s-content">
+        <div class="lookbook-grid">
+          <div class="lookbook-col">{{lb_left}}</div>
+          <div class="lookbook-col">{{lb_right}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="lookbook-popup" id="lookbook-popup" hidden>
+  <div class="lookbook-popup--inner" role="dialog" aria-modal="true" aria-labelledby="lookbook-popup-title">
+    <div class="lookbook-popup--media">
+      <div class="swiper lookbook-popup--slider"><div class="swiper-wrapper"></div></div>
+      <div class="lookbook-popup--nav">
+        <button type="button" class="lookbook-popup--arrow lookbook-popup--prev" aria-label="Ảnh trước"><img src="{{ 'lookbook-caret.svg' | asset_url }}" width="25" height="25" alt=""></button>
+        <button type="button" class="lookbook-popup--arrow lookbook-popup--next" aria-label="Ảnh sau"><img src="{{ 'lookbook-caret.svg' | asset_url }}" width="25" height="25" alt=""></button>
+      </div>
+    </div>
+    <div class="lookbook-popup--content">
+      <h3 class="lookbook-popup--title" id="lookbook-popup-title">{{settings.home_banners_popup_title}} <span>{{settings.home_banners_popup_title2}}</span></h3>
+      <div class="lookbook-popup--scroll">
+        <div class="products-grid lookbook-popup--products" data-view="3"></div>
+      </div>
+    </div>
+    <button type="button" class="lookbook-popup--close js-lookbook-close" aria-label="Đóng"><img src="{{ 'lookbook-close.svg' | asset_url }}" width="27" height="27" alt=""></button>
+  </div>
+  <template id="lookbook-popup-loading">
+    {%- for i in (1..4) -%}
+    <div class="product-tile product-loop product-loading">{%- include 'product-loop-loading' -%}</div>
+    {%- endfor -%}
+  </template>
+</div>
+{%-endif-%}
+{%- comment -%} Banner cuối trang: nơ sticky + nền trắng qua banner-thanks (theme.liquid) {%- endcomment -%}
+
+
+
+

@@ -1,16 +1,22 @@
 # Mandy Crimson — frontend cục bộ
 
-Bản chụp giao diện công khai từ https://mandy-crimson.myharavan.com/, tải ngày 03/11/2026. Giữ HTML, CSS, JavaScript, ảnh và font của storefront để chỉnh sửa trực tiếp trên máy. Không cần npm install.
+Bản theme Liquid hiện hành nằm trong `haravan-theme/`, dựa trên ZIP `mc-v3_6a2d6edb8f6842cdbdb723f0d20da609.zip` xuất từ Haravan. Xem [hướng dẫn theme Haravan](HARAVAN-THEME.md).
+
+`dist/` lưu bản chụp storefront ngày 03/11/2026 và các trang mô phỏng như checkout. Mã giao diện Haravan được chỉnh trong `haravan-theme/`.
 
 ## Chạy
 
-Nhấp đúp **start.cmd**, hoặc mở terminal tại thư mục này và chạy:
+Demo tại **http://127.0.0.1:4182** dựng HTML, CSS và JS từ `haravan-theme/`. Dữ liệu mẫu nằm trong `source/haravan-preview/` và `dist/data/`. Lần đầu hoặc sau khi sửa theme, chạy:
 
 ```powershell
-python server.py
+npm ci
+npm run build:preview
+npm start
 ```
 
-Cũng có thể chạy `npm start`. Mở **http://127.0.0.1:4173**. Dừng bằng Ctrl+C. Nếu cổng bị chiếm, chạy `python server.py --port 4174` rồi mở cổng tương ứng. Không mở HTML bằng `file://` vì giao diện dùng đường dẫn tuyệt đối và AJAX.
+Sau khi đã dựng demo, có thể mở lại bằng **start.cmd**. `python server.py` vẫn chạy bản chụp HTML cũ tại cổng 4173. Cổng 4182 dùng giỏ hàng và checkout mô phỏng.
+
+Sau mỗi lần dựng, tài nguyên theme đổi mã phiên bản theo nội dung. Localhost trả `Cache-Control: no-store`. Bản xuất Pages cập nhật cả service worker khi bản dựng hoặc dữ liệu mẫu thay đổi.
 
 ## Chỉnh sửa
 
@@ -54,7 +60,7 @@ Server chỉ lắng nghe localhost và phục vụ dữ liệu đã lưu. Nó cu
 
 Đây là mã frontend đã được máy chủ render, không phải bản export theme Haravan: không có mã Liquid gốc, schema cấu hình theme, SCSS nguồn, dữ liệu quản trị hay backend. Muốn chỉnh trong Haravan cần chủ cửa hàng xuất theme từ trang quản trị.
 
-## Tải lại từ nguồn
+## Làm mới bản chụp HTML cũ
 
 Các script dùng thư viện chuẩn Python, yêu cầu mạng. **Chạy lại sẽ ghi đè các file đã chỉnh trong `dist/`; hãy sao lưu trước.**
 
@@ -71,13 +77,15 @@ python scripts/apply_visual_fixes.py
 
 ## Website công khai và chỉnh sửa từ điện thoại
 
-GitHub Pages: **https://zney295.github.io/demo-DesignWeb/**. Workflow `.github/workflows/pages.yml` tự xuất bản khi push vào `main`. `scripts/build_pages.py` tạo `_site/` từ `dist/`, điều chỉnh đường dẫn cho project Pages và giữ nguyên các file dùng khi chạy Python cục bộ.
+GitHub Pages: **https://zney295.github.io/demo-DesignWeb/**. Workflow `.github/workflows/pages.yml` dựng cùng theme với localhost rồi xuất bản khi push vào `main`. `scripts/build_pages.py` ghép bản dựng với các trang mô phỏng như checkout và điều chỉnh đường dẫn cho Pages.
 
 Pages phục vụ bản frontend tĩnh. Service worker trong `scripts/pages/` cung cấp catalog, tìm kiếm và giỏ hàng demo; giỏ được lưu riêng trong trình duyệt và không tạo đơn hàng thật. Đăng nhập, gửi biểu mẫu và thanh toán chưa có backend. Công cụ upload ảnh `/__editor/` chỉ dùng trên server Python cục bộ, không được xuất bản trên Pages.
 
 Kiểm tra bản xuất trước khi push:
 
 ```sh
+npm ci
+npm run build:preview
 python scripts/build_pages.py --base-path /demo-DesignWeb
 node --test scripts/pages/pages.test.cjs
 ```

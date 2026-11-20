@@ -1,0 +1,173 @@
+{%-assign coll_id = collection.id | append: ''-%}
+{% assign collectionUrl = collection.url %}
+{% assign linkHandleMain = blank %}
+{% assign found = false %}
+{% for link in linklists[settings.menu_collection_cates].links %}
+  {% if link.url == collectionUrl %}
+    {% assign linkHandleMain = link %}
+    {% assign found = true %}
+    {% break %}
+  {% endif %}
+  {% for l in linklists[link.handle].links %}    
+    {% if l.url == collectionUrl %}
+      {% assign linkHandleMain = link %}
+      {% assign found = true %}
+      {% break %}
+    {% endif %}
+    {% for ll in linklists[l.handle].links %}
+      {% if ll.url == collectionUrl %}
+        {% assign linkHandleMain = l %}
+        {% assign found = true %}
+        {% break %}
+      {% endif %}
+      {% for lll in linklists[ll.handle].links %}
+        {% if lll.url == collectionUrl %}
+          {% assign linkHandleMain = ll %}
+          {% assign found = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if found %}{% break %}{% endif %}
+    {% endfor %}
+    {% if found %}{% break %}{% endif %}
+  {% endfor %}
+  {% if found %}{% break %}{% endif %}
+{% endfor %}
+{%- assign cateMenuHandle = settings.menu_collection_cates -%}
+{%- if found and linklists[linkHandleMain.handle].links.size > 0 -%}
+  {%- assign cateMenuHandle = linkHandleMain.handle -%}
+{%- endif -%}
+{% assign sizes = settings.values_size_filter | split:"," %}
+
+{% paginate collection.products by settings.pagination_limit %}
+  <div class="collection-layout collection-default" id="collection-page" data-id="{{coll_id}}" data-handle="{{collectionUrl}}">
+  	<div class="collection-wrapper">
+  		<div class="breadcrumb-wrapper d-none"><div class="container-fluid">{%include 'breadcrumb'%}</div></div>
+      <div class="collection-title d-none">
+				<div class="container-fluid"><h1>{%-if collection.handle == 'all'-%}Tất cả sản phẩm{%-else-%}{{collection.title}}{%-endif-%}</h1></div>
+			</div>
+      {%-if settings.show_collection_cates-%}
+  		<div class="collection-cate">
+        <div class="container-fluid">
+          <div class="cate-nav">
+            <button type="button" class="cate-nav--arrow cate-nav--prev" aria-label="Previous"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="cate-menu render-ajax">
+              <div class="cate-menu--list">
+                {%-for i in (1..6)-%}
+                  <div class="cate-menu--item"><div class="box none"><a href="#" class=""><span>...</span></a></div></div>
+                {%-endfor-%}
+              </div>
+            </div>
+            <button type="button" class="cate-nav--arrow cate-nav--next" aria-label="Next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+			</div>
+      {%-endif-%}
+      {%-if settings.show_collection_filter and settings.use_color_filter-%}
+      <div class="collection-colorbar">
+        <div class="colorbar">
+          <div class="container-fluid">
+            <div class="colorbar--toggle">
+              <button type="button" class="colorbar--btn js-colorbar-toggle" aria-expanded="false">FILTER BY COLOR</button>
+            </div>
+            <div class="colorbar--panel">
+              <div class="filter-group colorbar--group">
+                <div class="filter-color" id="filter-color"><ul class="checkbox-list"></ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {%-endif-%}
+     
+  		<div class="collection-body js-body-grid-3">
+  			<div class="container-fluid">
+  				<div class="grid-section">
+            {% comment %}<div class="gridfilter-section">{% include 'collection-filter' %}</div>{% endcomment %}
+  					<div class="gridcount-section">				
+  						<div class="filter-wrapper--grid ajax-render">
+  							{%- if collection.products.size == 0 -%}  
+  							<div class="grid-empty alert-info">Chưa có sản phẩm nào trong danh mục này</div>
+  							{%- else -%}
+  							<div class="grid-products">		
+  								{%-for i in (1..18)-%}
+  								<div class="product-tile product-loop product-loading {{forloop.index}}">{% include 'product-loop-loading' %}</div>
+  								{%-endfor-%}
+  							</div>
+  							{%-endif-%}
+  						</div>
+  						<div class="actions-wrapper--row collection-pagi d-none" data-current="" data-pages="">
+  							{%- include 'pagination-default' -%}
+  						</div>
+  					</div>
+  				</div>
+  			</div>
+  		</div>
+  	</div>
+    <div class="collection-filter--mb">
+  		<div class="sidebar-tab">
+				<div class="sidebar-tabnav">
+          {%-if settings.show_collection_sortby-%}
+					<h4 data-filter="sort">{{settings.title_collection_sortby}}</h4>
+          {%-endif-%}
+					<button class="close-sidebar" data-id="sidebar-filter"><svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6.5L6 18.5M6 6.5L18 18.5" stroke="#000102" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+				</div>
+  			<div class="sidebar-tablist">
+          {%-if settings.show_collection_sortby-%}
+					<div class="sidebar-boxscrol" data-filter="sort">
+						<div class="sidebar-box filter-group sidebar-box--show" id="sidebar-box--mb-sort">
+              <div class="sidebar-box--block">
+                <div class="sidebar-box--subtitle">
+                  <span>{{settings.title_collection_sortby}}</span>
+                  <span class="icon-control"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.33325 7.59375L10.3333 12.5937L15.3333 7.59375" stroke="#2D2A2C" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <div class="sidebar-box--content filter-sort" id="filter-sort">
+                  
+                </div>
+              </div>
+            </div>
+					</div>
+          {%-endif-%}
+  			</div>
+  		</div>
+  	</div>  	
+    <a href="#" class="overlay sidebar-overlay"></a>
+  </div>
+{% endpaginate %}  
+<input type="text" class="d-none" id="coll-handle" value="{% if collection.handle == 'all' %}(collectionid:product>0){% else %}(collectionid:product={{collection.id}}){% endif %}" />
+
+<script>
+	var data_menucate = [
+		{%- if cateMenuHandle != blank and linklists[cateMenuHandle].links.size > 0 -%}
+			{% for linkMain in linklists[cateMenuHandle].links %}
+				{
+					"current": {%-if linkMain.active-%}true{%-else-%}false{%endif%},
+					"title": "{%if linkMain.title contains ' | '%}{{linkMain.title | split: ' | ' | first }}{%else%}{{linkMain.title}}{%endif%}",
+					"img": 		{%if linkMain.title contains ' | '%}"{{linkMain.title | split: ' | ' | last }}"{%else%}null{%endif%},
+					"link": "{{linkMain.url}}",
+					"subcate": [
+						{%- if linklists[linkMain.handle] != empty -%}
+							{% for linkSub in linklists[linkMain.handle].links %}
+								{
+									"current": {%-if linkSub.active-%}true{%-else-%}false{%endif%},
+									"title": "{%if linkSub.title contains ' | '%}{{linkSub.title | split: ' | ' | first }}{%else%}{{linkSub.title}}{%endif%}",
+									"img": {%if linkSub.title contains ' | '%}"{{linkSub.title | split: ' | ' | last }}"{%else%}null{%endif%},
+									"link": "{{linkSub.url}}"	
+								}{%- unless forloop.last -%},{%- endunless -%}
+							{%- endfor -%}
+						{%- endif-%}	
+					]		
+				}{%- unless forloop.last -%},{%- endunless -%}
+			{%- endfor -%}
+		{%- endif-%}																	   																								
+	];
+	var data_size = [
+		{% for item in sizes %}
+			"{{ item }}"{%- unless forloop.last -%},{%- endunless -%}
+		{% endfor %}
+	];
+</script>
+
+
+
+

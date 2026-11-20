@@ -1,0 +1,32 @@
+<div class="layout-blogs">
+	{% paginate blog.articles by settings.blogs_pagination_limit %}
+	<div class="breadcrumb-wrapper"><div class="container-fluid">{%include 'breadcrumb'%}</div></div>
+	<div class="wrapper-contentBlogs">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-lg-9 col-md-12 col-12 boxBlog-left">
+					<div class="listBlogs-content">	
+						<div class="heading-page"><h1>{{blog.title}}</h1></div>
+						<div class="list-article-content blog-posts">
+							{%if blog.articles.size == 0%}
+							<p class="txt-noArticle">Chưa có bài viết nào trong mục này</p>
+							{%else%}
+							{% for article in blog.articles limit: settings.blogs_pagination_limit %}
+							{% include 'article-image' with article:article %}
+  							{%- include 'article-loop'-%}
+							{% endfor %}
+							{%endif%}
+						</div>
+						<div class="pagination-shop pagi  text-center">				
+							{% include 'pagination-default' %}				
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-12 col-12 boxBlog-right">				
+					{% include 'sidebar-blog' %}	
+				</div>
+			</div>
+		</div>
+	</div>
+	{% endpaginate %}
+</div>

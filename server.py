@@ -15,24 +15,33 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-PRODUCTS = json.loads((DIST / 'data/products.json').read_text(encoding='utf-8'))
-BY_ID = {p['id']: p for p in PRODUCTS}
-BY_HANDLE = {p['handle']: p for p in PRODUCTS}
-VARIANTS = {str(v['id']): (p, v) for p in PRODUCTS for v in p['variants']}
-COLLECTIONS = {}
-COLLECTION_IDS = {}
-for datafile in (DIST / 'data').glob('collection-*.json'):
-    handle = datafile.stem.removeprefix('collection-')
-    raw = json.loads(datafile.read_text(encoding='utf-8'))['products']
-    COLLECTIONS[handle] = [BY_ID[p['id']] for p in raw if p['id'] in BY_ID]
-    page = DIST / 'collections' / handle / 'index.html'
-    if page.exists():
-        m = re.search(r'id="collection-page"[^>]*data-id="(\d+)"', page.read_text(encoding='utf-8'))
-        if m:
-            COLLECTION_IDS[m.group(1)] = handle
+THEME_PREVIEW = None
 SESSIONS = {}
 LOCK = threading.RLock()
 SETTINGS_FILE = ROOT / 'local-settings.json'
+
+
+def load_catalog(directory):
+    products = json.loads((directory / 'data/products.json').read_text(encoding='utf-8'))
+    by_id = {product['id']: product for product in products}
+    by_handle = {product['handle']: product for product in products}
+    variants = {str(variant['id']): (product, variant)
+                for product in products for variant in product['variants']}
+    collections = {}
+    collection_ids = {}
+    for datafile in (directory / 'data').glob('collection-*.json'):
+        handle = datafile.stem.removeprefix('collection-')
+        raw = json.loads(datafile.read_text(encoding='utf-8'))['products']
+        collections[handle] = [by_id[product['id']] for product in raw if product['id'] in by_id]
+        page = directory / 'collections' / handle / 'index.html'
+        if page.is_file():
+            match = re.search(r'id="collection-page"[^>]*data-id="(\d+)"', page.read_text(encoding='utf-8'))
+            if match:
+                collection_ids[match[1]] = handle
+    return products, by_handle, variants, collections, collection_ids
+
+
+PRODUCTS, BY_HANDLE, VARIANTS, COLLECTIONS, COLLECTION_IDS = load_catalog(DIST)
 
 
 def local_settings():
@@ -41,8 +50,9 @@ def local_settings():
     return {'plusButtonImage': '/assets/custom/quick-add.svg'}
 
 
-def cart_json(items):
-    return {'token': 'local-preview', 'note': '', 'attributes': {}, 'currency': 'VND',
+def cart_json(session):
+    items = session['items']
+    return {'token': 'local-preview', 'note': session['note'], 'attributes': {}, 'currency': 'VND',
             'items': list(items.values()), 'item_count': sum(i['quantity'] for i in items.values()),
             'total_price': sum(i['line_price'] for i in items.values()),
             'original_total_price': sum(i['line_price'] for i in items.values()),
@@ -51,8 +61,13 @@ def cart_json(items):
 
 def line_item(variant_id, quantity):
     p, v = VARIANTS[str(variant_id)]
+    title = p['title']
+    colour_index = next((i for i, name in enumerate(p['options']) if re.search(r'màu|color|colour', name, re.I)), None)
+    if colour_index is not None:
+        colour = v['options'][colour_index]
+        title = colour + ' ' + re.sub(r'(^|[\s-])' + re.escape(colour) + r'(?=$|[\s-])', ' ', title, flags=re.I).strip()
     return {'id': v['id'], 'key': str(v['id']), 'variant_id': v['id'], 'product_id': p['id'],
-            'title': p['title'], 'product_title': p['title'], 'variant_title': v['title'],
+            'title': title, 'product_title': title, 'variant_title': v['title'],
             'handle': p['handle'], 'url': p['url'], 'image': p['featured_image'],
             'featured_image': {'url': p['featured_image'], 'alt': p['title']},
             'price': v['price'], 'original_price': v['price'], 'final_price': v['price'],
@@ -69,7 +84,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(DIST), **kwargs)
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-cache')
+        self.send_header('Cache-Control', 'no-store' if THEME_PREVIEW else 'no-cache')
         if self.new_cookie:
             self.send_header('Set-Cookie', self.new_cookie)
         super().end_headers()
@@ -80,7 +95,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != 'HEAD':
+            self.wfile.write(body)
 
     def session(self):
         cookie = SimpleCookie()
@@ -92,7 +108,7 @@ class Handler(SimpleHTTPRequestHandler):
         with LOCK:
             if token not in SESSIONS:
                 token = secrets.token_hex(16)
-                SESSIONS[token] = {}
+                SESSIONS[token] = {'items': {}, 'note': ''}
                 self.new_cookie = f'mandy_local={token}; Path=/; HttpOnly; SameSite=Lax'
             return SESSIONS[token]
 
@@ -113,6 +129,15 @@ class Handler(SimpleHTTPRequestHandler):
             key = terms[0].casefold()
             products = [p for p in products if key in (p['title'] + ' ' + ' '.join(p.get('tags') or []) + ' ' + ' '.join(v.get('sku') or '' for v in p['variants'])).casefold()]
         variants = re.findall(r'variant:product=([^)]*)', q)
+        colours = re.findall(r'colour:product=([^)]*)', q)
+        if colours:
+            def matches_colour(product):
+                index = next((i for i, name in enumerate(product['options']) if re.search(r'màu|color|colour', name, re.I)), None)
+                if index is not None:
+                    return any(v['options'][index].casefold() == colour.casefold() for v in product['variants'] for colour in colours)
+                title = ' ' + re.sub(r'[-_]', ' ', product['title'].casefold()) + ' '
+                return any(' ' + colour.casefold() + ' ' in title for colour in colours)
+            products = [product for product in products if matches_colour(product)]
         if variants:
             products = [p for p in products if any(value.casefold() in ' '.join(v['options']).casefold() for v in p['variants'] for value in variants)]
         prices = [(op, float(value) * 100) for op, value in re.findall(r'price:product([<>]=?|=)(\d+(?:\.\d+)?)', q)]
@@ -133,6 +158,9 @@ class Handler(SimpleHTTPRequestHandler):
             limit, page = 50, 1
         return {'products': products[(page - 1) * limit:page * limit], 'total': total}
 
+    def do_HEAD(self):
+        self.do_GET()
+
     def do_GET(self):
         u = urlsplit(self.path)
         path = unquote(u.path).rstrip('/') or '/'
@@ -141,6 +169,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(local_settings())
         if path == '/cart.js':
             return self.reply(cart_json(self.session()))
+        if path == '/data/products.json' and THEME_PREVIEW and (THEME_PREVIEW / 'data/products.json').is_file():
+            return self.reply(PRODUCTS)
         if path == '/account.js':
             return self.reply({'customer': None})
         if path in ('/search.js', '/products.json'):
@@ -183,8 +213,26 @@ class Handler(SimpleHTTPRequestHandler):
             if original != dest.name and dest.with_name(original).exists():
                 dest = dest.with_name(original)
         if dest.is_file():
+            if THEME_PREVIEW:
+                override = THEME_PREVIEW / dest.relative_to(DIST)
+                if override.is_file() and dest.suffix == '.html':
+                    return self.reply(override.read_text(encoding='utf-8'), content_type='text/html; charset=utf-8')
             self.path = '/' + dest.relative_to(DIST).as_posix()
-            return super().do_GET()
+            return super().do_HEAD() if self.command == 'HEAD' else super().do_GET()
+        if THEME_PREVIEW and (path == '/' or path.startswith(('/theme-assets/', '/pages/', '/account', '/search', '/collections', '/products/', '/blogs/'))):
+            override = THEME_PREVIEW / relative
+            if override.is_dir():
+                override /= 'index.html'
+            if override.is_file():
+                import mimetypes
+                mime = mimetypes.guess_type(override.name)[0] or 'application/octet-stream'
+                self.send_response(200)
+                self.send_header('Content-Type', mime)
+                self.send_header('Content-Length', str(override.stat().st_size))
+                self.end_headers()
+                if self.command != 'HEAD':
+                    self.wfile.write(override.read_bytes())
+                return
         return self.send_error(404, 'Page or asset unavailable in captured source. See mirror-report.json.')
 
     def do_POST(self):
@@ -224,7 +272,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(settings)
         if not path.startswith('/cart/') and path != '/cart':
             return self.reply({'error': 'Bản frontend cục bộ chưa kết nối đăng nhập hay gửi biểu mẫu.'}, 501)
-        items = self.session()
+        session = self.session()
+        items = session['items']
         try:
             with LOCK:
                 result = None
@@ -234,6 +283,7 @@ class Handler(SimpleHTTPRequestHandler):
                     result = items[variant_id] = line_item(variant_id, quantity)
                 elif path == '/cart/clear.js':
                     items.clear()
+                    session['note'] = ''
                 elif path in ('/cart/change.js', '/cart/update.js', '/cart'):
                     updates = data.get('updates', {})
                     if 'id' in data:
@@ -250,9 +300,11 @@ class Handler(SimpleHTTPRequestHandler):
                             items[variant_id] = line_item(variant_id, quantity)
                         else:
                             items.pop(variant_id, None)
+                    if path == '/cart/update.js' and 'note' in data:
+                        session['note'] = str(data['note'] or '')
                 else:
                     return self.reply({'error': 'Local preview endpoint unavailable'}, 501)
-                return self.reply(result if result else cart_json(items))
+                return self.reply(result if result else cart_json(session))
         except (KeyError, ValueError, IndexError, TypeError):
             return self.reply({'status': 422, 'description': 'Sản phẩm hoặc số lượng không hợp lệ.'}, 422)
 
@@ -260,7 +312,14 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=4173)
+    parser.add_argument('--theme-preview', type=Path, help='Directory containing a locally rendered Haravan theme')
     args = parser.parse_args()
+    if args.theme_preview:
+        THEME_PREVIEW = args.theme_preview.resolve()
+        if not (THEME_PREVIEW / 'index.html').is_file():
+            parser.error('--theme-preview must point to a rendered theme directory')
+        if (THEME_PREVIEW / 'data/products.json').is_file():
+            PRODUCTS, BY_HANDLE, VARIANTS, COLLECTIONS, COLLECTION_IDS = load_catalog(THEME_PREVIEW)
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
     print(f'Local: http://127.0.0.1:{args.port}', flush=True)
     print('Edit dist/ files and refresh the browser. Ctrl+C to stop.', flush=True)

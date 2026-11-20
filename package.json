@@ -4,8 +4,13 @@
   "private": true,
   "description": "Editable local snapshot of the public Mandy Crimson storefront",
   "scripts": {
-    "start": "python server.py",
-    "dev": "python server.py",
+    "start": "python server.py --port 4182 --theme-preview output/haravan-zip-preview",
+    "dev": "npm start",
+    "build:preview": "node scripts/build_haravan_preview.cjs",
     "refresh": "python scripts/capture_data.py && python scripts/mirror.py && python scripts/apply_feedback.py && python scripts/apply_autumn_images.py && python scripts/build_bow_comparison.py && python scripts/apply_visual_fixes.py"
+  },
+  "devDependencies": {
+    "liquidjs": "10.30.1",
+    "sass": "1.108.2"
   }
 }

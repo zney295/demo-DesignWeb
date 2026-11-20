@@ -1,0 +1,12 @@
+{%- layout none -%}
+{%- paginate search.results by 8 -%}
+{%- if search.results.size == 0 -%}
+	nullsearch
+{%- else -%}
+	[
+		{%- for product in search.results -%}
+			{{ product | json }}{%- unless forloop.last -%},{%- endunless -%}
+		{%- endfor -%}
+	]
+{%- endif -%}
+{%- endpaginate -%}

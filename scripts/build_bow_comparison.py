@@ -44,7 +44,7 @@ footer = re.search(r'<footer\b.*?</footer>', home, re.S)[0]
 scene = photo_section + '\n' + footer + '\n</div>'
 shared_pages = 0
 for page in DIST.rglob('*.html'):
-    if page == home_path or any(part in page.parts for part in ('page-2', 'checkout', '__editor')):
+    if page == home_path or any(part in page.parts for part in ('page-2', 'cart', 'checkout', '__editor')):
         continue
     text = page.read_text(encoding='utf-8')
     if 'class="main-header"' not in text:

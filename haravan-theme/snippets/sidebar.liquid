@@ -1,0 +1,122 @@
+<div class="sidebar-main">
+	<div class="sidebar-wrapper sidebar-right sidebar-cart" id="sidebar-cart">
+		<div class="sidebar-nav">
+			<div class="sidebar-head">
+        <h4>Giỏ hàng của bạn</h4>
+				<button class="close-sidebar" data-id="sidebar-cart"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 11 11" fill="none"><path d="M10.5 0.5L0.5 10.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.5 0.5L10.5 10.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+			</div>
+			<div class="sidebar-body">
+				<div class="list-sidebar-cart ajaxSidebarcart"></div>
+			</div>
+			<div class="sidebar-foot">
+				<div class="line-total">
+					<div class="line" id="sidebar-cart--total"> <div class="text">Tạm tính <span>(0 sản phẩm)</span></div> <div class="number">0₫</div></div>
+          <div class="line"><i>(Phí vận chuyển được tính tại bước thanh toán)</i></div>
+				</div>
+				<div class="line-actions">
+          <a href="/cart" class="btn has-svg btn-third">
+            <span>XEM GIỎ HÀNG</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g clip-path="url(#clip0_111)"><path d="M5.25 18.0005C6.07842 18.0005 6.74999 17.3289 6.74999 16.5005C6.74999 15.6721 6.07842 15.0005 5.25 15.0005C4.42157 15.0005 3.75 15.6721 3.75 16.5005C3.75 17.3289 4.42157 18.0005 5.25 18.0005Z" fill="currentColor"/><path d="M12.75 18.0005C13.5784 18.0005 14.25 17.3289 14.25 16.5005C14.25 15.6721 13.5784 15.0005 12.75 15.0005C11.9216 15.0005 11.25 15.6721 11.25 16.5005C11.25 17.3289 11.9216 18.0005 12.75 18.0005Z" fill="currentColor"/><path d="M14.8125 9.8715C14.7037 10.2676 14.4679 10.6171 14.1412 10.8661C13.8145 11.1152 13.415 11.25 13.0042 11.25H5.41275C5.35143 11.2495 5.29249 11.2262 5.24742 11.1846C5.20236 11.143 5.1744 11.0861 5.169 11.025L4.527 6H7.875C8.17337 6 8.45952 5.88147 8.6705 5.6705C8.88147 5.45952 9 5.17337 9 4.875C9 4.57663 8.88147 4.29048 8.6705 4.0795C8.45952 3.86853 8.17337 3.75 7.875 3.75H4.23975L4.04325 2.20425C3.97195 1.59707 3.68023 1.03719 3.22345 0.630869C2.76666 0.224545 2.1766 5.47516e-05 1.56525 0L1.125 0C0.826631 0 0.540483 0.118526 0.329505 0.329505C0.118526 0.540483 0 0.826631 0 1.125C0 1.42337 0.118526 1.70952 0.329505 1.9205C0.540483 2.13147 0.826631 2.25 1.125 2.25H1.56525C1.62657 2.25051 1.68551 2.27383 1.73058 2.31543C1.77564 2.35703 1.8036 2.41391 1.809 2.475L2.934 11.295C3.00514 11.9024 3.2969 12.4626 3.75386 12.8691C4.21082 13.2756 4.80115 13.5001 5.41275 13.5H13.0042C13.9073 13.4995 14.7852 13.2026 15.5033 12.655C16.2213 12.1074 16.7399 11.3392 16.9792 10.4685L16.9912 10.4235C17.0371 10.2568 17.044 10.0817 17.0112 9.91189C16.9784 9.74209 16.907 9.58212 16.8024 9.44442C16.6977 9.30672 16.5628 9.19499 16.408 9.11791C16.2532 9.04084 16.0827 9.00049 15.9097 9C15.6636 8.99995 15.4243 9.08061 15.2284 9.22963C15.0325 9.37864 14.8909 9.58779 14.8252 9.825L14.8125 9.8715Z" fill="currentColor"/><path d="M16.875 2.25H15.75V1.125C15.75 0.826631 15.6315 0.540483 15.4205 0.329505C15.2095 0.118526 14.9234 0 14.625 0C14.3266 0 14.0405 0.118526 13.8295 0.329505C13.6185 0.540483 13.5 0.826631 13.5 1.125V2.25H12.375C12.0766 2.25 11.7905 2.36853 11.5795 2.5795C11.3685 2.79048 11.25 3.07663 11.25 3.375C11.25 3.67337 11.3685 3.95952 11.5795 4.1705C11.7905 4.38147 12.0766 4.5 12.375 4.5H13.5V5.625C13.5 5.92337 13.6185 6.20952 13.8295 6.4205C14.0405 6.63147 14.3266 6.75 14.625 6.75C14.9234 6.75 15.2095 6.63147 15.4205 6.4205C15.6315 6.20952 15.75 5.92337 15.75 5.625V4.5H16.875C17.1734 4.5 17.4595 4.38147 17.6705 4.1705C17.8815 3.95952 18 3.67337 18 3.375C18 3.07663 17.8815 2.79048 17.6705 2.5795C17.4595 2.36853 17.1734 2.25 16.875 2.25Z" fill="currentColor"/></g><defs><clipPath id="clip0_111"><rect width="18" height="18" fill="white"/></clipPath></defs></svg>
+          </a>
+					<a href="/checkout" class="btn has-svg btn-second">
+            <span>THANH TOÁN</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185H0C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg>
+          </a>
+				</div>
+			</div>
+		</div>
+	</div>
+  <div class="sidebar-wrapper sidebar-right sidebar-quickview" id="sidebar-quickview">
+		<div class="sidebar-nav">
+			<div class="sidebar-head">		
+				<h4>Xem nhanh</h4>
+				<button class="close-sidebar" data-id="sidebar-quickview"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 11 11" fill="none"><path d="M10.5 0.5L0.5 10.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.5 0.5L10.5 10.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+			</div>
+			<div class="sidebar-body">
+				<div class="sidebar-inner ajaxSidebarQv"></div>
+			</div>
+			<div class="sidebar-foot">
+				<div class="line-actions">
+					<a href="#" class="btn-link has-svg">
+						<span>Xem chi tiết sản phẩm</span>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M21.85 12.35L16.35 17.85C16.25 17.95 16.15 18 16 18C15.85 18 15.75 17.95 15.65 17.85C15.45 17.65 15.45 17.35 15.65 17.15L20.3 12.5H2.5C2.2 12.5 2 12.3 2 12C2 11.7 2.2 11.5 2.5 11.5H20.3L15.65 6.85C15.45 6.65 15.45 6.35 15.65 6.15C15.85 5.95 16.15 5.95 16.35 6.15L21.85 11.65C21.9 11.7 21.95 11.75 21.95 11.8C22 11.85 22 11.95 22 12C22 12.05 22 12.15 21.95 12.2C21.95 12.25 21.9 12.3 21.85 12.35Z" fill="#002D18"/>
+						</svg>
+					</a>
+					<a href="#" class="btn btn-second" id="qv-btn-addtocart">Thêm vào giỏ hàng</a>
+				</div>
+			</div>
+		</div>
+	</div>
+  <a href="#" class="overlay sidebar-overlay"></a>
+</div>
+<div class="mobile-main-menu sidebar-menu" id="sidebar-menumobile">
+	<div class="sidebar-nav">
+		<div class="sidebar-menu--head wpo-wrapper-search">
+			<a class="sidebar-menu--logo" href="{{shop.url}}"><img src="{{ 'logo-bow.png' | asset_url }}" alt="{{shop.name}}" width="56" height="42"/></a>
+			<div class="sidebar-menu--tools">
+				<form action="/search" class="ultimate-search sidebar-menu--form">
+					<input type="hidden" name="type" value="product" />
+					<input class="input-search" name="q" maxlength="40" autocomplete="off" type="text" placeholder="Search" aria-label="Search">
+					<button type="submit" class="sidebar-menu--submit" aria-label="button search">{%- assign icon = 'search-sm' -%}{%- include 'icon-mc' -%}</button>
+				</form>
+				<button type="button" class="sidebar-menu--search js-sidebar-search-toggle" aria-label="Search" aria-expanded="false">{%- assign icon = 'search-sm' -%}{%- include 'icon-mc' -%}</button>
+				<button type="button" class="sidebar-menu--close close-sidebar" data-id="sidebar-menu" aria-label="Close">{%- assign icon = 'cross' -%}{%- include 'icon-mc' -%}</button>
+			</div>
+			<div class="smart-search-wrapper ajaxSearchResults" style="display: none">
+				<div class="resultsContent"></div>
+			</div>
+		</div>
+		<div class="sidebar-body">
+			<ul class="sidebar-menu--list sidebar-menu--main">
+				{%- for link in linklists[settings.header_mainmenu].links -%}
+				{%- if linklists[link.handle].links == empty -%}
+				<li class="{% if link.active %}active{% endif %}"><a class="sidebar-menu--row" href="{{link.url}}" title="{{link.title}}">{{link.title}}</a></li>
+				{%- else -%}
+				<li class="has-sub {% if link.active %}active{% endif %}">
+					<div class="sidebar-menu--row"><a href="{{link.url}}" title="{{link.title}}">{{link.title}}</a><button type="button" class="sidebar-menu--toggle js-sidebar-menu-toggle" aria-label="Toggle {{link.title}}">{%- assign icon = 'plus' -%}{%- include 'icon-mc' -%}{%- assign icon = 'minus' -%}{%- include 'icon-mc' -%}</button></div>
+					<ul class="sidebar-menu--child">
+						{%- for link2 in linklists[link.handle].links -%}
+						{%- if linklists[link2.handle].links == empty -%}
+						<li><a class="sidebar-menu--row" href="{{link2.url}}" title="{{link2.title}}">{{link2.title}}</a></li>
+						{%- else -%}
+						<li class="has-sub">
+							<div class="sidebar-menu--row"><a href="{{link2.url}}" title="{{link2.title}}">{{link2.title}}</a><button type="button" class="sidebar-menu--toggle js-sidebar-menu-toggle" aria-label="Toggle {{link2.title}}">{%- assign icon = 'plus' -%}{%- include 'icon-mc' -%}{%- assign icon = 'minus' -%}{%- include 'icon-mc' -%}</button></div>
+							<ul class="sidebar-menu--child">
+								{%- for link3 in linklists[link2.handle].links -%}
+								<li><a class="sidebar-menu--row" href="{{link3.url}}" title="{{link3.title}}">{{link3.title}}</a></li>
+								{%- endfor -%}
+							</ul>
+						</li>
+						{%- endif -%}
+						{%- endfor -%}
+					</ul>
+				</li>
+				{%- endif -%}
+				{%- endfor -%}
+			</ul>
+			<ul class="sidebar-menu--list sidebar-menu--extra">
+				<li><a class="sidebar-menu--row" href="{%if customer%}/account{%else%}/account/login{%endif%}">{%if customer%}My account{%else%}Sign in{%endif%}</a></li>
+				<li><a class="sidebar-menu--row" href="/pages/danh-sach-yeu-thich">Favourites</a></li>
+				{%- if settings.header_sidebar_menu2 != blank -%}
+				{%- for link in linklists[settings.header_sidebar_menu2].links -%}
+				{%- if linklists[link.handle].links == empty -%}
+				<li class="{% if link.active %}active{% endif %}"><a class="sidebar-menu--row" href="{{link.url}}" title="{{link.title}}">{{link.title}}</a></li>
+				{%- else -%}
+				<li class="has-sub {% if link.active %}active{% endif %}">
+					<div class="sidebar-menu--row"><a href="{{link.url}}" title="{{link.title}}">{{link.title}}</a><button type="button" class="sidebar-menu--toggle js-sidebar-menu-toggle" aria-label="Toggle {{link.title}}">{%- assign icon = 'plus' -%}{%- include 'icon-mc' -%}{%- assign icon = 'minus' -%}{%- include 'icon-mc' -%}</button></div>
+					<ul class="sidebar-menu--child">
+						{%- for link2 in linklists[link.handle].links -%}
+						<li><a class="sidebar-menu--row" href="{{link2.url}}" title="{{link2.title}}">{{link2.title}}</a></li>
+						{%- endfor -%}
+					</ul>
+				</li>
+				{%- endif -%}
+				{%- endfor -%}
+				{%- endif -%}
+			</ul>
+		</div>
+	</div>
+	<a href="#" class="overlay sidebar-overlay" aria-label="Close"></a>
+</div>
+

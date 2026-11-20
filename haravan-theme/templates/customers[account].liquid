@@ -1,0 +1,123 @@
+<div class="layout-account {%if settings.hrloyalty_icon_used%}layoutAccount-hidden{%endif%}">
+	<div class="container">
+		<div class="customers-wrapper">
+			<div class="customers-sidebar">{% include 'sidebar-account' %}</div>
+			<div class="customers-details" >
+				<div class="customers-details__wrap">
+					<div class="customers-header"><h1>Thông tin tài khoản</h1></div>	
+					<div class="customers-details__profile userbox">
+						{% form 'update_customer' %}
+						{{ form.errors | default_errors }}
+						<div id='customer_update' class="customers_accountForm">
+							<div class="row">
+								<div class="col-12 col-md-12 col-lg-6">
+									<div class="form-group input-group" data-err1="Thông tin không được để trống">
+										<label for="last_name" class="form-control-label">Họ</label>
+										<input required type="text" value="{{customer.last_name}}" name="customer[last_name]" placeholder="Họ" id="last_name" class="form-control" size="30" />
+									</div>
+								</div>
+								<div class="col-12 col-md-12 col-lg-6">
+									<div class="form-group input-group" data-err1="Thông tin không được để trống">
+										<label for="first_name" class="form-control-label">Tên</label>
+										<input required type="text" value="{{customer.first_name}}" name="customer[first_name]" placeholder="Tên" id="first_name" class="form-control" size="30" />
+									</div>
+								</div>
+								<div class="col-12 col-md-12 col-lg-6">
+									<div class="form-group input-group" data-err1="Thông tin không được để trống" >
+										<label for="birthday" class="form-control-label">Ngày sin (MM/DD/YYYY)</label>
+										<input required type="text" value="{{customer.birthday | date: '%m/%d/%Y' }}" placeholder="{%if customer.birthday != null %}{{customer.birthday | date: '%m/%d/%Y' }}{%endif%}" name="customer[birthday]" id="birthday" class="datepicker form-control" size="30" />
+									</div>
+								</div>
+								<div class="col-12 col-md-12 col-lg-6">
+									<div class="form-group input-group" data-err1="Thông tin không được để trống" >
+										<label for="birthday" class="form-control-label">Giới tính</label>
+										<div id="field-gender" class="field-gender">
+											<div class="field-box">
+												<input id="radio1" type="radio" value="0" name="customer[gender]" {%if customer.gender == 0%}checked{%endif%} /> 
+												<label for="radio1">Nữ</label>
+											</div>
+											<div class="field-box">
+												<input id="radio2" type="radio" value="1" name="customer[gender]" {%if customer.gender == 1%}checked{%endif%}/> 
+												<label for="radio2">Nam</label>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-12 col-md-12 col-lg-6">
+									<div class="form-group input-group" data-err1="Thông tin không được để trống" data-err2="Thông tin không đúng định dạng">
+										<label for="email" class="form-control-label">Email</label>
+										<input required readonly type="email" value="{{customer.email}}" placeholder="Email" name="customer[email]" id="email" class="form-control" size="30" />
+									</div>
+								</div>
+								<div class="col-12 col-md-12 col-lg-6">
+									<div class="form-group button-group text-right">
+										<input class="btn outline-2 btn-update" id="update" type="button" value="Lưu thông tin" />				
+									</div>
+								</div>
+							</div>
+						</div>
+						{% endform %}
+						<div class="d-none">
+							{%- if customer.default_address.first_name != empty and customer.default_address.last_name != empty -%}
+							<h2 class="p_name" >{{ customer.default_address.last_name }} {{ customer.default_address.first_name }} </h2>
+							{%- else -%}
+							<h2 class="p_name" >{{ customer.last_name }} {{ customer.first_name }}</h2>
+							{%- endif -%}
+							<p class="p_email">{{ customer.email }}</p>
+							<div class="address mt-1 ">
+								{% if customer.default_address != nil %}
+								<p>{{ customer.default_address.address1 }}</p>
+								{% if customer.default_address.address2 != "" %}
+								<p>{{ customer.default_address.address2 }}</p>
+								{% endif %}
+								<p>{{ customer.default_address.city}} {% if address.province_code %}{{customer.default_address.province_code}}, {% endif %}{{customer.default_address.country}}</p>
+								<p>{{ customer.default_address.phone }}</p>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	$(function() {
+		$( ".datepicker" ).datepicker();
+	});
+	$('form#update_customer .btn-update').click(function(){
+		var keyFormOmni = $('input[name="__RequestVerificationToken"]').val();
+		grecaptcha.ready(function() { 
+			grecaptcha.execute('6LchSLkqAAAAABVHBpeFgg8N-WgkYsr5fO6GUF_s', {action: 'submit'}).then(function(token) {
+				$.ajax({
+					type: "POST",
+					url: '/account',
+					data: {
+						"customer": {
+							"last_name": $('input#last_name').val(),
+							"first_name": $('input#first_name').val(),
+							"birthday": $('input#birthday').val(),
+							"gender": $('#field-gender input[type="radio"]:checked').val()
+						},
+						"g-recaptcha-response": token,
+						"form_type": "update_customer",
+						"utf8": "✓",
+						"__RequestVerificationToken": keyFormOmni
+					},
+					success: function(data){
+						alert("Cập nhật thông tin thành công");
+						setTimeout(function(){	
+							window.location.reload();
+						},1000);
+					},
+					error: function(x,y){
+						location.reload();
+					}
+				});
+			});
+		});
+	})	
+</script>
+
+

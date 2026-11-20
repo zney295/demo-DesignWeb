@@ -1,0 +1,146 @@
+{% comment %}
+  Quà tặng theo mốc đơn hàng (tối đa 4 mốc).
+  - Không cộng dồn: chỉ chọn quà của mốc cao nhất đạt được
+  - Mỗi mốc tối đa 1 quà (qty = 1)
+  - Mỗi handle chỉ thuộc 1 mốc
+  - giftnoti1: cần mua thêm để đạt mốc kế tiếp
+  - giftnoti2: đủ điều kiện, click để xem quà
+  - giftnoti3: đã chọn quà
+  - 1 popup chứa quà mọi mốc: mốc đạt = active, chưa đạt = disabled
+-------------------------------------------------------------------
+  Cấu hình quà tặng theo mốc (tối đa 4 mốc).
+  Mỗi mốc: price (VNĐ), label, text, handles (handle sản phẩm Haravan, phân cách bằng |).
+  Quy tắc:
+  - Không cộng dồn quà: đạt mốc 700k chỉ được chọn quà mốc 700k, không nhận thêm quà mốc 400k
+  - Mỗi handle chỉ xuất hiện ở MỘT mốc duy nhất
+  - Khách chọn tối đa 1 quà / mốc (qty = 1)
+  Ví dụ:
+    Mốc 400k: đôi vớ (handle: doi-vo-tang)
+    Mốc 700k: xịt vệ sinh giày HOẶC combo vớ+xịt (handle: xit-ve-sinh-giay)
+{% endcomment %}
+
+{%- assign mg_enabled = settings.cart_prmomtion4poin_show -%}
+
+{%- assign mg_1_use = settings.cart_prmomtion4poin_1_show | default: false -%}
+{%- assign mg_1_price = settings.cart_prmomtion4poin_1_price | default: 0 -%}
+{%- assign mg_1_label = settings.cart_prmomtion4poin_1_title -%}
+{%- assign mg_1_text = settings.cart_prmomtion4poin_1_text -%}
+{%- assign mg_1_handles = settings.cart_prmomtion4poin_1_handles | split: '|' -%}
+
+{%- assign mg_2_use = settings.cart_prmomtion4poin_2_show | default: false -%}
+{%- assign mg_2_price = settings.cart_prmomtion4poin_2_price | default: 0 -%}
+{%- assign mg_2_label = settings.cart_prmomtion4poin_2_title -%}
+{%- assign mg_2_text = settings.cart_prmomtion4poin_2_text -%}
+{%- assign mg_2_handles = settings.cart_prmomtion4poin_2_handles | split: '|' -%}
+
+{%- assign mg_3_use = settings.cart_prmomtion4poin_3_show | default: false -%}
+{%- assign mg_3_price = settings.cart_prmomtion4poin_3_price | default: 0 -%}
+{%- assign mg_3_label = settings.cart_prmomtion4poin_3_title -%}
+{%- assign mg_3_text = settings.cart_prmomtion4poin_3_text -%}
+{%- assign mg_3_handles = settings.cart_prmomtion4poin_3_handles | split: '|' -%}
+
+{%- assign mg_4_use = settings.cart_prmomtion4poin_4_show | default: false -%}
+{%- assign mg_4_price = settings.cart_prmomtion4poin_4_price | default: 0 -%}
+{%- assign mg_4_label = settings.cart_prmomtion4poin_4_title -%}
+{%- assign mg_4_text = settings.cart_prmomtion4poin_4_text -%}
+{%- assign mg_4_handles = settings.cart_prmomtion4poin_4_handles | split: '|' -%}
+
+{%- assign mg_has_any = false -%}
+{%- if mg_1_use or mg_2_use or mg_3_use or mg_4_use -%}
+  {%- assign mg_has_any = true -%}
+{%- endif -%}
+
+{%- assign mg_next_price = nil -%}
+{%- assign mg_next_label = nil -%}
+{%- if mg_1_use -%}{%- assign mg_next_price = mg_1_price -%}{%- assign mg_next_label = mg_1_label -%}{%- endif -%}
+{%- if mg_next_price == nil and mg_2_use -%}{%- assign mg_next_price = mg_2_price -%}{%- assign mg_next_label = mg_2_label -%}{%- endif -%}
+{%- if mg_next_price == nil and mg_3_use -%}{%- assign mg_next_price = mg_3_price -%}{%- assign mg_next_label = mg_3_label -%}{%- endif -%}
+{%- if mg_next_price == nil and mg_4_use -%}{%- assign mg_next_price = mg_4_price -%}{%- assign mg_next_label = mg_4_label -%}{%- endif -%}
+
+<script>
+  window.milestoneGifts = {
+    enabled: {{ mg_enabled | default: false }},
+    milestones: [
+      {%- assign mg_json_first = true -%}
+      {%- if mg_1_use -%}
+      { id: 1, enabled: true, price: {{ mg_1_price }}, label: {{ mg_1_label | json }}, text: {{ mg_1_text | json }}, handles: [{% for h in mg_1_handles %}{{ h | json }}{% unless forloop.last %},{% endunless %}{% endfor %}] }
+      {%- assign mg_json_first = false -%}
+      {%- endif -%}
+      {%- if mg_2_use -%}
+      {%- unless mg_json_first -%},{%- endunless -%}
+      { id: 2, enabled: true, price: {{ mg_2_price }}, label: {{ mg_2_label | json }}, text: {{ mg_2_text | json }}, handles: [{% for h in mg_2_handles %}{{ h | json }}{% unless forloop.last %},{% endunless %}{% endfor %}] }
+      {%- assign mg_json_first = false -%}
+      {%- endif -%}
+      {%- if mg_3_use -%}
+      {%- unless mg_json_first -%},{%- endunless -%}
+      { id: 3, enabled: true, price: {{ mg_3_price }}, label: {{ mg_3_label | json }}, text: {{ mg_3_text | json }}, handles: [{% for h in mg_3_handles %}{{ h | json }}{% unless forloop.last %},{% endunless %}{% endfor %}] }
+      {%- assign mg_json_first = false -%}
+      {%- endif -%}
+      {%- if mg_4_use -%}
+      {%- unless mg_json_first -%},{%- endunless -%}
+      { id: 4, enabled: true, price: {{ mg_4_price }}, label: {{ mg_4_label | json }}, text: {{ mg_4_text | json }}, handles: [{% for h in mg_4_handles %}{{ h | json }}{% unless forloop.last %},{% endunless %}{% endfor %}] }
+      {%- endif -%}
+    ]
+  };
+</script>
+
+{%- if mg_enabled and mg_has_any -%}
+  {%- capture mg_icon_svg -%}
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.48742 11.1055C6.84024 11.1055 1.99237 11.1055 1.99237 11.1055C1.47774 11.1055 1.05664 11.5265 1.05664 12.0411V19.0642C1.05664 19.5789 1.47774 19.9999 1.99237 19.9999C1.99237 19.9999 6.94169 19.9999 8.59664 19.9999C8.81677 19.9999 8.81676 19.7634 8.81676 19.7634V11.4234C8.81676 11.4234 8.8167 11.1055 8.48742 11.1055Z" fill="white"/><path d="M17.2212 11.1055C17.2212 11.1055 12.3547 11.1055 10.7327 11.1055C10.3375 11.1055 10.3967 11.517 10.3967 11.517V19.7711C10.3967 19.7711 10.3935 19.9997 10.6312 19.9997C12.2787 19.9997 17.221 19.9997 17.221 19.9997C17.7357 19.9997 18.1568 19.5787 18.1568 19.064V12.0411C18.1569 11.5265 17.7358 11.1055 17.2212 11.1055Z" fill="white"/><path d="M8.81673 5.57976C8.81673 5.57976 8.81673 5.2627 8.50341 5.2627C6.62724 5.2627 0.935733 5.2627 0.935733 5.2627C0.4211 5.2627 0 5.6838 0 6.19836V9.1192C0 9.63384 0.4211 10.0549 0.935733 10.0549C0.935733 10.0549 6.65273 10.0549 8.52904 10.0549C8.81673 10.0549 8.81673 9.80536 8.81673 9.80536V5.57976Z" fill="white"/><path d="M18.2784 5.2627C18.2784 5.2627 12.5846 5.2627 10.6866 5.2627C10.3975 5.2627 10.3975 5.53818 10.3975 5.53818V9.81115C10.3975 9.81115 10.3975 10.0549 10.749 10.0549C12.6313 10.0549 18.2784 10.0549 18.2784 10.0549C18.793 10.0549 19.2141 9.63384 19.2141 9.1192V6.19836C19.2141 5.6838 18.793 5.2627 18.2784 5.2627Z" fill="white"/><path d="M5.6337 4.57027C5.20558 4.57027 4.81454 4.53632 4.47164 4.46931C3.60067 4.29915 3.00205 3.96797 2.64155 3.45695C2.31855 2.99897 2.2197 2.43437 2.34766 1.77875C2.57181 0.631685 3.34216 0 4.51663 0C4.76519 0 5.03815 0.0287006 5.32802 0.0853518C6.06537 0.2294 7.00847 0.652205 7.85087 1.21633C9.2801 2.17354 9.3508 2.76861 9.27963 3.133C9.17498 3.66842 8.67453 4.051 7.74964 4.3027C7.12477 4.47272 6.35353 4.57027 5.6337 4.57027ZM4.5167 1.49972C4.06185 1.49972 3.90553 1.6268 3.81971 2.0663C3.74949 2.42564 3.83804 2.55114 3.86708 2.59239C3.9887 2.76487 4.3055 2.90871 4.75919 2.99726C5.00399 3.04512 5.30648 3.07041 5.63363 3.07041C6.35306 3.07041 6.98686 2.96141 7.40741 2.84217C7.43802 2.83351 7.48554 2.79732 7.43461 2.76698C6.8848 2.31909 5.87892 1.72101 5.04047 1.55719C4.84515 1.51915 4.66886 1.49972 4.5167 1.49972Z" fill="white"/><path d="M13.6013 4.57021C13.6013 4.57021 13.6013 4.57021 13.6012 4.57021C12.8814 4.57021 12.1102 4.47265 11.4853 4.30263C10.5604 4.051 10.06 3.66835 9.95534 3.133C9.88424 2.76862 9.9548 2.17354 11.3842 1.21633C12.2264 0.652205 13.1695 0.2294 13.907 0.0853518C14.1969 0.0287006 14.4699 0 14.7182 0C15.8929 0 16.6632 0.631753 16.8872 1.77882C17.0153 2.43437 16.9165 2.99897 16.5934 3.45695C16.2329 3.96804 15.6344 4.29915 14.7632 4.46931C14.4204 4.53619 14.0294 4.57021 13.6013 4.57021ZM11.8124 2.75764C11.7636 2.78593 11.7872 2.83058 11.8125 2.83788C12.2328 2.95875 12.8733 3.07041 13.6012 3.07041C13.9285 3.07041 14.2308 3.04512 14.4757 2.99726C14.9293 2.90864 15.2463 2.76487 15.3678 2.59239C15.397 2.55115 15.4856 2.42564 15.4152 2.0663C15.3294 1.6268 15.173 1.49972 14.7181 1.49972C14.566 1.49972 14.3899 1.51908 14.1944 1.55726C13.3559 1.72101 12.3622 2.30968 11.8124 2.75764Z" fill="white"/></svg>
+  {%- endcapture -%}  
+  <div class="milestone-container" id="milestone-gift-widget" data-milestone-count="0">
+  	<div class="milestone-message milestone-message--progress i1" id="milestone-msg-1">
+  		<div id="giftnoti1" class="giftnoti1 ">
+  			{%- if mg_next_price -%}
+    			Bạn cần mua thêm <strong>{{ mg_next_price | times: 100 | money }}</strong> để nhận quà tặng mốc <strong>{{ mg_next_label }}</strong>
+  			{%- endif -%}
+  		</div>
+  	</div>
+  	<div class="milestone-wrapper">
+  		<div class="milestone-inner">
+  			<div class="milestone-track">
+  				<div class="milestone-progress-bar">
+  					<div class="milestone-bar-bg"></div>
+  					<div class="milestone-bar-fill" style="width:0%;"></div>
+  					<div class="milestone-bar-markers" aria-hidden="true"></div>
+  				</div>
+  				<div class="milestone-progress-step">
+  					<div class="milestone-step milestone-step-first">
+  						<div class="milestone-step--pin">
+  							<div class="milestone-icon milestone-icon-first">
+  								<span>{{ mg_icon_svg }}</span>
+  							</div>
+  						</div>
+  						<div class="milestone-label">0₫</div>
+  					</div>
+  				</div>
+  			</div>
+  		</div>
+  		<div class="milestone-message milestone-message--qualified i3" id="milestone-msg-3" style="display:none;">
+  			<div id="giftnoti3" class="giftnoti3"></div>
+  		</div>
+  		<div class="milestone-message milestone-message--qualified i2" id="milestone-msg-2" style="display:none;">
+  			<div id="giftnoti2" class="giftnoti2"></div>
+  		</div>
+  	</div>
+  </div>  
+  <template id="milestone-icon-tpl">{{ mg_icon_svg }}</template>  
+  <div class="milestone-gift-popup" id="milestone-gift-popup" hidden>
+  	<div class="milestone-gift-popup--overlay js-close-gift-popup"></div>
+  	<div class="milestone-gift-popup--dialog" role="dialog" aria-modal="true" aria-labelledby="milestone-gift-popup-title">
+  		<div class="milestone-gift-popup--head">
+        <div class="logo-icon"><img src="https://cdn.hstatic.net/files/200001179192/file/logo__1_.png"></div>
+  			<h4 class="milestone-gift-popup--title" id="milestone-gift-popup-title">Quà tặng <span>Bạn sẽ nhận được</span></h4>
+  			<button type="button" class="milestone-gift-popup--close js-close-gift-popup glass" aria-label="Đóng">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M14.1668 5.8335L5.8335 14.1668M5.8335 5.8335L14.1668 14.1668" stroke="#A4A7AE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+  		</div>
+  		<div class="milestone-gift-popup--body" id="milestone-gift-popup-body"></div>
+  	</div>
+  </div>
+{%- endif -%}
+
+
+

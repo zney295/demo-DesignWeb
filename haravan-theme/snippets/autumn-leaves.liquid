@@ -1,0 +1,163 @@
+{%- comment -%}
+  Lá phong mùa thu rơi (kiểu demo DesignWeb).
+  Settings: autumn_leaves_show + autumn_leaf_img1/2/3 (URL PNG/WebP nền trong suốt).
+{%- endcomment -%}
+{%- assign leaf_srcs = '' -%}
+{%- if settings.autumn_leaf_img1 != blank -%}{%- assign leaf_srcs = leaf_srcs | append: settings.autumn_leaf_img1 | append: '|' -%}{%- endif -%}
+{%- if settings.autumn_leaf_img2 != blank -%}{%- assign leaf_srcs = leaf_srcs | append: settings.autumn_leaf_img2 | append: '|' -%}{%- endif -%}
+{%- if settings.autumn_leaf_img3 != blank -%}{%- assign leaf_srcs = leaf_srcs | append: settings.autumn_leaf_img3 | append: '|' -%}{%- endif -%}
+{%- if leaf_srcs == blank and settings.snowfall_img != blank -%}
+	{%- assign leaf_srcs = settings.snowfall_img | append: '|' -%}
+{%- endif -%}
+{%- if leaf_srcs == blank -%}
+	{%- comment -%} Fallback CDN lá phong (upload URL vào settings để thay) {%- endcomment -%}
+	{%- assign leaf_srcs = 'https://cdn.hstatic.net/files/200001179192/file/leaf2.png|' -%}
+{%- endif -%}
+<div id="leaves" aria-hidden="true" data-leaf-srcs="{{ leaf_srcs | escape }}" style="--leaf-cycle: 20s;"></div>
+<style>
+	#leaves {
+		position: fixed; inset: 0; z-index: 10;
+		overflow: hidden; pointer-events: none; user-select: none;
+	}
+	#leaves .autumn-leaf {
+		position: absolute; top: -52px; display: block;
+		width: var(--leaf-size); height: var(--leaf-size);
+		opacity: 0;
+		animation: autumn-maple-fall var(--leaf-cycle) var(--leaf-phase) linear infinite;
+	}
+	#leaves .autumn-leaf__wind,
+	#leaves .autumn-leaf__sprite {display: block; width: 100%; height: 100%;}
+	#leaves .autumn-leaf__sprite {
+		object-fit: contain;
+		transform-origin: 50% 65%;
+		filter: saturate(1.55) hue-rotate(-14deg) brightness(1.12);
+		animation: autumn-maple-sway var(--sway-duration) var(--sway-phase) ease-in-out infinite alternate;
+	}
+	#leaves .autumn-leaf:nth-child(3n) .autumn-leaf__sprite {filter: brightness(0.83) saturate(0.8);}
+	#leaves .autumn-leaf:nth-child(3n+1) .autumn-leaf__sprite {filter: saturate(1.35) hue-rotate(-6deg) brightness(1.03);}
+	#leaves .autumn-leaf.is-caught .autumn-leaf__wind {
+		offset-path: var(--gust-path);
+		offset-anchor: 0 0;
+		offset-position: 0 0;
+		offset-rotate: 0deg;
+		animation: autumn-maple-gust var(--gust-duration) var(--gust-delay) cubic-bezier(.33, 0, .32, 1) both;
+	}
+	#leaves.is-paused * {animation-play-state: paused;}
+	@keyframes autumn-maple-fall {
+		0% {transform: translate3d(0, 0, 0); opacity: 0;}
+		3% {transform: translate3d(0, 54px, 0); opacity: var(--leaf-opacity);}
+		10% {transform: translate3d(4px, 58px, 0);}
+		15% {transform: translate3d(0, 86px, 0);}
+		92% {opacity: var(--leaf-opacity);}
+		100% {transform: translate3d(var(--leaf-drift), calc(100vh + 104px), 0); opacity: 0;}
+	}
+	@keyframes autumn-maple-sway {
+		0% {transform: perspective(300px) translate3d(-10px, 0, 0) rotate(calc(var(--leaf-tilt) - 18deg)) rotateY(-28deg);}
+		100% {transform: perspective(300px) translate3d(12px, -5px, 0) rotate(calc(var(--leaf-tilt) + 20deg)) rotateY(38deg);}
+	}
+	@keyframes autumn-maple-gust {
+		0% {offset-distance: 0%; transform: rotate(0deg);}
+		100% {offset-distance: 100%; transform: rotate(var(--gust-spin));}
+	}
+	@media (max-width: 767px) {
+		#leaves .autumn-leaf {
+			width: calc(var(--leaf-size) * .8);
+			height: calc(var(--leaf-size) * .8);
+		}
+		#leaves .autumn-leaf:nth-child(2n) {display: none; animation: none;}
+		#leaves .autumn-leaf:nth-child(2n) * {animation: none;}
+	}
+	@media (prefers-reduced-motion: reduce), print {
+		#leaves {display: none;}
+		#leaves * {animation: none !important;}
+	}
+</style>
+<script>
+	(function () {
+		var root = document.getElementById('leaves');
+		if (!root || root.dataset.ready) return;
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			root.remove();
+			return;
+		}
+		root.dataset.ready = '1';
+		var srcs = (root.getAttribute('data-leaf-srcs') || '').split('|').map(function (s) {
+			return s.trim();
+		}).filter(Boolean);
+		if (!srcs.length) { root.remove(); return; }
+
+		var leafCount = 24;
+		var cycleSeconds = 20;
+		root.style.setProperty('--leaf-cycle', cycleSeconds + 's');
+
+		for (var index = 0; index < leafCount; index++) {
+			var leaf = document.createElement('span');
+			leaf.className = 'autumn-leaf';
+			leaf.style.left = ((index * 37 + 11) % 100) + '%';
+			leaf.style.setProperty('--leaf-phase', -(index * cycleSeconds / leafCount) + 's');
+			leaf.style.setProperty('--leaf-size', (26 + index * 7 % 17) + 'px');
+			leaf.style.setProperty('--leaf-drift', (index * 31 % 150 - 75) + 'px');
+			leaf.style.setProperty('--leaf-tilt', ((index * 67 + 23) % 360 - 180) + 'deg');
+			leaf.style.setProperty('--leaf-opacity', 0.6 + (index % 4) * 0.07);
+			leaf.style.setProperty('--sway-duration', (2.2 + (index % 5) * 0.35) + 's');
+			leaf.style.setProperty('--sway-phase', -(index * 0.73 % 3) + 's');
+
+			var wind = document.createElement('span');
+			wind.className = 'autumn-leaf__wind';
+			var sprite = document.createElement('img');
+			sprite.className = 'autumn-leaf__sprite';
+			sprite.src = srcs[index % srcs.length];
+			sprite.alt = '';
+			sprite.width = 192;
+			sprite.height = 192;
+			sprite.decoding = 'async';
+			sprite.draggable = false;
+			wind.appendChild(sprite);
+			leaf.appendChild(wind);
+			root.appendChild(leaf);
+		}
+
+		var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		var gustTimer;
+		function scheduleGust() {
+			clearTimeout(gustTimer);
+			root.querySelectorAll('.is-caught').forEach(function (leaf) {
+				leaf.classList.remove('is-caught');
+			});
+			if (document.hidden || reducedMotion.matches) return;
+			gustTimer = setTimeout(function () {
+				if (document.hidden || reducedMotion.matches) return scheduleGust();
+				var candidates = [].slice.call(root.children).filter(function (leaf) {
+					if (getComputedStyle(leaf).display === 'none') return false;
+					var box = leaf.getBoundingClientRect();
+					return box.top > 80 && box.bottom < innerHeight * 0.65 && box.right > 0 && box.left < innerWidth;
+				});
+				var mobile = innerWidth < 768;
+				var count = Math.min(candidates.length, (mobile ? 1 : 2) + Math.floor(Math.random() * 2));
+				for (var i = 0; i < count; i++) {
+					var leaf = candidates.splice(Math.floor(Math.random() * candidates.length), 1)[0];
+					if (!leaf) break;
+					var direction = leaf.getBoundingClientRect().left < innerWidth / 2 ? 1 : -1;
+					var width = direction * (mobile ? 35 + Math.random() * 35 : 60 + Math.random() * 55);
+					var lift = 40 + Math.random() * 35;
+					var path = "path('M 0 0 C " + (width * 0.2) + " " + (-lift) + " " + width + " " + (-lift) + " " + width + " 0 C " + width + " " + (lift * 0.35) + " " + (width * 0.25) + " " + (lift * 0.6) + " 0 0')";
+					leaf.style.setProperty('--gust-path', path);
+					leaf.style.setProperty('--gust-spin', (direction * 360) + 'deg');
+					leaf.style.setProperty('--gust-duration', (2.8 + Math.random()) + 's');
+					leaf.style.setProperty('--gust-delay', (Math.random() * 0.45) + 's');
+					leaf.classList.add('is-caught');
+				}
+				gustTimer = setTimeout(scheduleGust, 4500);
+			}, 8000 + Math.random() * 10000);
+		}
+
+		function syncMotion() {
+			root.classList.toggle('is-paused', document.hidden);
+			scheduleGust();
+		}
+		document.addEventListener('visibilitychange', syncMotion);
+		if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMotion);
+		else if (reducedMotion.addListener) reducedMotion.addListener(syncMotion);
+		syncMotion();
+	})();
+</script>

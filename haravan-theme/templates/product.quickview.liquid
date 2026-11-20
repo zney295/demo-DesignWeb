@@ -1,0 +1,101 @@
+{%layout none%}
+<div class="quickview-layout">
+	<div class="quickviewdetail-wrapper">
+		<div class="quickviewdetail-inner">
+			<div class="quickviewdetail-row">
+				<div class="quickviewdetail-left quickviewdetail-media">
+          {%- if product.images.size > 1 -%}
+            <div class="quickviewdetail-gallery">              
+              <div class="swiper qv-gallery-thumbs" data-size="{{product.images.size}}">
+                <div class="swiper-wrapper">
+                  {%- for thumb in product.images -%}
+                  <div class="swiper-slide" data-spy="scroll" data-id="#qv-gallery-scroll-{{forloop.index}}">
+                    <div class="qv-thumb boxlazy-img" data-image="{{ thumb.src | product_img_url : 'compact' }}">
+                      <div class="boxlazy-img--insert lazy-img--prod">
+                        <div class="boxlazy-img--aspect">
+                          <img src="{{ thumb.src | product_img_url : 'compact' }}" alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}">
+                        </div>
+                      </div>
+                    </div>	
+                  </div>
+                  {%- endfor -%}
+                </div>
+              </div>   
+              <div class="swiper qv-gallery-main">
+                <div class="swiper-wrapper">
+                  {%- for thumb in product.images -%}
+                  <div class="swiper-slide" id="qv-gallery-scroll-{{forloop.index}}">
+                    <div class="qv-gallery boxlazy-img" data-image="{{ thumb.src | product_img_url : 'master' }}">  
+                      <div class="boxlazy-img--insert lazy-img--prod">
+                        <a class="boxlazy-img--aspect" data-fancybox="gallery" href="{{ thumb.src | product_img_url : 'master' }}">	
+                          <img src="{{ thumb.src | product_img_url : 'master' }}" alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}">
+                        </a>		
+                      </div>
+                    </div>
+                  </div>	
+                  {%- endfor -%}
+                </div>
+                <div class="swiper-control">
+                  <div class="swiper-button swiper-prev"><svg width="43" height="92" viewBox="0 0 43 92" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="mask0_314_1190" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="43" height="92"><path d="M0 0H43V92H0V0Z" fill="white"/></mask><g mask="url(#mask0_314_1190)"><mask id="mask1_314_1190" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-10" y="-29" width="52" height="151"><path d="M41.8674 -28.2175L41.8674 121.04H-9.62298L-9.62298 -28.2175L41.8674 -28.2175Z" fill="white"/></mask><g mask="url(#mask1_314_1190)"><path d="M-9.62307 121.04L-9.62307 -28.2176H-0.185261V-0.882309C-0.185837 2.94913 1.23973 6.6562 3.83719 9.57774C6.43465 12.4993 10.0351 14.4453 13.9964 15.0688C21.7776 16.2976 28.8488 20.1229 33.9502 25.8631C39.0516 31.6033 41.8518 38.8856 41.8518 46.4123C41.8518 53.939 39.0516 61.2213 33.9502 66.9615C28.8488 72.7017 21.7776 76.527 13.9964 77.7558C10.035 78.3792 6.43451 80.3252 3.83703 83.2467C1.23954 86.1683 -0.185974 89.8755 -0.185261 93.7069V121.042L-9.62307 121.04Z" fill="white" fill-opacity="0.5"/></g></g><path d="M30 46.5C30 46.7845 29.9111 47.0156 29.7333 47.1933C29.5556 47.3711 29.3244 47.46 29.04 47.46H17.4133L21.68 51.8333C21.8933 51.9756 22 52.1889 22 52.4733C22 52.7578 21.9111 53.0067 21.7333 53.22C21.5556 53.4333 21.3244 53.54 21.04 53.54C20.7556 53.54 20.5067 53.4333 20.2933 53.22L14.32 47.2467C14.1067 47.0333 14 46.7845 14 46.5C14 46.2156 14.1067 45.9667 14.32 45.7533L20.2933 39.78C20.5778 39.4956 20.8978 39.4067 21.2533 39.5133C21.6089 39.62 21.84 39.8689 21.9467 40.26C22.0533 40.6511 21.9644 40.9533 21.68 41.1667L17.4133 45.54H29.04C29.3244 45.54 29.5556 45.6289 29.7333 45.8067C29.9111 45.9845 30 46.2156 30 46.5Z" fill="currentColor" fill-opacity="0.5"/></svg></div>
+                  <div class="swiper-button swiper-next"><svg width="43" height="92" viewBox="0 0 43 92" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="mask0_314_1202" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="43" height="92"><path d="M43 0H0V92H43V0Z" fill="white"/></mask><g mask="url(#mask0_314_1202)"><mask id="mask1_314_1202" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="1" y="-29" width="52" height="151"><path d="M1.13257 -28.2175L1.13257 121.04H52.623L52.623 -28.2175L1.13257 -28.2175Z" fill="white"/></mask><g mask="url(#mask1_314_1202)"><path d="M52.6231 121.04L52.6231 -28.2176H43.1853V-0.882309C43.1858 2.94913 41.7603 6.6562 39.1628 9.57774C36.5653 12.4993 32.9649 14.4453 29.0036 15.0688C21.2224 16.2976 14.1512 20.1229 9.04978 25.8631C3.94837 31.6033 1.14819 38.8856 1.14819 46.4123C1.14819 53.939 3.94837 61.2213 9.04978 66.9615C14.1512 72.7017 21.2224 76.527 29.0036 77.7558C32.965 78.3792 36.5655 80.3252 39.163 83.2467C41.7605 86.1683 43.186 89.8755 43.1853 93.7069V121.042L52.6231 121.04Z" fill="white" fill-opacity="0.5"/></g></g><path d="M13 46.5C13 46.7845 13.0889 47.0156 13.2667 47.1933C13.4444 47.3711 13.6756 47.46 13.96 47.46H25.5867L21.32 51.8333C21.1067 51.9756 21 52.1889 21 52.4733C21 52.7578 21.0889 53.0067 21.2667 53.22C21.4444 53.4333 21.6756 53.54 21.96 53.54C22.2444 53.54 22.4933 53.4333 22.7067 53.22L28.68 47.2467C28.8933 47.0333 29 46.7845 29 46.5C29 46.2156 28.8933 45.9667 28.68 45.7533L22.7067 39.78C22.4222 39.4956 22.1022 39.4067 21.7467 39.5133C21.3911 39.62 21.16 39.8689 21.0533 40.26C20.9467 40.6511 21.0356 40.9533 21.32 41.1667L25.5867 45.54H13.96C13.6756 45.54 13.4444 45.6289 13.2667 45.8067C13.0889 45.9845 13 46.2156 13 46.5Z" fill="currentColor" fill-opacity="0.5"/></svg></div>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <div class="wrapbox-image no-gallery">
+              <div class="qv-gallery">
+                <img src="{%if product.images.size > 0%}{{ product.featured_image.src | product_img_url: 'master' }}{%else%}{{'no_image.jpg' | asset_url}}{%endif%}" alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}"/>
+              </div>			
+            </div>
+          {%endif%}
+          
+          {%comment%}
+          <div class="quickviewdetail-mainfeature">
+            <img src="{%if product.images.size > 0%}{{ product.featured_image.src | product_img_url: 'master' }}{%else%}https://cdn.hstatic.net/files/200001060995/file/no-image.jpg{%endif%}"  
+								 alt="{% if product.images.alt.size >0 %}{{ product.images.alt  | strip_html | escape }} {% else%} {{product.title | strip_html | escape }} {% endif %}"/>
+          </div>
+          {%endcomment%}
+				</div>
+				<div class="quickviewdetail-right quickviewdetail-info">
+					<div class="detail-wrapper">
+						<div class="qv-infos--heading">{{product.title}}</div>
+						<div class="qv-infos--prices">
+              <div class="qv-price" id="qv-price">
+                <span class="price" itemprop="price" content="{{ product.price | divided_by: 100 }}"></span>
+                <span class="price-compare d-none"><del></del><span class="price-percent"></span></span>
+              </div>
+						</div>
+						<div class="qv-infos--variants">
+							<input type="hidden" id="quickview-select" value="" data-sku="" />
+							<div class="qv-variant-options">
+                <div id="qv-variant-swatch-1" class="qv-swatch qv-swatch-color">
+                  <div class="qv-swatch-header color"></div>
+                  <div class="qv-select-swap qv-select-swap--color" data-option="option1" data-index="1">
+                    {%-for i in (1..4)-%}
+                    <div class="qv-swatch-element no-img--loading"><label class="aspect-ratio"></label></div>
+                    {%-endfor-%}
+                  </div>
+                </div>
+                <div id="qv-variant-swatch-2" class="qv-swatch qv-swatch-size">
+                  <div class="qv-swatch-header size"></div>
+                  <div class="qv-select-swap qv-select-swap--size " data-option="option2" data-index="2">
+                    {%-for i in (1..6)-%}
+                    <div class="qv-swatch-element no-img--loading"><label class="aspect-ratio"></label></div>
+                    {%-endfor-%}
+                  </div>
+                </div>
+              </div>
+							<div class="qv-variant-selector-error d-none"><span>Vui lòng chọn kích thước</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+

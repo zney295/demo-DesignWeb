@@ -1,0 +1,46 @@
+{%- comment -%}
+  Banner cuối trang (kiểu demo DesignWeb):
+  nơ sticky + thanh trắng thay header.
+  Dùng: assign bt_logo / bt_text / bt_text_mb
+  About letter: assign bt_variant = 'letter'
+  Footer nằm cùng vùng với nơ để sticky tiếp tục hoạt động khi cuộn qua footer.
+{%- endcomment -%}
+{%- if bt_logo == blank -%}{%- assign bt_logo = 'logo-no.png' | asset_url -%}{%- endif -%}
+{%- if bt_text == blank -%}{%- assign bt_text = 'thanks-text.png' | asset_url -%}{%- endif -%}
+{%- if bt_text_mb == blank -%}{%- assign bt_text_mb = bt_text -%}{%- endif -%}
+<div class="banner-thanks{% if bt_variant == 'letter' %} banner-thanks--letter{% endif %}">
+	<div class="banner-thanks--bar" aria-hidden="true"></div>
+	<div class="banner-thanks--logo" aria-hidden="true">
+		<img src="{{ bt_logo }}" alt="" width="168" height="125" decoding="async" loading="eager">
+	</div>
+	{%- if bt_variant == 'letter' -%}
+	<section class="section section-letters banner-thanks--media" id="footer-reveal" aria-label="{{ shop.name | escape }}">
+		<div class="container-fluid">
+			<div class="box-letter">
+				<div class="box-wrapper">
+					<div class="box-heading">
+						<h4>{{ settings.pageabout_s_intro3_subtitle }}</h4>
+						<h2>{{ settings.pageabout_s_intro3_title }}</h2>
+					</div>
+					<div class="box-content">
+						<div class="text">
+							{{ settings.pageabout_s_intro3_text | newline_to_br }}
+						</div>
+					</div>
+					<div class="box-sign">
+						<span>{{ settings.pageabout_s_intro3_name }}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	{%- else -%}
+	<section class="banner-thanks--media" id="footer-reveal" aria-label="{{ shop.name | escape }}">
+		<picture>
+			<source media="(max-width: 991px)" srcset="{{ bt_text_mb | escape }}">
+			<img class="banner-thanks--img" src="{{ bt_text | escape }}" alt="{{ shop.name | escape }}" width="1920" height="1080" loading="lazy" decoding="async">
+		</picture>
+	</section>
+	{%- endif -%}
+	{%- include 'footer' -%}
+</div>

@@ -1,0 +1,219 @@
+<div class="layout-account {%if settings.hrloyalty_icon_used%}layoutAccount-hidden{%endif%} layout-customers-addresses">
+	<div class="container">
+		<div class="customers-wrapper">
+			<div class="customers-sidebar">{% include 'sidebar-account' with language: isLang%}</div>
+			<div class="customers-details" >
+				<div class="customers-details__wrap">
+					<div class="customers-header"><h1>Sổ địa chỉ</h1><a href="#" class="add-new-address btn-link">THÊM ĐỊA CHỈ</a></div>	
+					<div class="wrap_content_address">
+						<div class="wrap_editAddress">
+							<div id="address_tables" class="address_tables"> 
+                {%if customer.addresses_count > 0%}
+              
+  								{%- for address in customer.addresses -%}
+                    {%- if address == customer.default_address -%}
+    								<div class="address_line">
+    									<div class="address_info">
+    										<div id="view_address_{{address.id}}" class="customer_address">
+    											<div class="view_address">
+    												<div class="large_view">
+    													<div class="title"><strong>{{address.last_name }} {{ address.first_name }}</strong> <span class="default_address note">Mặc định</span> </div>
+    												</div>																			
+    												<div class="large_view">
+    													<div class="lb-right">
+    														{%if  address.address1 != ''%}<p>{{ address.address1 }}, {{ address.province}}</p>{%endif%}
+    														{%if  address.address2 != empty%}<p>{{ address.address2 }}, {{ address.province}}</p>{%endif%}
+    													</div>
+    												</div>									
+    												<div class="large_view">
+    													<div class="lb-right">{{ address.phone }}</div>
+    												</div>
+    											</div>
+    											<div class="action_address">
+    												<div class="address_actions">
+    													<div class="action_link action_edit">{{ setupBtn2Address | edit_customer_address_link: address.id }}</div>
+    													<div class="action_link action_delete">{{ setupBtn3Address | delete_customer_address_link: address.id }}</div>
+    												</div>
+    											</div>
+    										</div>    
+    										<div id="edit_address_{{address.id}}" class="customer_address edit_address" style="display:none;">
+    											{% form 'customer_address', address %}
+    											<div class="input-group">
+    												<td class="value"><input type="text" id="address_last_name_{{form.id}}" class="input-textbox textbox" name="address[last_name]"  size="40" value="{{form.last_name}}" placeholder="Họ">
+    											</div>
+    											<div class="input-group">
+    												<input type="text" id="address_first_name_{{form.id}}" class="input-textbox textbox" name="address[first_name]"  size="40" value="{{form.first_name}}" placeholder="Tên">
+    											</div>        
+    											<div class="input-group">
+    												<input type="text" for="address_company_{{form.id}}" class="input-textbox textbox" name="address[company]" size="40"  value="{{form.company}}" placeholder="Công ty">
+    											</div>
+    											<div class="input-group"> 
+    												<input type="text" id="address_address1_{{form.id}}" class="input-textbox textbox" name="address[address1]" size="40"  value="{{form.address1}}" placeholder="Địa chỉ 1">
+    											</div>
+    											<div class="input-group">
+    												<input type="text" id="address_address2_{{form.id}}" class="input-textbox textbox" name="address[address2]"  size="40" value="{{form.address2}}" placeholder="Địa chỉ 2">
+    											</div>
+    											<div class="input-group">    
+    												<select class="input-textbox" id="address_country_{{form.id}}" name="address[country]" data-default="{{form.country}}">{{ country_option_tags }}</select>          
+    											</div>
+    											<div class="input-group" id="address_province_container_{{address.id}}" style="display:none">                         
+    												<select id="address_province_{{form.id}}" class="input-textbox" name="address[province]" data-default="{{form.province}}"></select>          
+    											</div>
+    											<div class="input-group" style="display:none"> 
+    												<input type="text" id="address_zip_{{form.id}}" class="input-textbox textbox" name="address[zip]"  size="40" value="{{form.zip}}" >
+    											</div>
+    											<div class="input-group">
+    												<input type="text" id="address_phone_{{form.id}}" class="input-textbox textbox" name="address[phone]"  size="40" value="{{form.phone}}" placeholder="Số điện thoại">
+    											</div>
+    											<div class="input-group">   
+    												{{ form.set_as_default_checkbox }} Đặt làm địa chỉ mặc định.
+    											</div> 
+    											<div class="action_bottom">
+    												<input class="btn-ws" type="submit" value="Cập nhật" />
+    												<span class="">hoặc <a href="/" onclick="Haravan.CustomerAddress.toggleForm({{form.id}}); return false;">Huỷ</a></span>
+    											</div>        
+    											{% endform %}
+    										</div>
+    									</div>
+    								</div>
+    								{%-endif-%}
+  								{%-endfor-%}
+  
+  								{%-for address in customer.addresses-%}
+  								{%-unless address == customer.default_address-%}
+    								<div class="address_line">
+    									<div class="address_info">
+    										<div id="view_address_{{address.id}}" class="customer_address">
+    											<div class="view_address">
+    												<div class="large_view">
+    													<div class="title"><strong>{{address.last_name }} {{ address.first_name }}</strong></div>
+    												</div>										
+    												<div class="large_view">
+    													<div class="lb-right"><p>{{ address.company }}</p> </div>
+    												</div>										
+    												<div class="large_view">
+    													<div class="lb-right">
+    														{%if address.address1 != ''%}<p>{{ address.address1 }}, {{ address.province}}</p>{%endif%}
+    														{%if address.address2 != empty%}<p>{{ address.address2 }}, {{ address.province}}</p>{%endif%}
+    													</div>
+    												</div>									
+    												<div class="large_view">
+    													<div class="lb-right">{{ address.phone }}</div>
+    												</div>
+    											</div>
+    											<div class="action_address">
+    												<div class="address_actions">
+    													<div class="action_link action_edit">{{ 'SỬA' | edit_customer_address_link: address.id }}</div>
+    													<div class="action_link action_delete">{{ 'XOÁ' | delete_customer_address_link: address.id }}</div>
+    												</div>
+    											</div>
+    										</div>    
+    										<div id="edit_address_{{address.id}}" class="customer_address edit_address" style="display:none;">
+    											{% form 'customer_address', address %}
+    											<div class="input-group">
+    												<td class="value"><input type="text" id="address_last_name_{{form.id}}" class="input-textbox textbox" name="address[last_name]"  size="40" value="{{form.last_name}}" placeholder="Họ">
+    											</div>
+    											<div class="input-group">
+    												<input type="text" id="address_first_name_{{form.id}}" class="input-textbox textbox" name="address[first_name]"  size="40" value="{{form.first_name}}" placeholder="Tên">
+    											</div>
+    											<div class="input-group">
+    												<input type="text" for="address_company_{{form.id}}" class="input-textbox textbox" name="address[company]" size="40"  value="{{form.company}}" placeholder="Công ty">
+    											</div>
+    											<div class="input-group"> 
+    												<input type="text" id="address_address1_{{form.id}}" class="input-textbox textbox" name="address[address1]" size="40"  value="{{form.address1}}" placeholder="Địa chỉ 1">
+    											</div>
+    											<div class="input-group">
+    												<input type="text" id="address_address2_{{form.id}}" class="input-textbox textbox" name="address[address2]"  size="40" value="{{form.address2}}" placeholder="Địa chỉ 2">
+    											</div>
+    											<div class="input-group">      
+    												<select class="input-textbox" id="address_country_{{form.id}}" name="address[country]" data-default="{{form.country}}">{{ country_option_tags }}</select>          
+    											</div>
+    											<div class="input-group" id="address_province_container_{{address.id}}" style="display:none">                       
+    												<select id="address_province_{{form.id}}" class="input-textbox" name="address[province]" data-default="{{form.province}}"></select>          
+    											</div>
+    											<div class="input-group" style="display:none">   
+    												<input type="text" id="address_zip_{{form.id}}" class="input-textbox textbox" name="address[zip]"  size="40" value="{{form.zip}}" >
+    											</div>
+    											<div class="input-group">
+    												<input type="text" id="address_phone_{{form.id}}" class="input-textbox textbox" name="address[phone]"  size="40" value="{{form.phone}}" placeholder="Số điện thoại">
+    											</div>
+    											<div class="input-group">   
+    												{{ form.set_as_default_checkbox }}  Đặt làm địa chỉ mặc định.
+    											</div> 
+    											<div class="action_bottom">
+    												<input class="btn-ws" type="submit" value="Cập nhật" />
+    												<span class="">hoặc <a href="/" onclick="Haravan.CustomerAddress.toggleForm({{form.id}}); return false;">Huỷ</a></span>
+    											</div>        
+    											{% endform %}
+    										</div>
+    									</div>
+    								</div>
+  								{%-endunless-%}
+  								{%-endfor-%}
+                {%else%}
+                <div>Bạn chưa có địa chỉ nào!</div>
+                {%endif%}
+							</div>
+						</div>
+						
+					</div>		 			
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<script>
+	$('.add-new-address').on('click',function(e){
+		e.preventDefault();
+		$('#addAddressModal').modal('show');
+	});
+</script> 
+
+<div class="modal fade modal-address" id="addAddressModal" role="dialog">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4>THÊM ĐỊA CHỈ</h4>
+				<button class="close" type="button" data-dismiss="modal" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18M6 6L18 18" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+			</div>
+			<div class="modal-body">
+				<div class="wrap_addAddress">
+					<div id="add_address" class="customer_address add_address add_address_table">
+						{% form 'customer_address', customer.new_address %}
+						<div class="input-group">
+							<input type="text" id="address_last_name_new" class="input-textbox textbox" name="address[last_name]"  size="40" value="{{ settings.lbl_last_name }}" placeholder="Họ" />
+						</div>
+						<div class="input-group">
+							<input type="text" id="address_first_name_new" class="input-textbox textbox" name="address[first_name]" size="40" value="{{ settings.lbl_first_name }}" placeholder="Tên" />
+						</div>        					
+						<div class="input-group">
+							<input type="text" for="address_company_new" class="input-textbox textbox" name="address[company]" size="40"  value="{{ settings.lbl_company }}" placeholder="Công ty" />
+						</div>
+						<div class="input-group"> 
+							<input type="text" id="address_address1_new" class="input-textbox textbox" name="address[address1]" size="40"  value="{{ settings.lbl_address1 }}" placeholder="Địa chỉ 1" />
+						</div>
+						<div class="input-group">
+							<input type="text" id="address_address2_new" class="input-textbox textbox" name="address[address2]"  size="40" value="{{ settings.lbl_address2 }}" placeholder="Địa chỉ 2" />
+						</div>
+						<div class="input-group">         
+							<select class="input-textbox textbox" id="address_country_new" name="address[country]" data-default="{{form.country}}">{{ country_option_tags }}</select>          
+						</div>
+						<div class="input-group" id="address_province_container_new" style="display:none">                        
+							<select id="address_province_new" class="input-textbox textbox" name="address[province]" data-default="{{form.province}}"></select>          
+						</div>
+						<div class="input-group">
+							<input type="text" id="address_phone_new" class="input-textbox textbox" name="address[phone]"  size="40" value="{{ settings.lbl_phone }}" placeholder="Số điện thoại"/>
+						</div>
+						<div class="input-group">{{ form.set_as_default_checkbox }} Đặt làm địa chỉ mặc định.</div>
+						<div class="action_bottom text-right"><input class="btn-ws" type="submit" value="Thêm mới" /></div>
+						{% endform %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+

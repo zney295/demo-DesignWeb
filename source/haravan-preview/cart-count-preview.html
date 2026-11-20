@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xem thử huy hiệu giỏ hàng</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f5f2;
+      color: #242020;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { width: min(100% - 32px, 720px); margin: 48px auto; }
+    h1 { margin: 0; font: 600 clamp(1.8rem, 5vw, 2.5rem)/1.15 Georgia, serif; }
+    p { margin: 8px 0 20px; color: #5e5350; }
+    label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    select {
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1px solid #8c7c76;
+      border-radius: 6px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+    }
+    select:focus-visible { outline: 2px solid #9a202d; outline-offset: 3px; }
+    .examples {
+      --test-width: 1159px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .examples[hidden] { display: none; }
+    .example { overflow: hidden; border: 1px solid #e0d8d4; border-radius: 8px; background: #fff; }
+    h2 { margin: 0; padding: 9px 14px; border-bottom: 1px solid #e0d8d4; font-size: 1rem; }
+    .frame { position: relative; height: 232px; overflow: hidden; }
+    iframe {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      width: var(--test-width);
+      height: 100%;
+      transform: translateX(-50%);
+      border: 0;
+      pointer-events: none;
+    }
+    @media (max-width: 520px) {
+      main { margin: 24px auto; }
+      .examples { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Xem thử huy hiệu giỏ hàng</h1>
+    <p>So sánh hai số lượng giả ở kích thước thật và zoom 6×.</p>
+    <label>Độ rộng màn hình
+      <select id="test-width">
+        <option value="320">Điện thoại nhỏ · 320 px</option>
+        <option value="390">Điện thoại · 390 px</option>
+        <option value="768">Tablet · 768 px</option>
+        <option value="1159" selected>Desktop · 1.159 px</option>
+      </select>
+    </label>
+    <p id="status" role="status">Đang tải huy hiệu từ theme…</p>
+    <div class="examples" id="examples" hidden>
+      <section class="example">
+        <h2>12 món</h2>
+        <div class="frame"><iframe title="Huy hiệu 12 món" data-count="12" sandbox="allow-same-origin" tabindex="-1"></iframe></div>
+      </section>
+      <section class="example">
+        <h2>123 món</h2>
+        <div class="frame"><iframe title="Huy hiệu 123 món" data-count="123" sandbox="allow-same-origin" tabindex="-1"></iframe></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const widthPicker = document.getElementById('test-width');
+    const examples = document.getElementById('examples');
+    const statusMessage = document.getElementById('status');
+
+    function resizePreview() {
+      examples.style.setProperty('--test-width', widthPicker.value + 'px');
+    }
+
+    function renderFrame(frame, sourceCart, stylesheet) {
+      const cart = sourceCart.cloneNode(true);
+      const badge = cart.querySelector('.count');
+      badge.classList.remove('is-empty');
+      cart.querySelector('.count-text').textContent = frame.dataset.count;
+      const link = cart.querySelector('a');
+      link.removeAttribute('href');
+      link.setAttribute('aria-label', frame.title);
+
+      frame.srcdoc = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
+        ${stylesheet.outerHTML}
+        <style>
+          html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+          body { display: grid; grid-template-rows: 164px 1fr; }
+          figure { display: grid; justify-items: center; align-content: center; gap: 4px; margin: 0; }
+          .zoomed { grid-template-rows: minmax(0, 1fr) auto; align-content: normal; align-items: center; }
+          .zoomed .h-cart > a { transform: scale(6); }
+          figcaption { color: #5e5350; font: 13px/1.4 system-ui, sans-serif; }
+        </style>
+      </head><body>
+        <figure class="zoomed"><div class="main-header">${cart.outerHTML}</div><figcaption>Zoom 6×</figcaption></figure>
+        <figure><div class="main-header">${cart.outerHTML}</div><figcaption>Kích thước thật</figcaption></figure>
+      </body></html>`;
+    }
+
+    async function loadPreview() {
+      try {
+        const response = await fetch('/products/san-pham-mau');
+        if (!response.ok) throw new Error('Không tải được trang sản phẩm');
+        const product = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const cart = product.querySelector('.main-header--icon.h-cart');
+        const stylesheet = [...product.querySelectorAll('link[rel~="stylesheet"][href]')]
+          .find(link => new URL(link.getAttribute('href'), location.origin).pathname.endsWith('/general.scss.css'));
+        if (!cart?.querySelector('.count-text') || !stylesheet) throw new Error('Thiếu huy hiệu hoặc CSS của theme');
+        stylesheet.rel = 'stylesheet';
+        stylesheet.removeAttribute('as');
+        examples.querySelectorAll('iframe').forEach(frame => renderFrame(frame, cart, stylesheet));
+        examples.hidden = false;
+        statusMessage.hidden = true;
+      } catch (error) {
+        statusMessage.textContent = 'Không tải được huy hiệu từ theme. Hãy tải lại trang để thử lại.';
+        console.error(error);
+      }
+    }
+
+    if (matchMedia('(max-width: 520px)').matches) widthPicker.value = '390';
+    resizePreview();
+    widthPicker.addEventListener('change', resizePreview);
+    loadPreview();
+  </script>
+</body>
+</html>

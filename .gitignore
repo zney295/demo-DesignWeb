@@ -4,3 +4,5 @@ node_modules/
 server.pid
 server.*.log
 _site/
+/output/
+/.playwright-cli/

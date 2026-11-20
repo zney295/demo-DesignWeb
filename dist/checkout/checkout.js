@@ -1,8 +1,31 @@
 (() => {
   const money = n => (n / 100).toLocaleString('vi-VN') + '₫';
-  fetch('/cart.js').then(r => r.json()).then(cart => {
-    const host = document.querySelector('#items');
-    if (!cart.items.length) host.textContent = 'Giỏ hàng của bạn đang trống.';
+  const form = document.querySelector('#shipping-form');
+  const noteField = form.elements.note;
+  const submit = form.querySelector('button[type="submit"]');
+  const status = document.querySelector('#checkout-status');
+  const host = document.querySelector('#items');
+  const previewMessage = status.textContent;
+
+  function validateNote() {
+    const hasOnlySpaces = noteField.value && !noteField.value.trim();
+    noteField.setCustomValidity(hasOnlySpaces ? 'Nhập tên tài khoản Instagram.' : '');
+  }
+
+  async function loadCart() {
+    submit.disabled = true;
+    try {
+      const response = await fetch('/cart.js', {cache: 'no-store'});
+      if (!response.ok) throw new Error('Không tải được giỏ hàng.');
+      const cart = await response.json();
+      renderCart(cart);
+    } catch {
+      status.textContent = 'Không tải được giỏ hàng. Hãy tải lại trang hoặc quay về giỏ hàng.';
+    }
+  }
+
+  function renderCart(cart) {
+    host.replaceChildren();
     cart.items.forEach(item => {
       const row = document.createElement('div'); row.className = 'item';
       const img = document.createElement('img'); img.src = item.image; img.alt = item.product_title;
@@ -13,9 +36,37 @@
     });
     document.querySelector('#subtotal').textContent = money(cart.total_price);
     document.querySelector('#total').textContent = money(cart.total_price);
-  });
-  document.querySelector('#shipping-form').addEventListener('submit', event => {
+    if (!noteField.value) noteField.value = cart.note || '';
+    validateNote();
+    status.textContent = cart.items.length ? previewMessage : 'Giỏ hàng của bạn đang trống. Quay lại giỏ hàng để tiếp tục.';
+    submit.disabled = !cart.items.length;
+  }
+
+  window.addEventListener('pageshow', loadCart);
+  noteField.addEventListener('input', validateNote);
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    document.querySelector('#checkout-status').textContent = 'Thông tin đã điền hợp lệ. Đây là bản xem trước; chưa có đơn hàng hay thanh toán nào được thực hiện.';
+    if (submit.disabled) return;
+    validateNote();
+    if (!noteField.reportValidity()) return;
+
+    submit.disabled = true;
+    noteField.readOnly = true;
+    status.textContent = 'Đang lưu tên Instagram…';
+    try {
+      const response = await fetch('/cart/update.js', {
+        method: 'POST',
+        body: new URLSearchParams({note: noteField.value}),
+      });
+      if (!response.ok) throw new Error('Không lưu được ghi chú.');
+      const cart = await response.json();
+      renderCart(cart);
+      if (cart.items.length) status.textContent = 'Đã lưu tên Instagram. Bản xem trước dừng ở bước này.';
+    } catch {
+      status.textContent = 'Chưa lưu được tên Instagram. Hãy thử lại.';
+      submit.disabled = false;
+    } finally {
+      noteField.readOnly = false;
+    }
   });
 })();

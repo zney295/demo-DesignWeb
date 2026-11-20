@@ -1,0 +1,112 @@
+<div class="wrapper-filter">
+	<div class="filter-box-scroll">
+		<div class="boxscroll">
+			{%-if settings.show_collection_filter-%}
+      <div class="boxscroll-tab" data-filter="filter">		
+  			<div class="layered-filter--group ">
+  				{%-if settings.use_size_filter-%}
+  				<div class="sidebar-box filter-group" data-mb="sidebar-box--mb-size">
+  					<div class="sidebar-box--block">
+  						<div class="sidebar-box--subtitle">
+  							<span>{{settings.title_size_filter}}</span>
+  							<span class="icon-control"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">   <path d="M3.20493 4.5H8.79494C8.89382 4.50041 8.99036 4.53014 9.07236 4.58542C9.15435 4.6407 9.21811 4.71906 9.25557 4.81057C9.29303 4.90209 9.30252 5.00266 9.28282 5.09957C9.26313 5.19647 9.21515 5.28536 9.14494 5.355L6.35494 8.14499C6.30845 8.19186 6.25315 8.22905 6.19222 8.25444C6.13129 8.27982 6.06594 8.29289 5.99994 8.29289C5.93393 8.29289 5.86858 8.27982 5.80765 8.25444C5.74672 8.22905 5.69142 8.19186 5.64494 8.14499L2.85494 5.355C2.78472 5.28536 2.73674 5.19647 2.71705 5.09957C2.69735 5.00266 2.70684 4.90209 2.7443 4.81057C2.78176 4.71906 2.84552 4.6407 2.92751 4.58542C3.00951 4.53014 3.10605 4.50041 3.20493 4.5Z" fill="#333333"/> </svg></span>
+  						</div>
+  						<div class="sidebar-box--content filter-size" id="filter-size">
+  							<div class="content-list">
+  								{%-assign sizes = settings.values_size_filter | split:","-%}
+  								<ul class="checkbox-list"></ul>
+  							</div>
+  						</div>
+  					</div>
+  				</div>
+  				{%-endif-%}			
+  				<!-- ./filter color -->
+  				{%-if settings.use_color_filter-%}
+  				<div class="sidebar-box filter-group" data-mb="sidebar-box--mb-color">
+  					<div class="sidebar-box--block">
+  						<div class="sidebar-box--subtitle">
+  							<span>{{settings.title_color_filter}}</span>
+  							<span class="icon-control"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">   <path d="M3.20493 4.5H8.79494C8.89382 4.50041 8.99036 4.53014 9.07236 4.58542C9.15435 4.6407 9.21811 4.71906 9.25557 4.81057C9.29303 4.90209 9.30252 5.00266 9.28282 5.09957C9.26313 5.19647 9.21515 5.28536 9.14494 5.355L6.35494 8.14499C6.30845 8.19186 6.25315 8.22905 6.19222 8.25444C6.13129 8.27982 6.06594 8.29289 5.99994 8.29289C5.93393 8.29289 5.86858 8.27982 5.80765 8.25444C5.74672 8.22905 5.69142 8.19186 5.64494 8.14499L2.85494 5.355C2.78472 5.28536 2.73674 5.19647 2.71705 5.09957C2.69735 5.00266 2.70684 4.90209 2.7443 4.81057C2.78176 4.71906 2.84552 4.6407 2.92751 4.58542C3.00951 4.53014 3.10605 4.50041 3.20493 4.5Z" fill="#333333"/> </svg></span>
+  						</div>
+  						<div class="sidebar-box--content filter-color" id="filter-color">						
+  							<div class="content-list">
+  								<ul class="checkbox-list"></ul>
+  							</div>
+  						</div>
+  					</div>
+  				</div>
+  				{%-endif-%}
+  				<!-- ./filter price -->	
+  				{%-if settings.use_price_filter-%}    
+  				<div class="sidebar-box filter-group" data-mb="sidebar-box--mb-price">
+  					<div class="sidebar-box--block">
+  						<div class="sidebar-box--subtitle">
+  							<span>{{settings.title_price_filter}}</span>
+  							<span class="icon-control"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">   <path d="M3.20493 4.5H8.79494C8.89382 4.50041 8.99036 4.53014 9.07236 4.58542C9.15435 4.6407 9.21811 4.71906 9.25557 4.81057C9.29303 4.90209 9.30252 5.00266 9.28282 5.09957C9.26313 5.19647 9.21515 5.28536 9.14494 5.355L6.35494 8.14499C6.30845 8.19186 6.25315 8.22905 6.19222 8.25444C6.13129 8.27982 6.06594 8.29289 5.99994 8.29289C5.93393 8.29289 5.86858 8.27982 5.80765 8.25444C5.74672 8.22905 5.69142 8.19186 5.64494 8.14499L2.85494 5.355C2.78472 5.28536 2.73674 5.19647 2.71705 5.09957C2.69735 5.00266 2.70684 4.90209 2.7443 4.81057C2.78176 4.71906 2.84552 4.6407 2.92751 4.58542C3.00951 4.53014 3.10605 4.50041 3.20493 4.5Z" fill="#333333"/> </svg></span>
+  						</div>
+  						<div class="sidebar-box--content filter-price" id="filter-price">
+  							<div class="content-list">
+  								<ul class="checkbox-list">
+  									<li>
+  										<input type="checkbox" id="p1" name="cc" value="duoi-{{ settings.1_price_to | money | replace: ',','' | remove: '₫' }}" data-price="(price:product<={{ settings.1_price_to }})" />
+  										<label for="p1"><span>Dưới</span> {{ settings.1_price_to | money | replace: ',','.' }}</label>   
+  									</li>
+  									<li>
+  										<input type="checkbox" id="p2" name="cc" value="{{ settings.2_price_from | money | replace: ',','' | remove: '₫' }}-{{ settings.2_price_to | money | replace: ',','' | remove: '₫' }}" data-price="((price:product>{{ settings.2_price_from }})&amp;&amp;(price:product<={{ settings.2_price_to }}))"/>
+  										<label for="p2">{{ settings.2_price_from | money | replace: ',','.' }} - {{ settings.2_price_to | money | replace: ',','.' }}</label>   
+  									</li>
+  									<li>
+  										<input type="checkbox" id="p3" name="cc" value="{{ settings.3_price_from | money | replace: ',','' | remove: '₫' }}-{{ settings.3_price_to | money | replace: ',','' | remove: '₫' }}" data-price="((price:product>{{ settings.3_price_from }})&amp;&amp;(price:product<={{ settings.3_price_to }}))"/>
+  										<label for="p3">{{ settings.3_price_from | money | replace: ',','.' }} - {{ settings.3_price_to | money | replace: ',','.' }}</label>   
+  									</li>
+  									<li>
+  										<input type="checkbox" id="p4" name="cc" value="{{ settings.4_price_from | money | replace: ',','' | remove: '₫' }}-{{ settings.4_price_to | money | replace: ',','' | remove: '₫' }}" data-price="((price:product>{{ settings.4_price_from }})&amp;&amp;(price:product<={{ settings.4_price_to }}))"/>
+  										<label for="p4">{{ settings.4_price_from | money | replace: ',','.' }} - {{ settings.4_price_to | money | replace: ',','.' }}</label>   
+  									</li>
+  									<li>
+  										<input type="checkbox" id="p5" name="cc" value="tren-{{ settings.5_price_from | money | replace: ',','' | remove: '₫' }}" data-price="(price:product>={{ settings.5_price_from }})"/>
+  										<label for="p5"><span>Trên</span> {{ settings.5_price_from | money | replace: ',','.' }}</label>   
+  									</li>
+  								</ul>
+  							</div>
+  						</div>
+  					</div>
+  				</div>
+  				{%-endif-%}		          				
+  			</div>
+      </div>
+			{%-endif-%}	     
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

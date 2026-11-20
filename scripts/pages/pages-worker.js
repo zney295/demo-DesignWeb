@@ -14,14 +14,15 @@ const config = () => configPromise ||= freshFetch(BASE + '/pages-config.json').t
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 
-async function cartItems() {
+async function cartState() {
   const saved = await (await caches.open(STORE)).match(self.registration.scope + '__demo_cart');
-  return saved ? saved.json() : {};
+  const data = saved ? await saved.json() : {};
+  return data.items ? data : {items: data, note: ''};
 }
-function cart(items) {
+function cart({items, note}) {
   const lines = Object.values(items);
   const total = lines.reduce((sum, item) => sum + item.line_price, 0);
-  return {token: 'public-demo', note: '', attributes: {}, currency: 'VND', items: lines,
+  return {token: 'public-demo', note, attributes: {}, currency: 'VND', items: lines,
     item_count: lines.reduce((sum, item) => sum + item.quantity, 0), total_price: total,
     original_total_price: total, total_discount: 0, total_weight: 0, requires_shipping: true};
 }
@@ -29,8 +30,15 @@ function lineItem(products, id, quantity) {
   const product = products.find(p => p.variants.some(v => String(v.id) === String(id)));
   const variant = product?.variants.find(v => String(v.id) === String(id));
   if (!variant || !Number.isInteger(quantity) || quantity < 0) throw new Error('Invalid variant or quantity');
+  const colourIndex = product.options.findIndex(name => /màu|color|colour/i.test(name));
+  let title = product.title;
+  if (colourIndex >= 0) {
+    const colour = variant.options[colourIndex];
+    const escaped = colour.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    title = colour + ' ' + title.replace(new RegExp('(^|[\\s-])' + escaped + '(?=$|[\\s-])', 'ig'), ' ').trim();
+  }
   return {id: variant.id, key: String(variant.id), variant_id: variant.id, product_id: product.id,
-    title: product.title, product_title: product.title, variant_title: variant.title,
+    title, product_title: title, variant_title: variant.title,
     handle: product.handle, url: product.url, image: product.featured_image,
     featured_image: {url: product.featured_image, alt: product.title},
     price: variant.price, original_price: variant.price, final_price: variant.price,
@@ -44,11 +52,13 @@ async function updateCart(request, path) {
   const raw = await request.text();
   const data = (request.headers.get('Content-Type') || '').includes('application/json')
     ? JSON.parse(raw) : Object.fromEntries(new URLSearchParams(raw));
-  const items = await cartItems();
+  const state = await cartState();
+  const {items} = state;
   const products = await catalog();
   let added;
   if (path === '/cart/clear.js') {
     for (const id of Object.keys(items)) delete items[id];
+    state.note = '';
   } else if (['/cart/add.js', '/cart/add'].includes(path)) {
     const id = String(data.id);
     const quantity = Number(data.quantity ?? 1) + (items[id]?.quantity || 0);
@@ -71,9 +81,10 @@ async function updateCart(request, path) {
       if (quantity) items[id] = lineItem(products, id, quantity);
       else delete items[id];
     }
+    if (path === '/cart/update.js' && 'note' in data) state.note = String(data.note ?? '');
   } else return json({error: 'Demo endpoint unavailable'}, 501);
-  await (await caches.open(STORE)).put(self.registration.scope + '__demo_cart', json(items));
-  return json(added || cart(items));
+  await (await caches.open(STORE)).put(self.registration.scope + '__demo_cart', json(state));
+  return json(added || cart(state));
 }
 
 async function filtered(params, collection) {
@@ -98,6 +109,13 @@ async function filtered(params, collection) {
       .join(' ').toLocaleLowerCase().includes(key));
   }
   const variants = [...query.matchAll(/variant:product=([^)]*)/g)].map(m => m[1].toLocaleLowerCase());
+  const colours = [...query.matchAll(/colour:product=([^)]*)/g)].map(m => m[1].toLocaleLowerCase());
+  if (colours.length) products = products.filter(product => {
+    const index = product.options.findIndex(name => /màu|color|colour/i.test(name));
+    if (index >= 0) return product.variants.some(variant => colours.includes(variant.options[index].toLocaleLowerCase()));
+    const title = ' ' + product.title.toLocaleLowerCase().replace(/[-_]/g, ' ') + ' ';
+    return colours.some(colour => title.includes(' ' + colour + ' '));
+  });
   if (variants.length) products = products.filter(p => p.variants.some(v => variants.some(value => v.options.join(' ').toLocaleLowerCase().includes(value))));
   for (const match of query.matchAll(/price:product([<>]=?|=)(\d+(?:\.\d+)?)/g)) {
     const value = Number(match[2]) * 100;
@@ -131,7 +149,7 @@ async function handle(request) {
   if (request.method !== 'GET') return fetch(request);
   if (path === '/__local/settings') return json((await config()).settings);
   if (path === '/account.js') return json({customer: null});
-  if (path === '/cart.js') { await cartQueue; return json(cart(await cartItems())); }
+  if (path === '/cart.js') { await cartQueue; return json(cart(await cartState())); }
   if (['/search.js', '/products.json'].includes(path)) return json(await filtered(url.searchParams));
   const collection = path.match(/^\/collections\/([^/]+)\/products\.json$/);
   if (collection) return json(await filtered(url.searchParams, collection[1]));

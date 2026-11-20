@@ -1,0 +1,124 @@
+<div class="cart-layout" id="cart-page">
+	<div class="cart-wrapper">
+		<div class="breadcrumb-wrapper"><div class="container-fluid">{%include 'breadcrumb'%}</div></div>
+		<div class="cart-main">
+			<div class="container-fluid">
+				<div class="cart-push">
+					<div class="cart-left">	
+            <div class="cart-heading">
+    					<h1 class="your-bag">Your <span>Cart</span></h1>
+    				</div>
+            {% include 'milestone-gift' %}
+						<div class="cart-order cart-order--loading js-render-itemcart">
+							{%-if cart.item_count > 0-%}
+							{%-for i in (1..5)-%}
+							<div class="line-loading line-cart">
+								<div class="line-block loading-mask">  
+									<div class="img loading-mask--img"></div>
+									<div class="title loading-mask--title">
+										<div class="mask-line"> </div>
+										<div class="mask-line"> </div>
+										<div class="mask-line"> </div>
+										<div class="mask-line"> </div>
+									</div>
+								</div>
+							</div>
+							{%-endfor-%}
+							{%-endif-%}
+						</div>
+            <div class="cart-notes checkout-notes">
+              <div class="cart-notes--content">
+                <textarea class="form-control" id="note" name="note" rows="3" placeholder="Ghi chú"></textarea>
+              </div>
+            </div>
+					</div>
+					<div class="cart-right">
+            <div class="cart-sticky">
+              <div class="cart-checkpolicy">
+                <div class="checkout-agreement">
+                  <label class="checkout-agreement--label">
+                    <input type="checkbox" id="checkout-agreement" class="checkout-agreement--checkbox">
+                    <span class="checkout-agreement--checkmark"></span>
+                    <span class="checkout-agreement--text">Tôi đồng ý với các <a href="/" target="_blank">Điều khoản và Chính sách</a> Mandy</span>
+                  </label>
+                </div>
+              </div>
+  						<div class="cart-summary">
+  							<div class="summary-block checkout-total">
+  								<div class="summary-total">
+                    <span class="total-quanlity">Tạm tính <span class="js-total-quanlity">(0 món)</span></span>
+                    <span class="total-price"><span class="js-total-price">0₫</span></span>
+  								</div>
+  							</div>
+  							<div class="summary-action">
+  								<button type="button" id="checkout" class="btn-checkout btn-third btn has-svg disabled" disabled name="checkout" value="" >
+                    <span>TIẾN HÀNH THANH TOÁN</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185H0C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg>
+                  </button>
+  							</div>
+  						</div>
+            </div>
+					</div>
+				</div>
+			</div> 	
+		</div>
+    {%-if settings.cart_collection_show-%}
+    <section class="section section-collection section-collection-slider swiper-style swiper-loop" id="slider-collection-1">
+    	<div class="container-fluid">
+    		<div class="s-wrapper">
+    			<div class="s-heading"><div class="title"><h2>{{settings.cart_collection_subtitle}} <span>{{settings.cart_collection_title}}</span></h2></div></div>
+    			<div class="s-content">
+            <div class="s-slider--main">
+      				<div class="swiper"
+      						 data-handle="{{collections[settings.cart_collection].url}}" 
+      						 data-id="{{collections[settings.cart_collection].id}}" 
+      						 data-title="{{settings.cart_collection_title}}"
+      						 data-size="{{collections[settings.cart_collection].products.size}}"
+                   data-limit="16" data-type="normal" data-perview="4" data-btn-swiper="1">
+      			 		<div class="products-slide swiper-wrapper" data-view="4">	
+      						{%-for i in (1..8)-%}
+      						<div class="swiper-slide">
+      							<div class="product-loop product-loading {{forloop.index}}">
+      								{%-include 'product-loop-loading'-%}
+      							</div>
+      						</div>
+      						{%-endfor-%}
+      					</div>
+      				</div>
+              <div class="swiper-navcontrol d-none">
+                <div class="swiper-button swiper-prev glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M21.6994 14.2285L15.3275 19.6886C15.2249 19.7766 15.1425 19.8858 15.086 20.0086C15.0295 20.1315 15.0003 20.2651 15.0003 20.4003C15.0003 20.5355 15.0295 20.6692 15.086 20.792C15.1425 20.9149 15.2249 21.024 15.3275 21.112L21.6994 26.5722C22.3076 27.0933 23.2471 26.6613 23.2471 25.8605L23.2471 14.9386C23.2471 14.1378 22.3076 13.7058 21.6994 14.2285Z" fill="#333333"/></svg></span></div>
+                <div class="swiper-button swiper-next glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M18.5477 26.5711L24.9195 21.111C25.0222 21.0229 25.1046 20.9138 25.1611 20.7909C25.2176 20.6681 25.2468 20.5344 25.2468 20.3992C25.2468 20.264 25.2176 20.1304 25.1611 20.0076C25.1046 19.8847 25.0222 19.7755 24.9195 19.6875L18.5477 14.2274C17.9395 13.7063 17 14.1383 17 14.9391L17 25.861C17 26.6617 17.9395 27.0938 18.5477 26.5711Z" fill="#333333"/></svg></span></div>
+              </div>
+            </div>
+            <div class="s-action">
+              <a href="{{collections[settings.cart_collection].url}}" class="btn outline-1 has-svg">
+                <span class="text">View all items</span>
+                <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M17.34 3.15435L14.4375 0.221849C14.3678 0.151552 14.2848 0.0957565 14.1934 0.05768C14.102 0.0196035 14.004 0 13.905 0C13.806 0 13.708 0.0196035 13.6166 0.05768C13.5252 0.0957565 13.4422 0.151552 13.3725 0.221849C13.2328 0.362371 13.1544 0.552459 13.1544 0.750599C13.1544 0.948738 13.2328 1.13883 13.3725 1.27935L16.0425 3.97185H0.75C0.551088 3.97185 0.360322 4.05087 0.21967 4.19152C0.0790176 4.33217 0 4.52294 0 4.72185H0C0 4.92076 0.0790176 5.11153 0.21967 5.25218C0.360322 5.39283 0.551088 5.47185 0.75 5.47185H16.0875L13.3725 8.17935C13.3022 8.24907 13.2464 8.33202 13.2083 8.42342C13.1703 8.51481 13.1507 8.61284 13.1507 8.71185C13.1507 8.81086 13.1703 8.90889 13.2083 9.00028C13.2464 9.09168 13.3022 9.17463 13.3725 9.24435C13.4422 9.31465 13.5252 9.37044 13.6166 9.40852C13.708 9.44659 13.806 9.4662 13.905 9.4662C14.004 9.4662 14.102 9.44659 14.1934 9.40852C14.2848 9.37044 14.3678 9.31465 14.4375 9.24435L17.34 6.33435C17.7614 5.91247 17.998 5.3406 17.998 4.74435C17.998 4.1481 17.7614 3.57622 17.34 3.15435Z" fill="currentColor"/></svg></span>
+              </a>
+            </div>
+          </div>
+    		</div>
+    	</div>
+    </section>
+    {%-endif-%}
+	</div>
+</div>
+
+<div class="d-none text-center" id="cloned-item--1">
+	<div class="expanded-message">
+		<div>Giỏ hàng của bạn đang trống</div>
+		<p class="link-continue"> <a  href="/collections/all" class="btn btn-primary">Tiếp tục mua hàng</a> </p>
+	</div>		
+</div>
+<div class="d-none" id="cloned-item--2">
+	<form action="/cart" method="post" id="cartformpage">
+		<div class="table-cart"></div>
+		<button type="submit" id="update-cart" class="btn-update button d-none" name="update" value="" >Cập nhật giỏ hàng</button>
+	</form>
+</div>
+
+
+
+
+
+

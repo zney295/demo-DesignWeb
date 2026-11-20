@@ -1,0 +1,17 @@
+WS.LDP1 = {
+	init: function(){
+    var that = this;
+  }
+}
+WS.InitLDP = function(){
+	if(template.indexOf('page.ldp') > -1){
+		WS.LDP1.init();
+	}
+}
+$(document).ready(function(){
+	WS.InitLDP();
+})
+
+
+
+

@@ -1751,8 +1751,8 @@ WEBDS.Collection = {
 		//logFilter[change_url.join('&')] = WEBDS.Collection.strFilter;
 		//sessionStorage.setItem('query',JSON.stringify(logFilter));
 		
-		var x = $('.collection-wrapper .collection-head').offset().top;
-		WEBDS.Helper.smoothScroll(x-140, 500);
+		var heading = $('.collection-wrapper .collection-head').offset();
+		if (heading) WEBDS.Helper.smoothScroll(heading.top-140, 500);
 	},
 	backUpSidebar: function(){
 		var $this = this;
@@ -1984,6 +1984,10 @@ WEBDS.Collection = {
 }
 WEBDS.Cart = {
 	checkout: null,
+	updateCheckoutAvailability: function () {
+		var ready = cartJS.item_count > 0 && $('#checkout-agreement').is(':checked');
+		$('#checkout').prop('disabled', !ready).toggleClass('active', ready).toggleClass('disabled', !ready);
+	},
 	init: function(){
 		var that = this; 
 		that.cartRender.init();
@@ -1996,7 +2000,8 @@ WEBDS.Cart = {
 	cartRender: {
 		init: function(){
 			var that = this;
-			WEBDS.Global.cartAjax(function(cart){
+			WEBDS.Global.cartAjax(function(){
+				$('#cart-page #note').val(cartJS.note || '');
 				that.cartOrder();
 			});
 			that.changeItemQty();
@@ -2047,29 +2052,17 @@ WEBDS.Cart = {
 				del_price = Haravan.formatMoney(item.price_orginal,shop.moneyFormat).replaceAll(',','.');
 				precent_price = Math.round((item.price_orginal - item.price)/item.price_orginal * 100);
 			}
-			else {
-				var find_variant = item.inAdmin.variants.filter(variant => variant.id == item.variant_id);
-        current_price = Haravan.formatMoney(find_variant[0].price,shop.moneyFormat).replaceAll(',','.');
-				if(find_variant[0].compare_at_price > find_variant[0].price ) {
-					del_price = Haravan.formatMoney(find_variant[0].compare_at_price,shop.moneyFormat).replaceAll(',','.');
-					precent_price = Math.round((find_variant[0].compare_at_price - find_variant[0].price)/find_variant[0].compare_at_price * 100);
+			else if (currentVariant) {
+        current_price = Haravan.formatMoney(currentVariant.price,shop.moneyFormat).replaceAll(',','.');
+				if(currentVariant.compare_at_price > currentVariant.price ) {
+					del_price = Haravan.formatMoney(currentVariant.compare_at_price,shop.moneyFormat).replaceAll(',','.');
+					precent_price = Math.round((currentVariant.compare_at_price - currentVariant.price)/currentVariant.compare_at_price * 100);
 				}
 			}
       
 			var optionImg = '/assets/cdn.hstatic.net/files/200001179192/file/no-image.jpg' ;		
       if (item.image != null) optionImg = item.image;
-			var variantCheck = item.inAdmin.variants.filter( variant => {
-				if (JSON.stringify(variant.options) == JSON.stringify(item.variant_options)) {
-					return true;
-				}
-			});	
-      
-			//console.log(variantCheck);
-			if (variantCheck[0].length > 0) {
-				if (variantCheck[0].featured_image != null){
-					optionImg = variantCheck[0].featured_image.src;
-				}
-			}
+			if (currentVariant?.featured_image?.src) optionImg = currentVariant.featured_image.src;
 								
 			htmlLine += 	'<div class="line-item" data-item-id="'+item.id+'" data-product-id="'+item.product_id+'" data-variant-id="'+item.variant_id+'" data-url="'+item.url+'" data-sku="'+item.sku+'" data-quantity="'+item.quantity+'" data-line="'+(line+1)+'">';
 			htmlLine +=			'<div class="line-item--media">';
@@ -2127,6 +2120,7 @@ WEBDS.Cart = {
 			return htmlLine;
 		},
 		cartOrder: function () {			
+			WEBDS.Cart.updateCheckoutAvailability();
 			$('.cart-summary .total-quanlity .js-total-quanlity').html('('+cartJS.item_count+' món)');
 			$('.cart-summary .total-price .js-total-price').html(Haravan.formatMoney(cartJS.total_price,shop.moneyFormat).replaceAll(',','.'));
 			
@@ -2344,12 +2338,8 @@ WEBDS.Cart = {
       var $checkout = $('#checkout');
       if (!$checkbox.length || !$checkout.length) return;
     
-      var checked = getCheckoutAgreement();
-      $checkbox.prop('checked', checked);
-      $checkout
-        .prop('disabled', !checked)
-        .toggleClass('active', checked)
-        .toggleClass('disabled', !checked);
+      $checkbox.prop('checked', getCheckoutAgreement());
+      WEBDS.Cart.updateCheckoutAvailability();
     }  
     $(function () {
       applyCheckoutAgreement();
@@ -2360,10 +2350,7 @@ WEBDS.Cart = {
     $(document).on('change', '#checkout-agreement', function () {
       var checked = this.checked;
       setCheckoutAgreement(checked);
-      $('#checkout')
-        .prop('disabled', !checked)
-        .toggleClass('active', checked)
-        .toggleClass('disabled', !checked);
+      WEBDS.Cart.updateCheckoutAvailability();
     });     
 
     //-------------------------------------------//

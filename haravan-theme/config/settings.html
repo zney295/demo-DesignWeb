@@ -1,0 +1,1114 @@
+<p class="hd">Để chỉnh sửa các mục khác nhau, bạn có thể click vào tên từng mục để mở phần cần sửa. Sau khi chỉnh sửa, bạn nhấn nút Lưu ở góc phải màn hình để hoàn tất.</p>
+<p class="hd">- Bạn truy cập vào mục Website trong admin-> Chọn Trang nội dung -> Tạo trang -> chọn giao diện và nhấp Lưu.</p>
+<p class="hd">- Hình ảnh, video được upload trong cấu hình -> File</p>
+
+<h3 style="padding: 10px;margin: 40px 0 0;border: none;">ALL PAGE</h3>
+<div class="box-settings" style="border: 1px solid #dee5eb;border-bottom: none;background: #fff;">
+	<fieldset class="test">
+		<legend> 0. Thiết lập</legend>
+		<div class="col-sm-12">
+			<fieldset>
+				<legend>1. Logo và Favicon</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><td colspan="2"><h3 style="padding: 10px; border-top: none; ">Logo</h3><p>(Kích thước hiển thị tối đa là 267×103 pixel, tự động điều chỉnh nếu file của bạn lớn hơn kích thước này, 2 logo có kích thước bằng nhau.)</p></td></tr>
+						<tr><th>Chọn Logo</th><td><input type="file" name="logo.png" id="logo" />	</td></tr>
+						<tr><td colspan="2"><h3 style="padding: 10px; border-top: none; ">Favicon</h3><p>Biểu tượng website của bạn trên trình duyệt, kích thước chuẩn: 32x32 pixel</p></td></tr>
+						<tr><th>Chọn favicon</th><td><input type="file" name="favicon.png" /></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>2. Hình ảnh chia sẻ trang chủ lên facebook</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>			
+						<tr><th colspan="2"><p>Hình ảnh nên có kích thước 1200x628 hoặc là hình vuông. Và dung lượng tối đa là 8MB..</p></th></tr>
+						<tr><th>Hình ảnh chia sẻ trang chủ</th><td><input type="file" name="share_fb_home.png" /></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>3. Nút dấu cộng product card</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><th colspan="2"><p>Upload hình nút dấu cộng (PNG tròn, khuyến nghị 64×64 px) vào <strong>Cấu hình → File</strong>, rồi dán URL vào ô bên dưới. Để trống sẽ dùng nút gradient mặc định. Áp dụng toàn site (New Arrivals, All Products, collection…).</p></th></tr>
+						<tr><th>URL hình nút dấu cộng</th><td><textarea name="product_plus_btn_img" placeholder="https://cdn.hstatic.net/..."></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>3b. Hiệu ứng tuyết rơi</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><th colspan="2"><p>Upload PNG bông tuyết (nền trong suốt, khuyến nghị 32–64 px) vào <strong>Cấu hình → File</strong>, rồi dán URL vào ô bên dưới. Có ảnh thì dùng ảnh; để trống thì dùng dấu chấm / ký tự ❆ vẽ bằng JS.</p></th></tr>
+						<tr><th>Hiển thị tuyết rơi?</th><td><input type="checkbox" name="snowfall_show" value="1" /></td></tr>
+						<tr><th>URL hình bông tuyết</th><td><textarea name="snowfall_img" placeholder="https://cdn.hstatic.net/..."></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>3c. Hiệu ứng lá phong mùa thu</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><th colspan="2"><p>Kiểu demo DesignWeb: lá rơi + lắc gió. Upload PNG/WebP lá (nền trong suốt, khuyến nghị ~64–192 px) vào <strong>Cấu hình → File</strong>, rồi dán URL vào từng ô. Có thể dùng 1–3 hình khác nhau; để trống hết thì dùng ảnh mặc định trong theme.</p></th></tr>
+						<tr><th>Hiển thị lá rơi?</th><td><input type="checkbox" name="autumn_leaves_show" value="1" /></td></tr>
+						<tr><th>URL lá 1</th><td><textarea name="autumn_leaf_img1" placeholder="https://cdn.hstatic.net/..."></textarea></td></tr>
+						<tr><th>URL lá 2</th><td><textarea name="autumn_leaf_img2" placeholder="https://cdn.hstatic.net/..."></textarea></td></tr>
+						<tr><th>URL lá 3</th><td><textarea name="autumn_leaf_img3" placeholder="https://cdn.hstatic.net/..."></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>4. Popup chọn khu vực (Where are you shopping from?)</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><th colspan="2"><p>Popup hiển thị ở tất cả các trang khi khách chưa chọn khu vực. Chọn "Việt Nam" sẽ đóng popup và ghi nhớ trong số ngày được nhập. Nếu không nhập thì popup sẽ mặc định lưu 7 ngày. Bấm "International" sẽ xổ ra 2 dòng link bên dưới (mở ngay trong tab hiện tại).</p></th></tr>
+						<tr><th>Hiển thị?</th><td><input type="checkbox" name="region_popup_show" value="1" /></td></tr>
+						<tr><th>Thời gian lưu cookie (ngày)</th><td><textarea name="region_popup_cookie_days"></textarea></td></tr>
+						<tr><td colspan="2"><h3>Nội dung</h3></td></tr>
+						<tr><th>Tiêu đề</th><td><textarea name="region_popup_title"></textarea></td></tr>
+						<tr><th>Mô tả</th><td><textarea name="region_popup_desc" rows="3" cols="50"></textarea></td></tr>
+						<tr><td colspan="2"><h3>Lựa chọn 1 - Việt Nam</h3></td></tr>
+						<tr><th>Icon lá cờ (45×45 px)</th><td><textarea name="popup_region_vn"></textarea></td></tr>
+						<tr><th>Tên</th><td><textarea name="region_popup_vn_title"></textarea></td></tr>
+						<tr><th>Mô tả ngắn</th><td><textarea name="region_popup_vn_text"></textarea></td></tr>
+						<tr><td colspan="2"><h3>Lựa chọn 2 - International</h3></td></tr>
+						<tr><th>Icon lá cờ (45×45 px)</th><td><textarea name="popup_region_intl"></textarea></td></tr>
+						<tr><th>Tên</th><td><textarea name="region_popup_intl_title"></textarea></td></tr>
+						<tr><th>Mô tả ngắn</th><td><textarea name="region_popup_intl_text"></textarea></td></tr>
+						<tr><td colspan="2"><strong>Dòng 1 (Explore more)</strong></td></tr>
+						<tr><th>Tiêu đề</th><td><textarea name="region_popup_more_title" placeholder="Explore more"></textarea></td></tr>
+						<tr><th>Mô tả ngắn</th><td><textarea name="region_popup_more_text" placeholder="Laundry, Sustainability & more"></textarea></td></tr>
+						<tr><th>Link</th><td><textarea name="region_popup_more_url"></textarea></td></tr>
+						<tr><td colspan="2"><strong>Dòng 2 (Shop internationally)</strong></td></tr>
+						<tr><th>Tiêu đề</th><td><textarea name="region_popup_shop_title" placeholder="Shop internationally"></textarea></td></tr>
+						<tr><th>Mô tả ngắn</th><td><textarea name="region_popup_shop_text" placeholder="Go to our international store"></textarea></td></tr>
+						<tr><th>Link website International</th><td><textarea name="region_popup_intl_url"></textarea></td></tr>
+						<tr><td colspan="2"><h3>Ghi nhớ lựa chọn</h3></td></tr>
+						<tr><th>Chữ ô ghi nhớ</th><td><textarea name="region_popup_remember"></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>     
+		</div>
+	</fieldset>
+  <fieldset class="test">
+		<legend> 1. Đầu trang</legend>
+		<div id="tabs-1" class="setnd clearfix" style="padding: 10px 0 20px 20px; margin-bottom: -10px;">
+			<fieldset>
+				<legend>. Menu sidebar</legend>
+				<div style="border: 1px solid #dee5eb;border-right: none;margin-top: -10px;padding: 10px;">
+					<table>
+						<tr><td>Menu chính<p>(ABOUT MANDY, NEW ARRIVAL, CLOTHING...)</p></td><td><select class="linklist" name="header_mainmenu"></select></td></tr>
+						<tr><td>Menu phụ<p>(hiển thị dưới Sign in, Favourites: Laundry, Sustainability Journey, Help...)</p></td><td><select class="linklist" name="header_sidebar_menu2"></select></td></tr>
+					</table>
+				</div>
+			</fieldset>
+		</div>
+	</fieldset> 
+  <fieldset class="test"> 
+		<legend> 2. Cuối trang</legend>
+		<div id="tabs-2" class="setnd clearfix" style="padding: 10px 0 20px 20px; margin-bottom: -10px;">
+			<fieldset>
+				<legend>. Màu sắc</legend>
+				<div style="border: 1px solid #dee5eb;border-right: none;margin-top: -10px;padding: 10px;">
+					<table>
+						<tr><th>Màu nền</th><td><input class="color" name="footer_bg" value="" /></td></tr>
+						<tr><th>Màu chữ</th><td><input class="color" name="footer_text_color" value="" /></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>. Giới thiệu</legend>
+				<div style="border: 1px solid #dee5eb;border-right: none;margin-top: -10px;padding: 10px;">
+					<table>
+						<tr><th>Hiển thị</th><td><input type="checkbox" name="footer_about_show" value="1" /></td></tr>
+						<tr><th>Tiêu đề</th><td><textarea name="footer_about_title"></textarea></td></tr>
+						<tr><th>Nội dung</th><td><textarea rows="4" cols="50" name="footer_about_desc" class="text long"></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>. Mạng xã hội (icon dưới phần giới thiệu)</legend>
+				<div style="border: 1px solid #dee5eb;border-right: none;margin-top: -10px;padding: 10px;">
+					<table>
+						<tr><th>Hiển thị ?</th><td><input type="checkbox" name="footer_socials_show" value="1" /></td></tr>
+						<tr><td colspan="2">------ </td></tr>
+						<tr><td>Ẩn/Hiện</td><td>Đường dẫn</td></tr>
+						<tr><td colspan="2"><strong>Instagram</strong></td></tr>
+						<tr><td><input type="checkbox" name="footer_social1_show" value="1" /></td><td><textarea name="footer_social1_link"></textarea></td></tr>
+						<tr><td colspan="2"><strong>Tik Tok</strong></td></tr>
+						<tr><td><input type="checkbox" name="footer_social2_show" value="1" /></td><td><textarea name="footer_social2_link"></textarea></td></tr>
+						<tr><td colspan="2"><strong>Facebook</strong></td></tr>
+						<tr><td><input type="checkbox" name="footer_social3_show" value="1" /></td><td><textarea name="footer_social3_link"></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>. Menu liên kết</legend>
+				<div style="border: 1px solid #dee5eb;border-right: none;margin-top: -10px;padding: 10px;">
+					<table>
+						<tr><td colspan="2"><h3>Menu 1</h3></td></tr>
+						<tr><th>Hiển thị</th><td><input type="checkbox" name="footer_linklist1_show" value="1" /></td></tr>
+						<tr><th>Tiêu đề</th><td><textarea name="footer_linklist1_title"></textarea></td></tr>
+						<tr><th>Chọn menu</th><td><select name="footer_linklist1_menu" class="linklist"></select></td></tr>
+					</table>
+					<table>
+						<tr><td colspan="2"><h3>Menu 2</h3></td></tr>
+						<tr><th>Hiển thị</th><td><input type="checkbox" name="footer_linklist2_show" value="1" /></td></tr>
+						<tr><th>Tiêu đề</th><td><textarea name="footer_linklist2_title"></textarea></td></tr>
+						<tr><th>Chọn menu</th><td><select name="footer_linklist2_menu" class="linklist"></select></td></tr>
+					</table>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>. Logo Bộ Công Thương</legend>
+				<div style="border: 1px solid #dee5eb;border-right: none;margin-top: -10px;padding: 10px;">
+					<table>
+						<tr><th>Hiển thị</th><td><input type="checkbox" name="footer_bct_show" value="1" /></td></tr>
+						<tr><th>Hình ảnh (512×194 px)</th><td><input type="file" name="footer_bct.png" /></td></tr>
+						<tr><th>Đường dẫn</th><td><textarea name="footer_bct_link"></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+		</div>
+	</fieldset>
+  <fieldset class="test">
+		<legend> 3. Trang chủ</legend>
+		<div id="tabs-3" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/home.jpg" width="94%"></div>
+			<div class="col-sm-6">
+  			<fieldset>
+					<legend>1. Module - Banner slider </legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr><th>Hiển thị tất cả?</th><td><input type="checkbox" name="home_slider_show" value="1" /></td></tr>
+							<tr><td colspan="2"><div>- Các banner nên có kích thước bằng nhau.</div><div>- Kích thước <strong>Desktop 1920x800 pixel</strong>, <strong>Mobile 1000×1200 pixel</strong>, </div>					</td></tr>
+						</table>
+						<fieldset>
+							<legend>Hình 1</legend>
+							<table>
+								<tr><td colspan="2"><p>Mặc định banner slider 1 ưu tiên được hiển thị.</p></td></tr>
+								<tr><th>Hình ảnh Desktop</th><td><textarea name="home_slider_imgdesk_1"></textarea></td></tr>
+								<tr><th>Hình ảnh Mobile</th><td><textarea name="home_slider_imgmb_1"></textarea></td></tr>
+								<tr><th>Thẻ Alt</th><td><textarea name="home_slider_title_1"></textarea></td></tr>
+								<tr><th>Url dẫn trang</th><td><textarea name="home_slider_link_1"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần đầu)</th><td><textarea name="home_slider_heading_1" placeholder="The new"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần in nghiêng)</th><td><textarea name="home_slider_heading2_1" placeholder="femininity"></textarea></td></tr>
+								<tr><th>Mô tả</th><td><textarea name="home_slider_desc_1" rows="3" cols="50"></textarea></td></tr>
+								<tr><th>Chữ trên nút</th><td><textarea name="home_slider_btn_1" placeholder="Shop now"></textarea></td></tr>
+							</table>
+						</fieldset>
+						<fieldset>
+							<legend>Hình 2</legend>
+							<table>
+								<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_slider_show_2" value="1" /></td></tr>
+								<tr><th>Hình ảnh Desktop</th><td><textarea name="home_slider_imgdesk_2"></textarea></td></tr>
+								<tr><th>Hình ảnh Mobile</th><td><textarea name="home_slider_imgmb_2"></textarea></td></tr>
+								<tr><th>Thẻ Alt</th><td><textarea name="home_slider_title_2"></textarea></td></tr>
+								<tr><th>Url dẫn trang</th><td><textarea name="home_slider_link_2"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần đầu)</th><td><textarea name="home_slider_heading_2" placeholder="The new"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần in nghiêng)</th><td><textarea name="home_slider_heading2_2" placeholder="femininity"></textarea></td></tr>
+								<tr><th>Mô tả</th><td><textarea name="home_slider_desc_2" rows="3" cols="50"></textarea></td></tr>
+								<tr><th>Chữ trên nút</th><td><textarea name="home_slider_btn_2" placeholder="Shop now"></textarea></td></tr>
+							</table>
+						</fieldset>
+						<fieldset>
+							<legend>Hình 3</legend>
+							<table>
+								<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_slider_show_3" value="1" /></td></tr>
+								<tr><th>Hình ảnh Desktop</th><td><textarea name="home_slider_imgdesk_3"></textarea></td></tr>
+								<tr><th>Hình ảnh Mobile</th><td><textarea name="home_slider_imgmb_3"></textarea></td></tr>
+								<tr><th>Thẻ Alt</th><td><textarea name="home_slider_title_3"></textarea></td></tr>
+								<tr><th>Url dẫn trang</th><td><textarea name="home_slider_link_3"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần đầu)</th><td><textarea name="home_slider_heading_3" placeholder="The new"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần in nghiêng)</th><td><textarea name="home_slider_heading2_3" placeholder="femininity"></textarea></td></tr>
+								<tr><th>Mô tả</th><td><textarea name="home_slider_desc_3" rows="3" cols="50"></textarea></td></tr>
+								<tr><th>Chữ trên nút</th><td><textarea name="home_slider_btn_3" placeholder="Shop now"></textarea></td></tr>
+							</table>
+						</fieldset>
+						<fieldset>
+							<legend>Hình 4</legend>
+							<table>
+								<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_slider_show_4" value="1" /></td></tr>
+								<tr><th>Hình ảnh Desktop</th><td><textarea name="home_slider_imgdesk_4"></textarea></td></tr>
+								<tr><th>Hình ảnh Mobile</th><td><textarea name="home_slider_imgmb_4"></textarea></td></tr>
+								<tr><th>Thẻ Alt</th><td><textarea name="home_slider_title_4"></textarea></td></tr>
+								<tr><th>Url dẫn trang</th><td><textarea name="home_slider_link_4"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần đầu)</th><td><textarea name="home_slider_heading_4" placeholder="The new"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần in nghiêng)</th><td><textarea name="home_slider_heading2_4" placeholder="femininity"></textarea></td></tr>
+								<tr><th>Mô tả</th><td><textarea name="home_slider_desc_4" rows="3" cols="50"></textarea></td></tr>
+								<tr><th>Chữ trên nút</th><td><textarea name="home_slider_btn_4" placeholder="Shop now"></textarea></td></tr>
+							</table>
+						</fieldset>
+            <fieldset>
+							<legend>Hình 5</legend>
+							<table>
+								<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_slider_show_5" value="1" /></td></tr>
+								<tr><th>Hình ảnh Desktop</th><td><textarea name="home_slider_imgdesk_5"></textarea></td></tr>
+								<tr><th>Hình ảnh Mobile</th><td><textarea name="home_slider_imgmb_5"></textarea></td></tr>
+								<tr><th>Thẻ Alt</th><td><textarea name="home_slider_title_5"></textarea></td></tr>
+								<tr><th>Url dẫn trang</th><td><textarea name="home_slider_link_5"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần đầu)</th><td><textarea name="home_slider_heading_5" placeholder="The new"></textarea></td></tr>
+								<tr><th>Tiêu đề (phần in nghiêng)</th><td><textarea name="home_slider_heading2_5" placeholder="femininity"></textarea></td></tr>
+								<tr><th>Mô tả</th><td><textarea name="home_slider_desc_5" rows="3" cols="50"></textarea></td></tr>
+								<tr><th>Chữ trên nút</th><td><textarea name="home_slider_btn_5" placeholder="Shop now"></textarea></td></tr>
+							</table>
+						</fieldset>
+					</div>
+				</fieldset>
+        <!--<fieldset>
+					<legend>2. Module - Nhóm sản phẩm 1</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_collection1_show" value="1" /></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong></td></tr>
+              <tr><td><textarea name="home_collection1_subtitle"></textarea></td><td><textarea name="home_collection1_title"></textarea></td></tr>
+							<tr><th>Chọn nhóm sản phẩm</th><td><select class="collection" name="home_collection1"></select></td></tr>
+              <tr><th>Tiêu đề button</th><td><textarea name="home_collection1_btn"></textarea></td></tr>
+						</table>
+					</div>
+				</fieldset>
+        <fieldset>
+					<legend>3. Module - Slogan</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="home_slogan_show" value="1" /></td></tr>
+              <tr><th>Đoạn text</th><td><textarea name="home_slogan_text"></textarea></td></tr>
+            </table> 
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>4. Module - Nhóm sản phẩm 2</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_collection2_show" value="1" /></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong></td></tr>
+              <tr><td><textarea name="home_collection2_subtitle"></textarea></td><td><textarea name="home_collection2_title"></textarea></td></tr>
+							<tr><th>Chọn nhóm sản phẩm</th><td><select class="collection" name="home_collection2"></select></td></tr>
+              <tr><th>Tiêu đề button</th><td><textarea name="home_collection2_btn"></textarea></td></tr>
+            </table> 
+					</div>
+				</fieldset>
+			-->
+        <fieldset>
+					<legend>3. Module - New Arrivals (ảnh lớn + slider sản phẩm, nằm trên Banner GIF)</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr><th>Hiển thị?</th><td><input type="checkbox" name="home_newarrival_show" value="1" /></td></tr>
+							<tr><th>Hình ảnh bên trái (422x717 px)</th><td><textarea name="home_newarrival_img"></textarea></td></tr>
+							<tr><th>Url khi bấm hình (bỏ trống sẽ dẫn về nhóm sản phẩm)</th><td><textarea name="home_newarrival_link"></textarea></td></tr>
+							<tr><td colspan="2"><strong>Tiêu đề</strong> (VD: New <em>Arrivals</em> — phần sau in nghiêng)</td></tr>
+							<tr><td><textarea name="home_newarrival_subtitle" placeholder="New"></textarea></td><td><textarea name="home_newarrival_title" placeholder="Arrivals"></textarea></td></tr>
+							<tr><th>Màu chữ tiêu đề<br><small>(để trống: #2B2124)</small></th><td><input class="color" name="home_newarrival_title_color" value="" /></td></tr>
+							<tr><th>Màu phần in nghiêng<br><small>(để trống: theo màu tiêu đề)</small></th><td><input class="color" name="home_newarrival_title_em_color" value="" /></td></tr>
+							<tr><th>Mô tả</th><td><textarea name="home_newarrival_desc" placeholder="Mandy Crimson’s pick for the latest drop"></textarea></td></tr>
+							<tr><th>Màu chữ mô tả<br><small>(để trống: #000000)</small></th><td><input class="color" name="home_newarrival_desc_color" value="" /></td></tr>
+							<tr><th>Chọn nhóm sản phẩm<br><small>(hiển thị tối đa 12 sản phẩm)</small></th><td><select class="collection" name="home_newarrival"></select></td></tr>
+							<tr><th>Tiêu đề button</th><td><textarea name="home_newarrival_btn" placeholder="View all items"></textarea></td></tr>
+							<tr><td colspan="2"><strong>Màu button</strong> (để trống: nền trắng, chữ và viền #333; khi hover nền #333, chữ trắng)</td></tr>
+							<tr><th>Màu nền</th><td><input class="color" name="home_newarrival_btn_bg" value="" /></td></tr>
+							<tr><th>Màu chữ</th><td><input class="color" name="home_newarrival_btn_color" value="" /></td></tr>
+							<tr><th>Màu viền</th><td><input class="color" name="home_newarrival_btn_border" value="" /></td></tr>
+							<tr><th>Màu nền khi hover</th><td><input class="color" name="home_newarrival_btn_bg_hover" value="" /></td></tr>
+							<tr><th>Màu chữ khi hover</th><td><input class="color" name="home_newarrival_btn_color_hover" value="" /></td></tr>
+						</table>
+					</div>
+				</fieldset>
+        <fieldset>
+					<legend>4. Module - Lookbook 2 cột (Make it yours!)</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+							<tr><th>Hiển thị tất cả?</th><td><input type="checkbox" name="home_banners_show" value="1" /></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong> (VD: Make <em>it</em> yours! — phần giữa in nghiêng)</td></tr>
+              <tr><th>Phần đầu</th><td><textarea name="home_banners_subtitle"></textarea></td></tr>
+              <tr><th>Phần giữa (in nghiêng)</th><td><textarea name="home_banners_title"></textarea></td></tr>
+              <tr><th>Phần cuối</th><td><textarea name="home_banners_title2"></textarea></td></tr>
+              <tr><th>Màu chữ tiêu đề<br><small>(để trống: #2B2124)</small></th><td><input class="color" name="home_banners_title_color" value="" /></td></tr>
+              <tr><th>Màu phần in nghiêng<br><small>(để trống: theo màu tiêu đề)</small></th><td><input class="color" name="home_banners_title_em_color" value="" /></td></tr>
+              <tr><th>Chữ trên nút (desktop: hiện khi hover / mobile: luôn hiện)</th><td><textarea name="home_banners_btn" placeholder="BUY THIS OUTFIT"></textarea></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề popup</strong> (VD: Buy This <em>Outfit</em>)</td></tr>
+              <tr><th>Phần đầu</th><td><textarea name="home_banners_popup_title"></textarea></td></tr>
+              <tr><th>Phần cuối (in nghiêng)</th><td><textarea name="home_banners_popup_title2"></textarea></td></tr>
+              <tr><td colspan="2">
+                Hình chia 2 cột, xếp xen kẽ theo thứ tự các hình đang bật: hình 1 cột trái, hình 2 cột phải, hình 3 cột trái...<br>
+                - Hình thứ 1, 4: khung dọc cao (756×1034 px)<br>
+                - Hình thứ 2, 3: khung thấp (756×745 px)<br>
+                Hình tự cắt vừa khung. Nên bật số hình chẵn để 2 cột cân nhau.<br>
+                Popup: mỗi hình có 4 banner popup, mỗi banner chọn 1 nhóm sản phẩm. Mở popup sẽ hiện banner 1 và sản phẩm nhóm 1, lướt sang banner nào thì sản phẩm bên phải đổi theo nhóm của banner đó.<br>Không có banner popup nào được chọn nhóm: bấm vào hình sẽ đi tới đường dẫn.
+              </td></tr>
+            </table>
+			<table>
+              <tr><td colspan="2"><h3>Thông tin 1</h3></td></tr>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="home_banner1_show" value="1" /></td></tr>
+              <tr><th>Hình ảnh</th><td><textarea name="home_banner1_img"></textarea></td></tr>
+              <tr><th>Hình ảnh hover</th><td><textarea name="home_banner1_imghover"></textarea></td></tr>
+              <tr><th>Mô tả hình (alt)</th><td><textarea name="home_banner1_title"></textarea></td></tr>
+              <tr><th>Đường dẫn</th><td><textarea name="home_banner1_url"></textarea></td></tr>
+              <tr><th>Banner popup 1</th><td><textarea name="home_banner1_popup_img1"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 1</th><td><select class="collection" name="home_banner1_popup_coll1"></select></td></tr>
+              <tr><th>Banner popup 2</th><td><textarea name="home_banner1_popup_img2"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 2</th><td><select class="collection" name="home_banner1_popup_coll2"></select></td></tr>
+              <tr><th>Banner popup 3</th><td><textarea name="home_banner1_popup_img3"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 3</th><td><select class="collection" name="home_banner1_popup_coll3"></select></td></tr>
+              <tr><th>Banner popup 4</th><td><textarea name="home_banner1_popup_img4"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 4</th><td><select class="collection" name="home_banner1_popup_coll4"></select></td></tr>
+            </table>
+            <table>
+              <tr><td colspan="2"><h3>Thông tin 2</h3></td></tr>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="home_banner2_show" value="1" /></td></tr>
+              <tr><th>Hình ảnh</th><td><textarea name="home_banner2_img"></textarea></td></tr>
+              <tr><th>Hình ảnh hover</th><td><textarea name="home_banner2_imghover"></textarea></td></tr>
+              <tr><th>Mô tả hình (alt)</th><td><textarea name="home_banner2_title"></textarea></td></tr>
+              <tr><th>Đường dẫn</th><td><textarea name="home_banner2_url"></textarea></td></tr>
+              <tr><th>Banner popup 1</th><td><textarea name="home_banner2_popup_img1"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 1</th><td><select class="collection" name="home_banner2_popup_coll1"></select></td></tr>
+              <tr><th>Banner popup 2</th><td><textarea name="home_banner2_popup_img2"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 2</th><td><select class="collection" name="home_banner2_popup_coll2"></select></td></tr>
+              <tr><th>Banner popup 3</th><td><textarea name="home_banner2_popup_img3"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 3</th><td><select class="collection" name="home_banner2_popup_coll3"></select></td></tr>
+              <tr><th>Banner popup 4</th><td><textarea name="home_banner2_popup_img4"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 4</th><td><select class="collection" name="home_banner2_popup_coll4"></select></td></tr>
+            </table>
+            <table>
+              <tr><td colspan="2"><h3>Thông tin 3</h3></td></tr>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="home_banner3_show" value="1" /></td></tr>
+              <tr><th>Hình ảnh</th><td><textarea name="home_banner3_img"></textarea></td></tr>
+              <tr><th>Hình ảnh hover</th><td><textarea name="home_banner3_imghover"></textarea></td></tr>
+              <tr><th>Mô tả hình (alt)</th><td><textarea name="home_banner3_title"></textarea></td></tr>
+              <tr><th>Đường dẫn</th><td><textarea name="home_banner3_url"></textarea></td></tr>
+              <tr><th>Banner popup 1</th><td><textarea name="home_banner3_popup_img1"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 1</th><td><select class="collection" name="home_banner3_popup_coll1"></select></td></tr>
+              <tr><th>Banner popup 2</th><td><textarea name="home_banner3_popup_img2"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 2</th><td><select class="collection" name="home_banner3_popup_coll2"></select></td></tr>
+              <tr><th>Banner popup 3</th><td><textarea name="home_banner3_popup_img3"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 3</th><td><select class="collection" name="home_banner3_popup_coll3"></select></td></tr>
+              <tr><th>Banner popup 4</th><td><textarea name="home_banner3_popup_img4"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 4</th><td><select class="collection" name="home_banner3_popup_coll4"></select></td></tr>
+            </table>
+            <table>
+              <tr><td colspan="2"><h3>Thông tin 4</h3></td></tr>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="home_banner4_show" value="1" /></td></tr>
+              <tr><th>Hình ảnh</th><td><textarea name="home_banner4_img"></textarea></td></tr>
+              <tr><th>Hình ảnh hover</th><td><textarea name="home_banner4_imghover"></textarea></td></tr>
+              <tr><th>Mô tả hình (alt)</th><td><textarea name="home_banner4_title"></textarea></td></tr>
+              <tr><th>Đường dẫn</th><td><textarea name="home_banner4_url"></textarea></td></tr>
+              <tr><th>Banner popup 1</th><td><textarea name="home_banner4_popup_img1"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 1</th><td><select class="collection" name="home_banner4_popup_coll1"></select></td></tr>
+              <tr><th>Banner popup 2</th><td><textarea name="home_banner4_popup_img2"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 2</th><td><select class="collection" name="home_banner4_popup_coll2"></select></td></tr>
+              <tr><th>Banner popup 3</th><td><textarea name="home_banner4_popup_img3"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 3</th><td><select class="collection" name="home_banner4_popup_coll3"></select></td></tr>
+              <tr><th>Banner popup 4</th><td><textarea name="home_banner4_popup_img4"></textarea></td></tr>
+              <tr><th>Nhóm sản phẩm banner 4</th><td><select class="collection" name="home_banner4_popup_coll4"></select></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+			<legend>5. Module - Banner lớn cuối trang</legend>
+			<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+				<table>
+					<tr><th>Hiển thị tất cả?</th><td><input type="checkbox" name="home_bannerfull_show" value="1" /></td></tr>
+					<tr><th>Hình nơ (để trống dùng ảnh mặc định)</th><td><textarea name="home_bannerfull_logo"></textarea></td></tr>
+					<tr><th>Hình ảnh Desktop (1920×960 px)</th><td><textarea name="home_bannerfull_img"></textarea></td></tr>  
+					<tr><th>Hình ảnh Mobile (1200×800 px, để trống dùng ảnh Desktop)</th><td><textarea name="home_bannerfull_img_mb"></textarea></td></tr>             
+				</table>
+          	</div>
+        </fieldset>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="test">
+		<legend> 4. Trang danh sách sản phẩm</legend>
+		<div id="tabs-4" class="setnd">
+      <div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/collections.jpg" width="94%"></div>
+      <div class="col-sm-6">
+        <fieldset>
+					<legend>1. Danh mục</legend>
+					<div style="border-left: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+              <tr><td>Hiển thị</td><td><input type="checkbox" name='show_collection_cates' value='1'></td></tr>
+              <tr><th>Chọn menu</th><td><select name="menu_collection_cates" class="linklist"></select></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>2. Sắp xếp</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><td>Hiển thị</td><td><input type="checkbox" name='show_collection_sortby' value='1'></td></tr>
+              <tr><td>Tiêu đề</td><td><textarea name="title_collection_sortby"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+				<fieldset>
+					<legend>3. Bộ lọc sản phẩm</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><td>Hiển thị</td><td><input type="checkbox" name='show_collection_filter' value='1'></td></tr>
+              <tr><td>Tiêu đề</td><td><textarea name="title_collection_filter"></textarea></td></tr>
+            </table>
+            <fieldset>
+							<legend>.1. Bộ lọc Kích thước (product variant)</legend>
+							<table>
+								<tr><td>Hiển thị</td><td><input type="checkbox" name='use_size_filter' value='1'></td></tr>					
+								<tr><td>Tiêu đề</td><td><textarea name="title_size_filter"></textarea></td></tr>
+								<tr><td>Các giá trị hiển thị</td><td><textarea name="values_size_filter"></textarea></td></tr>
+							</table>
+						</fieldset>
+            <fieldset>
+							<legend>.2. Bộ lọc màu (product variant)</legend>
+							<p>Lọc theo giá trị variant màu của sản phẩm. Tên màu bên dưới phải trùng với giá trị variant → VD: <strong>Đen</strong></p>
+							<table>
+								<tr><td>Hiển thị</td><td><input type="checkbox" name='use_color_filter' value='1'></td></tr>					
+								<tr><td>Tiêu đề</td><td><textarea name="title_color_filter"></textarea></td></tr>
+							</table> 
+							<h3 style="padding: 10px;border: none;">Tên màu và mã màu</h3>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;">
+									<div style="width: 40%;">Hiển thị</div>
+									<div style="width: 40%;">Tên màu</div>
+								</div>
+								<div style="width: 40%;">Mã màu</div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_1' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_1">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_1" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_2' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_2">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_2" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_3' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_3">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_3" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_4' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_4">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_4" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_5' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_5">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_5" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_6' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_6">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_6" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_7' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_7">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_7" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_8' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_8">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_8" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_9' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_9">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_9" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_10' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_10">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_10" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_11' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_11">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_11" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_12' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_12">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_12" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_13' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_13">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_13" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_14' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_14">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_14" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_15' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_15">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_15" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_16' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_16">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_16" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_17' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_17">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_17" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_18' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_18">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_18" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_19' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_19">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_19" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_20' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_20">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_20" class='color' value="#ff0000"></div>
+							</div>
+							<div style="display: flex; gap: 10px;margin-bottom: 16px;">
+                <div style="width: 100%;"">Đặc biệt</div>
+								<div style="width: 40%; display: flex; gap: 10px;align-items: center;">
+									<div style="width: 40%;"><input type="checkbox" name='use_color_filter_21' value='1'></div>
+									<div style="width: 40%;"><textarea name="name_color_filter_21">Đỏ</textarea></div>
+								</div>
+								<div style="width: 40%;"><input name="code_color_filter_21" class='text' value="#ff0000"></div>
+							</div>
+						</fieldset>
+						<fieldset>
+							<legend>.3. Bộ lọc Giá  (product price)</legend>
+							<table>
+								<tr><td>Hiển thị</td><td><input type="checkbox" name='use_price_filter' value='1'></td></tr>
+								<tr><td>Tiêu đề</td><td><textarea name="title_price_filter"></textarea></td></tr>
+								<tr><td>Khoảng giá 1: (nhỏ hơn) </td><td><textarea name="1_price_to">0</textarea></td></tr>
+								<tr><td colspan="2">Khoảng giá 2:</td></tr>
+								<tr><td><textarea name="2_price_from">0</textarea></td><td><textarea name="2_price_to">0</textarea></td></tr>
+								<tr><td colspan="2">Khoảng giá 3:</td></tr>
+								<tr><td><textarea name="3_price_from">0</textarea></td><td><textarea name="3_price_to">0</textarea></td></tr>
+								<tr><td colspan="2">Khoảng giá 4:</td></tr>
+								<tr><td><textarea name="4_price_from">0</textarea></td><td><textarea name="4_price_to">0</textarea></td></tr>
+								<tr><td>Khoảng giá 5: (lớn hơn) </td> <td><textarea name="5_price_from">0</textarea></td></tr>
+							</table>
+						</fieldset>						
+					</div>
+				</fieldset>
+				<fieldset>
+					<legend>4. Phân trang</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr class="horizontal">
+								<td>Số sản phẩm hiển thị ở mỗi trang</td>
+								<td>
+									<select name="pagination_limit">
+										<option value="36">36</option>
+										<option value="18" selected="selected">18</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</fieldset>
+        <fieldset>
+					<legend>5. Banner cuối trang</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+							<tr><th>Hiển thị?</th><td><input type="checkbox" name="collection_bannerfull_show" value="1" /></td></tr>
+              <tr><th>Hình nơ (để trống dùng ảnh mặc định)</th><td><textarea name="collection_bannerfull_logo"></textarea></td></tr>
+              <tr><th>Hình ảnh Desktop (1920×960 px)</th><td><textarea name="collection_bannerfull_text"></textarea></td></tr>
+              <tr><th>Hình ảnh Mobile (800×1200 px, để trống dùng ảnh Desktop)</th><td><textarea name="collection_bannerfull_text_mb"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+			</div>
+		</div>
+	</fieldset>
+  <fieldset class="test">
+		<legend>5. Trang chi tiết sản phẩm</legend>
+		<div id="tabs-5" class="setnd">
+      <div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/productdetail.jpg" width="94%"></div>
+      <div class="col-sm-6">
+        <fieldset>
+					<legend>1. Thông tin</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0 0;">
+						<table>
+              <tr><td colspan="2"><h3>Tab 1 - Mô tả</h3></td></tr>
+              <tr><th>Tiêu đề tab</th><td><textarea name="product_tab1_title"></textarea></td></tr>
+              <tr><th>Nội dung</th><td>Mô tả sản phẩm trong admin</td></tr>
+              <tr><td colspan="2"><h3>Tab 2 - App Product Tabs</h3></td></tr>
+              <tr><th>Hiển thị</th><td>Không thiết lập tab -> tự động ẩn</td></tr>
+              <tr><th>Tiêu đề tab</th><td>Tiêu đề tab</td></tr>
+              <tr><th>Nội dung</th><td>Nội dung tab</td></tr>
+              <tr><td colspan="2"><h3>Tab 3 - App Product Tabs</h3></td></tr>
+              <tr><th>Hiển thị</th><td>Không thiết lập tab -> tự động ẩn</td></tr>
+              <tr><th>Tiêu đề tab</th><td>Tiêu đề tab</td></tr>
+              <tr><th>Nội dung</th><td>Nội dung tab</td></tr>
+              <tr><td colspan="2"><h3>Tab 4 - Chính sách</h3></td></tr>
+              <tr><th>Hiển thị</th><td><input type="checkbox" name='product_tab4_show' value='1'></td></tr>
+              <tr><th>Tiêu đề tab</th><td><textarea name="product_tab4_title"></textarea></td></tr>
+              <tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="product_tab4_page"></select></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+			<legend>2. Sản phẩm liên quan (Sản phẩm cùng loại)</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" name='product_related_show' value='1'></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong></td></tr>
+              <tr><td><textarea name="product_related_subtitle"></textarea></td><td><textarea name="product_related_title"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>3. Banner cuối trang</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+							<tr><th>Hiển thị?</th><td><input type="checkbox" name="product_bannerfull_show" value="1" /></td></tr>
+              <tr><th>Hình nơ (để trống dùng ảnh mặc định)</th><td><textarea name="product_bannerfull_logo"></textarea></td></tr>
+              <tr><th>Hình ảnh Desktop (1920×960 px)</th><td><textarea name="product_bannerfull_text"></textarea></td></tr>
+              <tr><th>Hình ảnh Mobile (800×1200 px, để trống dùng ảnh Desktop)</th><td><textarea name="product_bannerfull_text_mb"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+      </div>
+		</div>
+	</fieldset>
+  <fieldset class="test">
+		<legend>6. Trang giới thiệu</legend>
+		<div id="tabs-6" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/aboutus.jpg" width="94%"></div>
+			<div class="col-sm-6">	
+        <div>Giao diện: <strong>page.about-us</strong></div>
+        <fieldset>
+					<legend>1. Module - Banner/Video (.mp4, nhỏ hơn 20MB)</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="pageabout_s_hero_show" value="1" /></td></tr>
+              <tr><td>Chọn kiểu hiển thị</td><td class="form-value"><select name="pageabout_s_hero_type"><option value="video">Video</option><option value="image">Hình ảnh</option></select></td></tr>
+              <tr><th>Video (.mp4)</th><td><textarea name="pageabout_s_hero_file"></textarea></td></tr>
+              <tr><th>Hình ảnh (1920x1000 pixel)</th><td><textarea name="pageabout_s_hero_image"></textarea></td></tr>
+              <tr><th>Tiêu đề</th><td><textarea name="pageabout_s_hero_title"></textarea></td></tr>
+              <tr><th>Nội dung</th><td><textarea  rows="4" cols="50" name="pageabout_s_hero_text" class="text long"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>2. Module - Giới thiệu 1</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="pageabout_s_intro_show" value="1" /></td></tr>
+              <tr><th>Hình ảnh (1000x1000 pixel)</th><td><textarea name="pageabout_s_intro_banner"></textarea></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong></td></tr>
+              <tr><td><textarea name="pageabout_s_intro_subtitle"></textarea></td><td><textarea name="pageabout_s_intro_title"></textarea></td></tr>							
+              <tr><th>Nội dung</th><td><textarea  rows="4" cols="50" name="pageabout_s_intro_text" class="text long"></textarea></td></tr>
+              <tr><th>Hình text</th><td><textarea name="pageabout_s_intro_imgtext"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>3. Module - Giới thiệu 2</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><td>Hiển thị?</td><td><input type="checkbox" name="pageabout_s_intro2_show" value="1" /></td></tr>
+              <tr><td colspan="2">Thông tin 1</td></tr>
+              <tr><td>Hiển thị?</td><td><input type="checkbox" name="pageabout_s_intro2_show1" value="1" /></td></tr>
+              <tr><th>Số</th><td><textarea name="pageabout_s_intro2_number1"></textarea></td></tr>
+              <tr><td>Nội dung</td><td><textarea  rows="4" cols="50" name="pageabout_s_intro2_text1" class="text long"></textarea></td></tr>
+              <tr><td colspan="2">Thông tin 2</td></tr>
+              <tr><td>Hiển thị?</td><td><input type="checkbox" name="pageabout_s_intro2_show2" value="1" /></td></tr>
+              <tr><td>Số</td><td><textarea name="pageabout_s_intro2_number2"></textarea></td></tr>
+              <tr><td>Nội dung</td><td><textarea  rows="4" cols="50" name="pageabout_s_intro2_text2" class="text long"></textarea></td></tr>
+              <tr><td colspan="2">Thông tin 3</td></tr>
+              <tr><td>Hiển thị?</td><td><input type="checkbox" name="pageabout_s_intro2_show3" value="1" /></td></tr>
+              <tr><td>Số</td><td><textarea name="pageabout_s_intro2_number3"></textarea></td></tr>
+              <tr><td>Nội dung</td><td><textarea  rows="4" cols="50" name="pageabout_s_intro2_text3" class="text long"></textarea></td></tr>
+              <tr><td colspan="2">Thông tin 4</td></tr>
+              <tr><td>Hiển thị?</td><td><input type="checkbox" name="pageabout_s_intro2_show4" value="1" /></td></tr>
+              <tr><td>Số</td><td><textarea name="pageabout_s_intro2_number4"></textarea></td></tr>
+              <tr><td>Nội dung</td><td><textarea  rows="4" cols="50" name="pageabout_s_intro2_text4" class="text long"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>4. Module - Giới thiệu 3</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị?</th><td><input type="checkbox" name="pageabout_s_intro3_show" value="1" /></td></tr>
+              <tr><th>Tiêu đề phụ</th><td><textarea name="pageabout_s_intro3_subtitle"></textarea></td></tr>
+              <tr><th>Tiêu đề chính</th><td><textarea name="pageabout_s_intro3_title"></textarea></td></tr>
+              <tr><th>Nội dung</th><td><textarea  rows="4" cols="50" name="pageabout_s_intro3_text" class="text long"></textarea></td></tr>
+              <tr><th>Tên</th><td><textarea name="pageabout_s_intro3_name"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="test">
+		<legend>7. Trang liên hệ </legend>
+		<div id="tabs-7" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/contact.jpg" width="94%"></div>
+			<div class="col-sm-6">	
+				<div>Giao diện: <strong>page.contact</strong></div>
+        <fieldset>
+					<legend>1. Hình ảnh</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><td>Hình (840×871px)</td><td><textarea name="contact_banner" id=""></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+				<fieldset>
+					<legend>2. Thông tin liên hệ</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" name='contact_info_show' value='1'></td></tr>	
+              <tr><td>Tiêu đề</td><td><textarea name="contact_info_title" id=""></textarea></td></tr>
+							<tr><td>Địa chỉ</td><td><textarea name="contact_address" id=""></textarea></td></tr>
+							<tr><td>Email</td><td><textarea name="contact_email" id=""></textarea></td></tr>
+							<tr><td>Điện thoại</td><td><textarea name="contact_phone" id=""></textarea></td></tr>
+						</table>
+					</div>
+				</fieldset>
+        <fieldset>
+					<legend>3. Mạng xã hội</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" name='contact_social_show' value='1'></td></tr>	
+              <tr><td>Tiêu đề</td><td><textarea name="contact_social_title" id=""></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+					<legend>4. Hệ thống cửa hàng</legend>
+  				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+              <tr><th>Hiển thị</th><td><input type="checkbox"  name="stores_show" value="1" /></td></tr>
+      				<tr><td>Tiêu đề</td><td><textarea name="stores_title" id=""></textarea></td></tr>
+              <tr><th>Link file data cửa hàng(.json)</th><td><textarea name="stores_data_link">https://cdn.hstatic.net/files/200001029438/file/data-stores.json</textarea></td></tr>
+      				<tr>
+      					<td>
+      						<p>Google sheet mẫu: <a href="https://docs.google.com/spreadsheets/d/1W-IBwPONuK2wQNgmv_2BzkWNGQLitGd18FmkgpPXCYg/edit?usp=sharing" target="_blank" rel="noreferrer">File nhập data mẫu</a></p>
+      						<p>Xem hướng dẫn <a href="https://flycam24h.myharavan.com/pages/cua-hang" target="_blank" rel="noreferrer">Tại đây</a></p>
+      					</td>
+      					<td></td>
+      				</tr>
+      			</table>
+          </div>
+        </fieldset>
+			</div>
+		</div>
+	</fieldset>
+  <fieldset class="test">
+		<legend>8. Trang nội dung</legend>
+		<div id="tabs-8" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/page.jpg" width="94%"></div>
+			<div class="col-sm-6">	
+        <fieldset>
+					<legend>1. Danh mục page (sidebar)</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr><th>Hiển thị</th><td><input type="checkbox" name='page_menu_show' value='1'></td></tr>
+							<tr><th>Tiêu đề</th><td><textarea name="page_menu_title">Danh mục page</textarea></td></tr>
+							<tr><th>Chọn danh mục</th><td><select class="linklist" name="page_menu_category"></select>	</td></tr>
+						</table>
+					</div>
+				</fieldset>	
+				<fieldset>
+					<legend>2. Banner sidebar</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>	
+							<tr><th>Hiển thị</th><td><input type="checkbox"  name="page_banner_show" value="1" /></td></tr>
+							<tr><th>Hình ảnh<p>Kích thước 767x480 pixel</p></th><td><textarea name="page_banner_image"></textarea></td></tr>	
+							<tr><th>Đường dẫn</th><td><textarea name="page_banner_link"></textarea></td></tr>	
+						</table>
+					</div>
+				</fieldset>  
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="test">
+		<legend>9. Trang Blog + Artilce</legend>
+		<div id="tabs-9" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/blog.jpg" width="94%"></div>
+			<div class="col-sm-6">
+        <fieldset>
+					<legend class="rtepanel">1. Phân trang</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr class="horizontal">
+								<th>Số bài viết hiển thị ở mỗi trang</th>
+								<td>
+									<select name="blogs_pagination_limit">
+										<option value="14">14</option>
+										<option value="12">12</option>
+										<option value="10">10</option>
+										<option value="8">8</option>
+										<option value="6" selected="selected" >6</option>
+										<option value="4">4</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</fieldset>	
+			
+        <fieldset>
+          <legend>2.1. Bài viết mới nhất (sidebar)</legend>
+          <div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" name="blogs_news_show" value="1" /></td></tr>
+              <tr><th>Tiêu đề<p>Mặc định "Bài viết mới nhất"</p></th><td><textarea name="blogs_news_title">Bài viết mới nhất</textarea></td></tr>
+              <tr><th>Chọn danh mục bài viết</th><td><select class="blog" name="blogs_news"></select></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2.2. Danh mục Blog (sidebar)</legend>
+          <div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" name='blogs_menu_show' value='1'></td></tr>	
+              <tr><th>Tiêu đề<p>Mặc định "Danh mục bài viết"</p></th><td><textarea name="blogs_menu_title">Danh mục bài viết</textarea></td></tr>
+              <tr><th>Chọn danh mục</th><td><select class="linklist" name="blogs_menu_category"></select>	</td></tr>
+            </table>
+          </div>
+        </fieldset>	
+        <fieldset>
+          <legend>2.3 Bài viết liên quan (Trang chi tiết bài viết)</legend>
+          <div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" id="" name="blogs_related_show" value="1" /></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong></td></tr>
+              <tr><td><textarea name="blogs_related_subtitle"></textarea></td><td><textarea name="blogs_related_title"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2.4 Chia sẻ</legend>
+          <div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+            <table>
+              <tr><th>Hiển thị</th><td><input type="checkbox" id="" name="blogs_social_show" value="1" /></td></tr>
+              <tr><th>Tiêu đề</th><td><textarea id="" name="blogs_social_title"></textarea></td></tr>
+            </table>
+          </div>
+        </fieldset>
+       
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="test">
+  	<legend> 10. Trang Faqs</legend>
+  	<div id="tabs-10" class="setnd col-sm-12">
+  		<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/faqs.jpg" width="94%"></div>
+  		<div class="col-sm-6">
+        <div>Giao diện: <strong>page.faqs</strong></div>
+			<fieldset>
+				<legend>1. Tiêu đè page</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><th>Tiêu đề</th><td><textarea name="faqs_page_title"></textarea></td></tr>
+						<tr><th>Tiêu đề nghiêng</th><td><textarea name="faqs_page_subtitle"></textarea></td></tr>
+					</table>
+				</div>
+			</fieldset>
+        	<fieldset>
+				<legend>1. Danh mục page</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>
+						<tr><th>Hiển thị</th><td><input type="checkbox" name='pagepolicy_menu_show' value='1'></td></tr>
+						<tr><th>Chọn danh mục</th><td><select class="linklist" name="pagepolicy_menu_category"></select>	</td></tr>
+					</table>
+				</div>
+			</fieldset>
+       	 	<fieldset>
+				<legend>2. Danh sách FAQS</legend>
+				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+					<table>	
+						<tr><td colspan="2"><h3>Câu hỏi 1</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_1_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_1_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 2</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_2_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_2_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 3</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_3_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_3_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 4</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_4_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_4_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 5</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_5_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_5_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 6</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_6_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_6_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 7</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_7_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_7_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 8</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_8_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_8_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 9</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_9_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_9_desc"></select></td></tr>
+						<tr><td colspan="2"><h3>Câu hỏi 10</h3></td></tr>
+						<tr><td>Tiêu đề</td><td><textarea  rows="4" cols="50" name="faqs_10_title" class="text long"></textarea></td></tr>
+						<tr><th>Chọn trang nội dung</th><td><select  class="page" value="" name="faqs_10_desc"></select></td></tr>
+					</table>
+          		</div>
+        	</fieldset>
+  		</div>
+  	</div>
+  </fieldset>
+  <fieldset class="test">
+		<legend> 11. Trang chính sách</legend>
+		<div id="tabs-11" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/policy.jpg" width="94%"></div>
+			<div class="col-sm-6">
+        <div style="margin-bottom: 10px;">Giao diện: <strong>page.support</strong></div>
+        <fieldset>
+  				<legend>1. Tiêu đè page</legend>
+  				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+  					<table>
+  						<tr><th>Tiêu đề</th><td><textarea name="support_page_title"></textarea></td></tr>
+  						<tr><th>Tiêu đề nghiêng</th><td><textarea name="support_page_subtitle"></textarea></td></tr>
+  					</table>
+  				</div>
+  			</fieldset>
+        <fieldset>
+				<legend>1. Danh mục page</legend>
+  				<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+  					<table>
+  						<tr><th>Hiển thị</th><td><input type="checkbox" name='support_menu_show' value='1'></td></tr>
+  						<tr><th>Chọn danh mục</th><td><select class="linklist" name="support_menu_category"></select>	</td></tr>
+  					</table>
+  				</div>
+  			</fieldset>
+        <div style="border: 1px solid #eeeeee;padding: 10px 20px;">
+          <h3 style="padding: 10px; border: none">. Thiết lập table --> cố định cột đầu tiên</h3>
+          <div style="margin-bottom: 10px;">Thiết lập theo hình dưới đây</div>
+          <div style="margin-bottom: 10px;"><img src="https://cdn.hstatic.net/files/200001179192/file/iscreen_shoter_-_google_chrome_-_260824104656.jpg"></div>
+          <div><img src="https://cdn.hstatic.net/files/200001179192/file/iscreen_shoter_-_google_chrome_-_260824105042.jpg"></div>
+        </div>
+        
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="test">
+		<legend> 12. Trang giỏ hàng</legend>
+		<div id="tabs-12" class="setnd">
+			<div class="col-sm-6"><img src="https://cdn.hstatic.net/files/200001179192/file/cart.jpg" width="94%"></div>
+			<div class="col-sm-6">
+        <fieldset>
+  				<legend>1. Chương trình khuyến mãi 4 mốc</legend>
+          <div style="margin-bottom: 10px;">
+             * Khuyến mãi quà tặng theo mốc đơn hàng (tối đa 4 mốc).<br>
+             * - Không cộng dồn: chỉ áp dụng mốc cao nhất đạt được<br>
+             * - Mỗi mốc chọn 1 quà <br>
+             * - Mỗi mốc có quà tặng khác nhau (không được trùng quà)
+             * - Sản phẩm quà tặng được tạo độc lập.
+          </div>
+          <div style="margin-bottom: 20px;">
+            Cấu hình quà tặng theo mốc (tối đa 4 mốc).<br>
+            Mỗi mốc: price (VNĐ), label, text, handles (handle sản phẩm Haravan).<br>
+            Quy tắc:<br>
+            - Không cộng dồn quà: đạt mốc 700k chỉ được chọn quà mốc 700k, không nhận thêm quà mốc 400k<br>
+            - Mỗi handle chỉ xuất hiện ở MỘT mốc duy nhất<br>
+            - Khách chọn 1 quà / mốc<br>
+            Ví dụ:<br>
+              Mốc 400k: đôi vớ (handle: doi-vo-tang)<br>
+              Mốc 700k: xịt vệ sinh giày (handle: xit-ve-sinh-giay)<br>
+          </div>
+  				<table>
+  					<tr><td>Hiển thị</td><td><input type="checkbox"  name="cart_prmomtion4poin_show" value="1" /></td></tr>
+  					<tr><td colspan="2"><h3>Mốc 1</h3></td></tr>
+            <tr><td>Hiển thị</td><td><input type="checkbox"  name="cart_prmomtion4poin_1_show" value="1" /></td></tr>
+            <tr><td>Nhập giá (Chỉ nhập số)</td><td><textarea name="cart_prmomtion4poin_1_price">399000</textarea></td></tr>
+            <tr><td>Giá (text)</td><td><textarea name="cart_prmomtion4poin_1_title">399,000₫</textarea></td></tr>
+            <tr><td>Mô tả ngắn</td><td><textarea name="cart_prmomtion4poin_1_text">Đơn từ 399k tặng kẹp tóc</textarea></td></tr>
+            <tr><td>Handle sản phẩm quà tặng</td><td class="min-width-300px"><textarea name="cart_prmomtion4poin_1_handles"></textarea></td></tr>
+            <tr><td colspan="2"><h3>Mốc 2</h3></td></tr>
+            <tr><td>Hiển thị</td><td><input type="checkbox"  name="cart_prmomtion4poin_2_show" value="1" /></td></tr>
+            <tr><td>Nhập giá (Chỉ nhập số)</td><td><textarea name="cart_prmomtion4poin_2_price">799000</textarea></td></tr>
+            <tr><td>Giá (text)</td><td><textarea name="cart_prmomtion4poin_2_title">799,000₫</textarea></td></tr>
+            <tr><td>Mô tả ngắn</td><td><textarea name="cart_prmomtion4poin_2_text">Đơn từ 799k tặng vớ</textarea></td></tr>
+            <tr><td>Handle sản phẩm quà tặng</td><td class="min-width-300px"><textarea name="cart_prmomtion4poin_2_handles"></textarea></td></tr>
+            <tr><td colspan="2"><h3>Mốc 3</h3></td></tr>
+            <tr><td>Hiển thị</td><td><input type="checkbox"  name="cart_prmomtion4poin_3_show" value="1" /></td></tr>
+            <tr><td>Nhập giá (Chỉ nhập số)</td><td><textarea name="cart_prmomtion4poin_3_price">2000000</textarea></td></tr>
+            <tr><td>Giá (text)</td><td><textarea name="cart_prmomtion4poin_3_title">2,000,000₫</textarea></td></tr>
+            <tr><td>Mô tả ngắn</td><td><textarea name="cart_prmomtion4poin_3_text">Đơn từ 2tr tặng áo thun</textarea></td></tr>
+            <tr><td>Handle sản phẩm quà tặng</td><td class="min-width-300px"><textarea name="cart_prmomtion4poin_3_handles"></textarea></td></tr>
+            <tr><td colspan="2"><h3>Mốc 4</h3></td></tr>
+            <tr><td>Hiển thị</td><td><input type="checkbox"  name="cart_prmomtion4poin_4_show" value="1" /></td></tr>
+            <tr><td>Nhập giá (Chỉ nhập số)</td><td><textarea name="cart_prmomtion4poin_4_price">3000000</textarea></td></tr>
+            <tr><td>Giá (text)</td><td><textarea name="cart_prmomtion4poin_4_title">3,000,000₫</textarea></td></tr>
+            <tr><td>Mô tả ngắn</td><td><textarea name="cart_prmomtion4poin_4_text">Đơn từ 3tr tặng váy</textarea></td></tr>
+            <tr><td>Handle sản phẩm quà tặng</td><td class="min-width-300px"><textarea name="cart_prmomtion4poin_4_handles"></textarea></td></tr>
+  				</table>
+  			</fieldset>
+        <fieldset>
+					<legend>2. Nhóm sản phẩm gợi ý</legend>
+					<div style="border-left: 1px solid #eeeeee;border-bottom: 1px solid #eeeeee;padding: 0 0 10px 20px;margin: -10px 0;">
+						<table>
+							<tr><th>Hiển thị?</th><td><input type="checkbox" name="cart_collection_show" value="1" /></td></tr>
+              <tr><td colspan="2"><strong>Tiêu đề</strong></td></tr>
+              <tr><td><textarea name="cart_collection_subtitle"></textarea></td><td><textarea name="cart_collection_title"></textarea></td></tr>
+							<tr><th>Chọn nhóm sản phẩm</th><td><select class="collection" name="cart_collection"></select></td></tr>
+              <tr><th>Tiêu đề button</th><td><textarea name="cart_collection_btn"></textarea></td></tr>
+						</table>
+					</div>
+				</fieldset>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+
+
+
+

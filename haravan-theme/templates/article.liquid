@@ -1,0 +1,137 @@
+{%- assign content_varible =  article.content -%} 
+{%- if content_varible contains '[nsp]' -%}
+{%- assign sp_string = content_varible | split: '[nsp]'%}
+{%- assign length_col = sp_string.size | minus: 1 -%}
+{%- for i in (1..length_col) -%}
+  {%- assign collection_handle = sp_string[i] -%}
+  {%- assign colhandle = collection_handle | split: '[/nsp]' | first | strip_html -%}
+  {%- assign col_html = colhandle | prepend: '[nsp]' | append: '[/nsp]' -%}
+  {%- capture collectionfor -%}
+    <section class="section section-collection swiper-style" id="slider-collection-article-{{i}}">
+      <div class="s-wrapper">
+  			<div class="s-content">
+          <div class="s-slider--main">
+    				<div class="swiper-container"
+    						 data-handle="{{shop.url}}{{collections[colhandle].url}}" 
+    						 data-id="{{collections[colhandle].id}}" 
+                 data-title="{{collections[colhandle].title}}"
+                 data-size="{{collections[colhandle].products.size}}"
+                 data-limit="9" data-type="normal" data-perview="4" data-btn-swiper="0">
+    			 		<div class="products-slide swiper-wrapper" data-view="4">	
+    						{%-for i in (1..8)-%}
+    						<div class="swiper-slide">
+    							<div class="product-loop product-loading {{forloop.index}}">
+    								{%-include 'product-loop-loading'-%}
+    							</div>
+    						</div>
+    						{%-endfor-%}
+    					</div>
+    				</div>
+          </div>
+  			</div>
+        <div class="s-control">
+          <div class="swiper-scrollbar"></div>
+        </div>
+  		</div>
+    </section>
+  {%- endcapture -%}
+{%- assign content_varible = content_varible | replace: col_html, collectionfor -%}
+{%- endfor -%}
+{%- endif -%}
+
+<div  class="layout-article" id="article">
+	<div class="breadcrumb-wrapper"><div class="container-fluid">{%include 'breadcrumb' %}</div></div>
+	<div class="wrapper-contentArticle">
+    <div class="inforArticle-content">
+      <div class="container w-8">
+        <div class="boxArticle-detail">
+          <div class="heading-article">	
+            <h1>{{article.title}}</h1>	
+            <div class="article-post-meta">   
+              <span class="cate">{{blog.title}}</span>
+              <span class="date"><time pubdate datetime="{{ article.published_at | date: '%d.%m.%Y' }}">{{ article.published_at | date: '%d.%m.%Y' }}</time></span>
+            </div>		
+          </div>
+          <div class="article-content">
+            <div class="box-article-banner text-center d-none">		
+              {% include 'article-image' with article:article %}
+              <div class="background-img">
+                <img src="{{ imageUrl }}" alt="{{ article.title }}" >
+              </div>
+            </div>
+            <div class="box-article-detail article-body article-table-contents  content-style-list">{{ content_varible}}</div>
+            {%- if article.tags.size > 0 -%}
+            <div class="box-article-tags">
+              <strong class="tags-title">Tags: </strong> 
+              {% for tag in article.tags %}
+              <a class="tag" href="{{shop.url}}/blogs/all/tagged/{{ tag | handle }}">#{{ tag }},</a>
+              {% endfor %}
+            </div>
+            {%- endif -%}		
+            <div class="box-article-navigation post-navigation articleToolbar ">							
+              <div class="flex-row-articleToolbar">
+                <div class="articleToolbar-title">
+                  <p>Đang xem:<span> {{ article.title }}</span></p>
+                </div>
+              </div>	
+            </div>	
+            {%- if settings.blogs_social_show -%}
+            <div class="box-article-social">
+              <div class="flex-row-social">
+                <span>{{settings.blogs_social_title}}</span>
+                <div class="listing">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u={{shop.url}}{{article.url}}" class="item"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.6356 9.324L16.3179 9.32487C15.2845 9.32487 15.0841 9.81575 15.0841 10.5359V12.1249H17.549L17.2279 14.6143H15.0841V21H12.5142V14.6143H10.3652V12.1249H12.5142V10.29C12.5142 8.15938 13.8154 7 15.715 7C16.625 7 17.4072 7.06738 17.6356 7.098V9.324ZM0 23C0 25.7614 2.23858 28 5 28H23C25.7614 28 28 25.7614 28 23V5C28 2.23858 25.7614 0 23 0H5C2.23858 0 0 2.23858 0 5V23Z" fill="#2D2A2C"/></svg></a>
+                  <a href="https://www.linkedin.com/shareArticle?url={{shop.url}}{{article.url}}" class="item"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M21 20.9869H18.0994V16.4474C18.0994 15.365 18.0801 13.9729 16.5918 13.9729C15.0824 13.9729 14.8523 15.1524 14.8523 16.3704V20.9869H11.9543V11.6524H14.735V12.929H14.7753C15.162 12.1949 16.1087 11.4205 17.5201 11.4205C20.4575 11.4205 21 13.3534 21 15.8673V20.9869ZM8.6835 10.3775C7.75163 10.3775 7 9.62325 7 8.69487C7 7.7665 7.75163 7.01225 8.6835 7.01225C9.611 7.01225 10.3644 7.7665 10.3644 8.69487C10.3644 9.62325 9.611 10.3775 8.6835 10.3775ZM10.1342 20.9869H7.23012V11.6524H10.1342V20.9869ZM0 23C0 25.7614 2.23858 28 5 28H23C25.7614 28 28 25.7614 28 23V5C28 2.23858 25.7614 0 23 0H5C2.23858 0 0 2.23858 0 5V23Z" fill="#2D2A2C"/></svg></a>
+                  <a href="https://www.instagram.com/p/#{{shop.url}}{{article.id}}/" class="item"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.2749 14.0158C18.2749 16.3582 16.3647 18.2648 14.0162 18.2648C11.6677 18.2648 9.75762 16.3582 9.75762 14.0158C9.75762 13.6273 9.81012 13.2502 9.909 12.8923H8.59912V18.9806C8.59912 19.1967 8.77412 19.3717 8.99025 19.3717H19.0414C19.2584 19.3717 19.4334 19.1967 19.4334 18.9806V12.8923H18.1235C18.2224 13.2502 18.2749 13.6273 18.2749 14.0158Z" fill="#2D2A2C"/><path fill-rule="evenodd" clip-rule="evenodd" d="M17.1166 11.2648H19.0092C19.2254 11.2648 19.4012 11.0898 19.4012 10.8746V8.98546C19.4012 8.77021 19.2254 8.59521 19.0092 8.59521H17.1166C16.9005 8.59521 16.7246 8.77021 16.7246 8.98546V10.8746C16.7246 11.0898 16.9005 11.2648 17.1166 11.2648Z" fill="#2D2A2C"/><path fill-rule="evenodd" clip-rule="evenodd" d="M14.0166 16.7017C15.5032 16.7017 16.709 15.4995 16.709 14.0155C16.709 12.5323 15.5032 11.3301 14.0166 11.3301C12.53 11.3301 11.3242 12.5323 11.3242 14.0155C11.3242 15.4995 12.53 16.7017 14.0166 16.7017Z" fill="#2D2A2C"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 19.3392C21 20.2563 20.2554 21 19.3358 21H8.66425C7.7455 21 7 20.2563 7 19.3392V8.65987C7 7.74288 7.7455 7 8.66425 7H19.3358C20.2554 7 21 7.74288 21 8.65987V19.3392ZM0 23C0 25.7614 2.23858 28 5 28H23C25.7614 28 28 25.7614 28 23V5C28 2.23858 25.7614 0 23 0H5C2.23858 0 0 2.23858 0 5V23Z" fill="#2D2A2C"/></svg></a>
+                  <a href="https://www.pinterest.com/pin/create/button/?url={{shop.url}}{{article.url}}" class="item"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.0798 17.1176C14.2118 17.1176 13.3945 16.6486 13.1154 16.1149C13.1154 16.1149 12.6481 17.9681 12.5501 18.326C12.2019 19.5895 11.1772 20.8539 11.0976 20.9571C11.0425 21.0297 10.92 21.007 10.9069 20.9116C10.885 20.7506 10.6234 19.1555 10.9314 17.8553C11.0854 17.2025 11.9656 13.4732 11.9656 13.4732C11.9656 13.4732 11.7092 12.9596 11.7092 12.201C11.7092 11.0093 12.3996 10.1194 13.2598 10.1194C13.9913 10.1194 14.3439 10.6689 14.3439 11.3269C14.3439 12.0619 13.8757 13.1617 13.6342 14.1803C13.4321 15.0334 14.0621 15.729 14.9039 15.729C16.4264 15.729 17.4528 13.7725 17.4528 11.4538C17.4528 9.6915 16.2663 8.372 14.1068 8.372C11.6681 8.372 10.1474 10.1911 10.1474 12.2238C10.1474 12.9237 10.3547 13.4181 10.6785 13.8005C10.8272 13.9764 10.8482 14.0472 10.794 14.2485C10.7546 14.3973 10.6671 14.7525 10.6295 14.8942C10.5761 15.0981 10.4116 15.1707 10.227 15.0955C9.10437 14.637 8.58025 13.4059 8.58025 12.0234C8.58025 9.73875 10.507 7 14.3272 7C17.3985 7 19.4189 9.22075 19.4189 11.6069C19.4189 14.7612 17.6645 17.1176 15.0798 17.1176ZM0 23C0 25.7614 2.23858 28 5 28H23C25.7614 28 28 25.7614 28 23V5C28 2.23858 25.7614 0 23 0H5C2.23858 0 0 2.23858 0 5V23Z" fill="#2D2A2C"/></svg></a>
+                </div>
+              </div>
+            </div>
+            {%- endif -%}		
+          </div>					
+        </div>
+      </div>
+    </div> 
+    {% if settings.blogs_related_show and blog.articles_count > 1 %}
+    <section class="section section-blog swiper-style" id="slider-blog-aricle">
+      <div class="container-fluid">
+        <div class="s-wrapper">
+          <div class="s-heading"><div class="title"><h2>{{settings.blogs_related_subtitle}} <span>{{settings.blogs_related_title}}</span></h2></div></div>
+          <div class="s-content">
+            <div class="s-slider--main">
+              {%- if blogs[blog.handle].articles.size > 0 -%}
+              <div class="slider-blogs swiper">
+                  <div class="list-articles swiper-wrapper" data-view="3">
+                    {% assign limitsize = 0 %}
+                    {% for article in blogs[blog.handle].articles %}
+                    <div class="swiper-slide">
+                      {% include 'article-image' with article:article %}
+                      {% assign limitsize = limitsize | plus : 1 %}
+                      {%- include 'article-loop'-%}
+                    </div>
+                    {% if limitsize >= 6 %}{% break %}{% endif %}
+                    {% endfor %}
+                  </div>
+               </div>
+              {%- else -%}
+              <div>Đang cập nhật bài viết</div>
+              {%- endif -%}
+               <div class="swiper-navcontrol d-none">
+              <div class="swiper-button swiper-prev glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M21.6994 14.2285L15.3275 19.6886C15.2249 19.7766 15.1425 19.8858 15.086 20.0086C15.0295 20.1315 15.0003 20.2651 15.0003 20.4003C15.0003 20.5355 15.0295 20.6692 15.086 20.792C15.1425 20.9149 15.2249 21.024 15.3275 21.112L21.6994 26.5722C22.3076 27.0933 23.2471 26.6613 23.2471 25.8605L23.2471 14.9386C23.2471 14.1378 22.3076 13.7058 21.6994 14.2285Z" fill="#333333"/></svg></span></div>
+              <div class="swiper-button swiper-next glass-btn"><span><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z" fill="white" fill-opacity="0.25"/><path d="M18.5477 26.5711L24.9195 21.111C25.0222 21.0229 25.1046 20.9138 25.1611 20.7909C25.2176 20.6681 25.2468 20.5344 25.2468 20.3992C25.2468 20.264 25.2176 20.1304 25.1611 20.0076C25.1046 19.8847 25.0222 19.7755 24.9195 19.6875L18.5477 14.2274C17.9395 13.7063 17 14.1383 17 14.9391L17 25.861C17 26.6617 17.9395 27.0938 18.5477 26.5711Z" fill="#333333"/></svg></span></div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    {%- endif -%}
+  
+	</div>
+</div>
+
+
+
+
+
+
