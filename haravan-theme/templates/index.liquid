@@ -225,7 +225,7 @@
 {%- assign lb_count = 0 -%}
 {%- assign lb_left = '' -%}
 {%- assign lb_right = '' -%}
-{%- assign lb_btn = settings.home_banners_btn | default: 'BUY THIS OUTFIT' -%}
+{%- assign lb_btn = settings.home_banners_btn | default: 'bring me home' -%}
 {%- for i in (1..4) -%}
   {%- capture show -%}home_banner{{i}}_show{%- endcapture -%}
   {%- capture img -%}home_banner{{i}}_img{%- endcapture -%}
@@ -263,7 +263,7 @@
         {%- endif -%}
       </span>
       <span class="lookbook-card--btn">
-        <svg class="lookbook-card--heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 15" aria-hidden="true" focusable="false"><path d="M11.666 0C10.915 0.012 10.181 0.221 9.537 0.608C8.893 0.994 8.363 1.543 8 2.2C7.636 1.543 7.105 0.994 6.461 0.608C5.818 0.221 5.083 0.012 4.333 0C3.136 0.052 2.008 0.576 1.197 1.456C0.385 2.337-.046 3.503 0 4.7C0 7.731 3.19 11.042 5.866 13.287C6.463 13.789 7.219 14.064 8 14.064C8.78 14.064 9.535 13.789 10.133 13.287C12.809 11.042 16 7.731 16 4.7C16.045 3.503 15.614 2.337 14.802 1.456C13.99 0.576 12.863 0.052 11.666 0Z"/></svg>
+        <svg class="lookbook-card--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
         <span class="lookbook-card--btn-text">{{lb_btn}}</span>
       </span>
     {%- if lb_has_coll -%}</div>{%- else -%}</a>{%- endif -%}

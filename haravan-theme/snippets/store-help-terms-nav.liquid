@@ -1,0 +1,8 @@
+<ul class="help-terms-nav">
+  {%- for entry in policy_entries -%}
+    {%- assign topic = entry | strip | split: '|' -%}
+    {%- if topic[2] == 'terms' -%}
+      <li><a href="{% if page.handle != 'terms' %}/pages/terms{% endif %}#{{ topic[0] }}" data-help-link data-help-topic="{{ topic[0] }}">{{ topic[1] | escape }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

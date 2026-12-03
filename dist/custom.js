@@ -33,7 +33,8 @@
   }
   function selectCardColour(card, product, colour) {
     const index = colourIndex(product);
-    const variant = product.variants.find(item => item.available && (index < 0 || item.options[index] === colour));
+    const variant = product.variants.find(item => item.available && (index < 0 || item.options[index] === colour)) ||
+                    product.variants.find(item => (index < 0 || item.options[index] === colour));
     card.dataset.quickColour = colour || '';
     card.dataset.selectedVariant = variant?.id || '';
     card.dataset.displayName = colourTitle(product, colour);
@@ -52,10 +53,73 @@
       else url.searchParams.delete('variant');
       link.href = url.href;
     });
-    card.querySelectorAll('[data-colour-palette] button').forEach(button => {
-      const selected = button.dataset.colour === colour;
+    card.querySelectorAll('[data-colour-palette] button, .product-loop--swatch .swatch-item').forEach(button => {
+      const bColor = (button.dataset.colour || button.dataset.color || '').trim().toLowerCase();
+      const selected = bColor === (colour || '').trim().toLowerCase();
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
+    });
+
+    // Cập nhật đổi hình ảnh khi click đổi màu
+    let targetImage = variant?.featured_image?.src || variant?.featured_image || variant?.image?.src || variant?.image;
+    if (typeof targetImage === 'object' && targetImage?.src) targetImage = targetImage.src;
+
+    if (!targetImage && product.images && product.images.length > 1) {
+      const colourLower = (colour || '').toLowerCase();
+      const matched = product.images.find(img => {
+        const src = (typeof img === 'string' ? img : img.src || '').toLowerCase();
+        return src.includes(colourLower);
+      });
+      if (matched) targetImage = typeof matched === 'string' ? matched : matched.src;
+    }
+
+    if (targetImage) {
+      const imgFirst = card.querySelector('.img-first img, img.img-default, .product-loop--img img');
+      if (imgFirst) {
+        imgFirst.src = targetImage;
+        imgFirst.removeAttribute('data-src');
+        imgFirst.removeAttribute('data-srcset');
+        imgFirst.removeAttribute('srcset');
+      }
+      const picture = card.querySelector('.img-first, picture');
+      if (picture) {
+        picture.querySelectorAll('source').forEach(source => {
+          source.srcset = targetImage;
+        });
+      }
+    }
+  }
+  function applyColorFilterToView() {
+    const checked = [...document.querySelectorAll('#filter-color input:checked')].map(i => i.value.trim().toLowerCase());
+    const cards = document.querySelectorAll('.product-loop--wrap');
+    const clearBtn = document.querySelector('.js-colorbar-clear, .colorbar--clear');
+    if (clearBtn) clearBtn.disabled = !checked.length;
+    if (!cards.length) return;
+    if (!checked.length) {
+      cards.forEach(card => {
+        const item = card.closest('.swiper-slide, .product-tile, .col-6, .col-lg-3, .col-md-4') || card;
+        item.style.display = '';
+      });
+      return;
+    }
+    cards.forEach(card => {
+      const handle = card.querySelector('[data-quick-add]')?.dataset.quickAdd || card.querySelector('a[href*="/products/"]')?.getAttribute('href')?.split('/products/')[1]?.split(/[?#/]/)[0];
+      const product = products.get(handle);
+      const item = card.closest('.swiper-slide, .product-tile, .col-6, .col-lg-3, .col-md-4') || card;
+      let matchedColor = null;
+      if (product) {
+        const pColours = productColours(product).map(c => c.toLowerCase());
+        matchedColor = checked.find(c => pColours.includes(c));
+      } else {
+        const swatches = [...card.querySelectorAll('.swatch-item')].map(s => (s.dataset.colour || s.dataset.color || '').toLowerCase());
+        matchedColor = checked.find(c => swatches.includes(c));
+      }
+      if (matchedColor) {
+        item.style.display = '';
+        if (product) selectCardColour(card, product, matchedColor);
+      } else {
+        item.style.display = 'none';
+      }
     });
   }
   function collectionColours() {
@@ -86,8 +150,10 @@
       if (selected.length) url.searchParams.set('color', selected.join(','));
       else url.searchParams.delete('color');
       history.replaceState(null, '', url);
+      applyColorFilterToView();
     });
-    if (list.querySelector('input:checked')) window.WEBDS?.Collection?.stringFilter();
+    applyColorFilterToView();
+    if (list.querySelector('input:checked')) window.WEBDS?.Collection?.stringFilter?.();
   }
   function productColourHeading() {
     const product = window.productDetail?.data;
@@ -460,12 +526,62 @@
     instantHelp();
     if (!document.querySelector('#collection-page')) {
       document.querySelectorAll('.collection-colorbar, .colorbar.is-fixed').forEach(node => node.remove());
+    } else {
+      document.querySelectorAll('.collection-colorbar.d-none').forEach(node => node.classList.remove('d-none'));
     }
     fetch('/__local/settings').then(r => r.json()).then(settings => {
       plusImage = settings.plusButtonImage || defaultPlus;
       document.querySelectorAll('[data-quick-add] img').forEach(img => {img.src = plusImage;});
     }).catch(() => {});
   }
+
+  // Delegated click handlers for swatch items and colorbar filter
+  document.addEventListener('click', event => {
+    // 1. Click swatch item
+    const swatch = event.target.closest('.swatch-item');
+    if (swatch) {
+      const card = swatch.closest('.product-loop--wrap');
+      if (card) {
+        const handle = card.querySelector('[data-quick-add]')?.dataset.quickAdd || card.querySelector('a[href*="/products/"]')?.getAttribute('href')?.split('/products/')[1]?.split(/[?#/]/)[0];
+        const product = products.get(handle);
+        const colour = swatch.dataset.colour || swatch.dataset.color || swatch.getAttribute('data-color') || swatch.querySelector('.bg')?.dataset.color || swatch.title || swatch.getAttribute('aria-label');
+        if (product && colour) {
+          event.preventDefault();
+          event.stopPropagation();
+          selectCardColour(card, product, colour);
+        }
+      }
+      return;
+    }
+
+    // 2. Click FILTER BY COLOR button
+    const toggleBtn = event.target.closest('.js-colorbar-toggle, .colorbar--btn');
+    if (toggleBtn) {
+      event.preventDefault();
+      const wrap = toggleBtn.closest('.collection-colorbar, .colorbar') || document.querySelector('.colorbar');
+      const panel = document.querySelector('.colorbar--panel, #collection-color-options');
+      if (wrap) {
+        const isOpen = wrap.classList.toggle('is-open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      } else if (panel) {
+        panel.classList.toggle('is-open');
+      }
+      return;
+    }
+
+    // 3. Click Clear color filter
+    const clearBtn = event.target.closest('.js-colorbar-clear, .colorbar--clear');
+    if (clearBtn) {
+      event.preventDefault();
+      document.querySelectorAll('#filter-color input:checked').forEach(i => {
+        i.checked = false;
+        i.closest('li')?.classList.remove('active');
+      });
+      applyColorFilterToView();
+      return;
+    }
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
   else ready();
 })();

@@ -41,7 +41,7 @@
 /*-----------------------------------------------*/
 .section-mainslider {
 	width: 100%;position: relative;z-index: 1;overflow: hidden;
-  background: #fff;
+  background: var(--skin-layout-bg-color);
 	.swiper-container {height: 100%;width: 100%;}
 	.swiper-slide {
 		height: 100%; width: 100%; position: relative;
@@ -123,7 +123,7 @@
   }
 }
 .section-collection {
-  padding: var(--skin-space-30) 0; background: #fff;
+  padding: var(--skin-space-30) 0; background: var(--skin-layout-bg-color);
   @media screen and (min-width: 992px) {
     padding: var(--skin-space-96) 0;
   }
@@ -219,25 +219,26 @@
   .swiper-button.swiper-button-disabled {opacity: 0; pointer-events: none;}
   @media (min-width: 992px) {
     padding: clamp(60px, 6.37vw, 110px) 0 clamp(60px, 8.74vw, 151px);
-    .s-wrapper {display: grid; grid-template-columns: minmax(0, 422fr) minmax(0, 1034fr); align-items: start; gap: clamp(24px, 4.63vw, 80px);}
-    .s-wrapper > .s-media {order: 0; min-width: 0; max-width: none; margin-top: 0;}
+    .s-wrapper {
+      display: grid; grid-template-columns: minmax(0, 422fr) minmax(0, 1034fr);
+      align-items: start; gap: clamp(24px, 4.63vw, 80px);
+    }
+    .s-wrapper > .s-media {order: 0; min-width: 0; margin: 0;}
     .s-media a {padding-bottom: calc(717 / 422 * 100%);}
-    .s-wrapper > .s-main {display: flex; flex-direction: column; gap: 30px; flex: 1 1 0; min-width: 0; max-width: none;}
-    .s-content {order: 0; margin-top: 0;}
+    .s-wrapper > .s-main {display: flex; flex-direction: column; gap: 30px; min-width: 0; max-width: none;}
+    .s-wrapper > .s-main:first-child {grid-column: 1 / -1;}
+    .s-content {order: 0; min-width: 0; margin-top: 0;}
     .s-heading {
       order: 0; align-items: flex-start; text-align: left;
       .title h2 {font-size: clamp(48px, 3.704vw, 64px); letter-spacing: -0.02em;}
       .desc {margin: 12px 0 20px; font-size: 24px; line-height: 35px;}
       .btn {height: 53px; padding: 0 28px; gap: 10px; font-size: 20px; letter-spacing: -0.4px;}
     }
-    /* Desktop (hình 2): ảnh + nút cộng trong ảnh + loop màu canh giữa dưới ảnh */
     .product-loop .product-loop--wrap .product-loop--body {
       padding: 12px 0 0;
-      .product-loop--detail, .product-loop--cate {display: none;}
       .product-loop--info {min-height: 0; padding: 0;}
       .product-loop--btn.plus {right: 16px; bottom: calc(100% + 16px);}
       .product-loop--swatch {
-        margin-top: 0;
         gap: 8px;
         .swatch-item {
           width: 28px; height: 22px; padding: 2px; border-radius: 2px;
@@ -260,6 +261,7 @@
 .section-lookbook {
   --lookbook-gap: 8px;
   padding: var(--skin-space-30) 0;
+  background-color: var(--skin-layout-bg-color);
   .s-wrapper {gap: 24px;}
   .s-heading {text-align: center;}
   .s-heading .title h2 {
@@ -281,21 +283,20 @@
   .lookbook-card.is-tall .lookbook-card--media {aspect-ratio: 756 / 1034;}
   .lookbook-card[data-lookbook-slot="2"] .lookbook-card--primary {object-position: 65% center;}
   .lookbook-card[data-lookbook-slot="4"] .lookbook-card--primary {object-position: 48% 70%;}
-  /* Keep the updated outfit action: white bar and red heart below the photo. */
   .lookbook-card--btn {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; margin: 0; padding: 10px 12px;
-    background: #fff; border-radius: 0;
+    background: #fff;
+    border-radius: 0;
     font-size: 12px; font-weight: 700; line-height: 1.2; color: #000;
     text-align: center; white-space: nowrap;
   }
-  .lookbook-card--heart {--outfit-heart-size: 12px; display: block; flex-shrink: 0; width: var(--outfit-heart-size); height: 11px; fill: #e31c23;}
+  .lookbook-card--heart {display: block; flex: 0 0 auto; width: 16px; height: 16px; fill: #e31c23;}
   .lookbook-card--btn-text {display: block;}
   .lookbook-card:focus-visible {outline: 2px solid #35252e; outline-offset: 5px;}
   @media (min-width: 768px) {
     --lookbook-gap: 16px;
     .lookbook-card--btn {padding: 12px 14px; font-size: 13px; gap: 8px;}
-    .lookbook-card--heart {--outfit-heart-size: 13px; height: 12px;}
   }
   @media (min-width: 992px) {
     --lookbook-gap: 24px;
@@ -303,17 +304,21 @@
     .s-wrapper {gap: 48px;}
     .s-heading .title h2 {font-size: clamp(48px, 3.704vw, 64px); letter-spacing: -0.02em;}
     .lookbook-card--btn {padding: 14px 16px; font-size: 14px;}
-    .lookbook-card--heart {--outfit-heart-size: 14px; height: 13px;}
   }
   @media (hover: hover) and (pointer: fine) {
     .lookbook-card--btn {gap: 0;}
-    .lookbook-card--heart {width: 0; opacity: 0; margin-right: 0; overflow: hidden; transition: width .25s ease, opacity .25s ease, margin-right .25s ease;}
+    .lookbook-card--heart {
+      visibility: hidden; opacity: 0; margin-inline-end: -16px;
+      transition: opacity .22s ease, margin-inline-end .28s ease, visibility 0s linear .28s;
+    }
     .lookbook-card:hover .lookbook-card--heart,
-    .lookbook-card:focus-visible .lookbook-card--heart {width: var(--outfit-heart-size); opacity: 1; margin-right: 6px;}
+    .lookbook-card:focus-visible .lookbook-card--heart {
+      visibility: visible; opacity: 1; margin-inline-end: 7px; transition-delay: .07s, 0s, 0s;
+    }
     .lookbook-card:hover .lookbook-card--media > .lookbook-card--hover {opacity: 1;}
   }
   @media (prefers-reduced-motion: reduce) {
-    .lookbook-card--btn, .lookbook-card--heart, .lookbook-card--media > .lookbook-card--hover {transition: none;}
+    .lookbook-card--heart, .lookbook-card--media > .lookbook-card--hover {transition: none;}
   }
 }
 html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
@@ -422,7 +427,7 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
   }
 }
 .section-slogan {
-  overflow: hidden;background: #fff;
+  overflow: hidden;background: var(--skin-layout-bg-color);
   .slogan-slider {
     display: flex; align-items: center;pointer-events: none;width: max-content;
     -webkit-animation: marquee 35s linear infinite;
@@ -500,7 +505,7 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
 }
 .collection-layout {
 	.collection-cate {
-		position: relative; background: #fff;
+		position: relative; background: var(--skin-layout-bg-color);
     .cate-nav {position: relative;}
 		.cate-menu {
       position: relative;
@@ -552,7 +557,7 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
   .collection-colorbar {position: relative; z-index: 13;}
   .colorbar {
     padding: 12px 0;
-    background: #fff;
+    background: var(--skin-layout-bg-color);
     &.is-fixed {
       position: fixed; top: 0; left: 0; right: 0; transition: top .4s ease;
       background: rgba(255, 255, 255, .5);
@@ -586,17 +591,30 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
     overflow-x: auto; scrollbar-width: none; list-style: none;
     &::-webkit-scrollbar {display: none;}
     li {position: relative; flex: 0 0 auto; list-style: none;}
+    .colorbar--reset {position: sticky; inset-inline-start: 0; z-index: 1;}
+    .colorbar--clear {
+      display: grid; place-items: center; padding: 0;
+      width: 32px; height: 32px; background: #fff;
+      border: 1px solid #ddd; color: #000; cursor: pointer;
+      font: 24px/1 Arial, sans-serif;
+      &:hover:not(:disabled), &:focus-visible {border-color: #000;}
+      &:disabled {color: #767676; cursor: default;}
+    }
     input {position: absolute; opacity: 0; pointer-events: none;}
     label {display: block; margin: 0; cursor: pointer;}
     label span:not(.bg) {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
     .bg {
-      display: block; width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      min-width: 32px; height: 32px; padding: 0 6px; white-space: nowrap;
+      background: var(--named-swatch-color, #fff) var(--named-swatch-image, none) center / contain no-repeat;
+      font-size: var(--named-swatch-label-size, 12px);
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
       outline: 1px solid transparent; outline-offset: 2px;
-      transition: outline-color .2s ease, transform .2s ease;
+      transition: outline-color .2s ease;
     }
-    label:hover .bg {transform: scale(1.06);}
-    input:checked + label .bg {outline-color: #000;}
+    label:hover .bg, input:checked + label .bg, input:focus-visible + label .bg {
+      outline-color: var(--skin-layout-color-chocolate);
+    }
   }
   @media (min-width: 992px) {
     .colorbar {padding: 15px 0;}
@@ -604,7 +622,8 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
     .colorbar.is-open .colorbar--panel {max-height: 60px; margin-top: 25px;}
     .colorbar--group .checkbox-list {
       gap: 15px;
-      .bg {width: 41px; height: 41px;}
+      .bg {min-width: 41px; height: 41px;}
+      .colorbar--clear {width: 41px; height: 41px;}
     }
   }
 	.layered-filter--tags-wrapper {
@@ -1384,12 +1403,12 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
                 border-color: transparent;
                 background-image: none !important;
               }
-              &:hover label:not(.soldout), label.sd {border-color: #666;}
+              &:hover label, label.sd, label:focus-visible {border-color: var(--skin-layout-color-chocolate);}
               span {display: block; width: 100%; height: 100%; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);}
               label.soldout:before {content: none;}
               label.soldout span:after {
                 content: ''; position: absolute; inset: 3px;
-                background: linear-gradient(to top left, transparent calc(50% - 0.5px), #fff, transparent calc(50% + 0.5px));
+                background: linear-gradient(to top left, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff 50%, #46291e 50%, #46291e calc(50% + 1px), transparent calc(50% + 1px));
               }
             }
           }
@@ -1426,7 +1445,11 @@ html.lookbook-popup-open, body.lookbook-popup-open {overflow: hidden;}
           }  
         }
         &.disabled {
-          background: #E7E7E7; border-color: #E7E7E7; color: #8C8C8C; cursor: not-allowed;
+          border: 1px solid #a28b80;
+          background: #eee2da;
+          color: #46291e;
+          opacity: 1;
+          cursor: not-allowed;
           &:before {content: none;}
         }
         &.loading, &.added {

@@ -14,7 +14,7 @@
 		<img src="{{ bt_logo }}" alt="" width="168" height="125" decoding="async" loading="eager">
 	</div>
 	{%- if bt_variant == 'letter' -%}
-	<section class="section section-letters banner-thanks--media" id="footer-reveal" aria-label="{{ shop.name | escape }}">
+	<section class="section section-letters banner-thanks--media"{% unless bt_show_image %} id="footer-reveal"{% endunless %} aria-label="{{ shop.name | escape }}">
 		<div class="container-fluid">
 			<div class="box-letter">
 				<div class="box-wrapper">
@@ -34,7 +34,8 @@
 			</div>
 		</div>
 	</section>
-	{%- else -%}
+	{%- endif -%}
+	{%- if bt_show_image -%}
 	<section class="banner-thanks--media" id="footer-reveal" aria-label="{{ shop.name | escape }}">
 		<picture>
 			<source media="(max-width: 991px)" srcset="{{ bt_text_mb | escape }}">

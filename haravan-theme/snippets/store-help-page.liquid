@@ -1,0 +1,65 @@
+{%- assign help_handle = help_page_handle | default: page.handle -%}
+{%- assign help_menu = linklists[settings.support_menu_category] -%}
+{%- capture policy_index -%}{%- include 'store-policy-topics' -%}{%- endcapture -%}
+{%- assign policy_entries = policy_index | split: ';' -%}
+{%- assign help_title = settings.support_page_title | default: 'Hỗ trợ' -%}
+{%- if help_title == 'Help' -%}{%- assign help_title = 'Hỗ trợ' -%}{%- endif -%}
+<div class="layout-pageDetail store-help-page">
+  <div class="breadcrumb-wrapper"><div class="container-fluid">{%- include 'breadcrumb' -%}</div></div>
+  <div class="container-fluid">
+    <div class="heading-pageDetail">
+      <h1>{{ help_title }}{% if settings.support_page_subtitle != blank %} <span>{{ settings.support_page_subtitle }}</span>{% endif %}</h1>
+    </div>
+    <div class="inner-pageDetail">
+      {%- if settings.support_menu_show -%}
+        <aside class="colright-pageDetail sidebar-page">
+          <nav class="menuList-support" aria-label="Hỗ trợ khách hàng">
+            {%- for link in help_menu.links -%}
+              {%- assign nav_handle = link.url | split: '#' | first | split: '?' | first | split: '/' | last -%}
+              {%- unless nav_handle == 'terms' or nav_handle == 'dieu-khoan-dich-vu' -%}
+                {%- assign store_page_handle = nav_handle -%}
+                {%- capture nav_label -%}{%- include 'store-page-label' -%}{%- endcapture -%}
+                <div class="item">
+                  <a href="{{ link.url | escape }}"{% if nav_label != blank %} data-help-link{% endif %}{% if nav_handle == help_handle %} class="active" aria-current="page"{% endif %}>
+                    <span class="text">{{ nav_label | default: link.title | escape }}</span><span class="icon" aria-hidden="true"></span>
+                  </a>
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}
+            <div class="item">
+              <a href="/pages/terms" data-help-link{% if help_handle == 'terms' %} class="active" aria-current="page"{% endif %}>
+                <span class="text">{%- assign store_page_handle = 'terms' -%}{%- include 'store-page-label' -%}</span><span class="icon" aria-hidden="true"></span>
+              </a>
+              {%- if help_handle == 'terms' -%}{%- include 'store-help-terms-nav' -%}{%- endif -%}
+            </div>
+          </nav>
+        </aside>
+      {%- endif -%}
+      <div class="colleft-pageDetail{% if settings.support_menu_show %} colleft-pageDetail-menu{% endif %}">
+        <div class="wrapper-pageDetail">
+          <div class="content-pageDetail typeList-style">
+            {%- if help_handle == 'terms' -%}
+              {%- unless settings.support_menu_show -%}{%- include 'store-help-terms-nav' -%}{%- endunless -%}
+              {%- include 'store-help-terms' -%}
+            {%- else -%}
+              {%- assign help_content_handle = help_handle -%}
+              {%- for entry in policy_entries -%}
+                {%- assign topic = entry | strip | split: '|' -%}
+                {%- if topic[2] == help_handle -%}
+                  <h2 class="help-policy-title">{{ topic[1] | escape }}</h2>
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign help_content = page.content -%}
+              {%- if help_content contains '[table]' -%}
+                {%- assign help_content = help_content | replace: '[table]', '<div class="table-wrapper">' | replace: '[/table]', '</div>' -%}
+              {%- endif -%}
+              {%- include 'store-help-content' -%}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{{ 'store-help.js' | asset_url }}" defer></script>

@@ -139,7 +139,7 @@ function localize(text) {
   });
 }
 
-function divContent(html, className) {
+function divContent(html, className, helpHandle) {
   let start;
   let depth = 0;
   for (const match of html.matchAll(/<div\b[^>]*>|<\/div\s*>/gi)) {
@@ -147,6 +147,7 @@ function divContent(html, className) {
     if (start === undefined) {
       const classes = match[0].match(/\bclass="([^"]*)"/)?.[1]?.split(/\s+/);
       if (!classes?.includes(className)) continue;
+      if (helpHandle && match[0].match(/\bdata-help-handle="([^"]*)"/)?.[1] !== helpHandle) continue;
       start = match.index + match[0].length;
       depth = 1;
     } else {
@@ -161,8 +162,9 @@ function savedPage(relative) {
   const file = path.join(root, 'dist', relative, 'index.html');
   const html = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim().split(' - Mandy Crimson')[0];
-  const content = divContent(html, 'content-pageDetail');
-  return { title: title || relative.split('/').pop(), url: '/' + relative, handle: relative.split('/').pop(), content, html };
+  const handle = relative.split('/').pop();
+  const content = divContent(html, 'help-panel', handle) || divContent(html, 'content-pageDetail');
+  return { title: title || handle, url: '/' + relative, handle, content, html };
 }
 
 function storefrontRoutes() {

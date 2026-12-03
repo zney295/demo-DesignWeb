@@ -12,6 +12,7 @@ import re
 import secrets
 import threading
 from urllib.parse import parse_qs, unquote, urlsplit
+import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -122,6 +123,8 @@ class Handler(SimpleHTTPRequestHandler):
         coll = re.search(r'collectionid:product=(\d+)', q)
         if coll:
             products = list(COLLECTIONS.get(COLLECTION_IDS.get(coll[1], ''), []))
+        elif 'collectionid:product>=0' in q:
+            products = list(COLLECTIONS.get('all', []))
         terms = re.findall(r'(?:title|tag|sku|barcode):product \*\* ([^)]*)', q)
         if not terms and q and not q.startswith('filter='):
             terms = [q]
@@ -139,7 +142,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return any(' ' + colour.casefold() + ' ' in title for colour in colours)
             products = [product for product in products if matches_colour(product)]
         if variants:
-            products = [p for p in products if any(value.casefold() in ' '.join(v['options']).casefold() for v in p['variants'] for value in variants)]
+            selected = {value.strip().casefold() for value in variants}
+            products = [p for p in products if any(option.strip().casefold() in selected for v in p['variants'] for option in v['options'])]
         prices = [(op, float(value) * 100) for op, value in re.findall(r'price:product([<>]=?|=)(\d+(?:\.\d+)?)', q)]
         for op, value in prices:
             products = [p for p in products if {'>': p['price'] > value, '>=': p['price'] >= value, '<': p['price'] < value, '<=': p['price'] <= value, '=': p['price'] == value}[op]]
@@ -312,6 +316,7 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=4173)
+    parser.add_argument('--open-browser', action='store_true', help='Open the preview in the default browser')
     parser.add_argument('--theme-preview', type=Path, help='Directory containing a locally rendered Haravan theme')
     args = parser.parse_args()
     if args.theme_preview:
@@ -321,9 +326,12 @@ if __name__ == '__main__':
         if (THEME_PREVIEW / 'data/products.json').is_file():
             PRODUCTS, BY_HANDLE, VARIANTS, COLLECTIONS, COLLECTION_IDS = load_catalog(THEME_PREVIEW)
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
-    print(f'Local: http://127.0.0.1:{args.port}', flush=True)
+    preview_url = f'http://127.0.0.1:{server.server_port}/'
+    print(f'Local: {preview_url}', flush=True)
     print('Edit dist/ files and refresh the browser. Ctrl+C to stop.', flush=True)
     try:
+        if args.open_browser and not webbrowser.open(preview_url):
+            print('Open the Local URL in your browser.', flush=True)
         server.serve_forever()
     except KeyboardInterrupt:
         pass

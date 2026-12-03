@@ -64,15 +64,21 @@
 			</div>
       {%-endif-%}
       {%-if settings.show_collection_filter and settings.use_color_filter-%}
-      <div class="collection-colorbar">
+      <div class="collection-colorbar d-none">
         <div class="colorbar">
           <div class="container-fluid">
             <div class="colorbar--toggle">
-              <button type="button" class="colorbar--btn js-colorbar-toggle" aria-expanded="false">FILTER BY COLOR</button>
+              <button type="button" class="colorbar--btn js-colorbar-toggle" aria-expanded="false" aria-controls="collection-color-options">FILTER BY COLOR</button>
             </div>
-            <div class="colorbar--panel">
+            <div class="colorbar--panel" id="collection-color-options">
               <div class="filter-group colorbar--group">
-                <div class="filter-color" id="filter-color"><ul class="checkbox-list"></ul></div>
+                <div class="filter-color" id="filter-color">
+                  <ul class="checkbox-list">
+                    <li class="colorbar--reset">
+                      <button type="button" class="colorbar--clear js-colorbar-clear" aria-label="Xóa toàn bộ lọc màu" disabled>×</button>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

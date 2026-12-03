@@ -2,10 +2,27 @@
 
 ## Bản đang dùng
 
-- Nguồn chính là bản xuất `mc-v3_6a2d6edb8f6842cdbdb723f0d20da609.zip`. Mã chỉnh sửa nằm ở `haravan-theme/` và gói nhập Haravan nằm ở `output/mc-v4.zip`.
+- Mã theme nằm ở `haravan-theme/`. Gói mới nhất để xem trước trên Haravan là `output/mc-v4.21.zip`.
+- Bản 4.21 hiển thị tên và giá sản phẩm trên desktop trong mục Back to 2000s, cho phép kéo vòng hai chiều và Việt hóa nhãn mua hàng trên trang sản phẩm.
+- Bản 4.20 thêm hiệu ứng PulseHeart cho nút yêu thích.
+- Bản 4.19 đưa nút Shop now trên banner đầu đến danh mục Clothing.
+- Bản 4.18 hiển thị Coming soon tại trang Hành trình bền vững.
+- Bản 4.17 chuyển nội dung tại chỗ trong Hỗ trợ và giữ các liên kết trực tiếp, lịch sử trình duyệt và tuỳ chọn giảm chuyển động.
+- Bản 4.16 dùng nhãn Coming soon cho trang `/pages/coming-soon`.
+- Bản 4.15 Việt hoá mục Hỗ trợ và các liên kết ở footer. Chăm sóc trang phục mở `/pages/coming-soon`. Trang Coming soon cần có trong Haravan để liên kết hoạt động trên website công khai.
+- Bản 4.14 đưa các mục chính sách vào Help. Shipping, Payment và Returns & Exchanges mở nội dung tương ứng, còn Terms hiển thị các điều khoản còn lại. Đường dẫn chính sách cũ vẫn mở trong khung Help.
+- Bản 4.13 khôi phục nội dung About Mandy và dùng cùng đích cho mục Giới thiệu ở footer.
+- Bản 4.12 dùng lại bố cục Help cho trang chính sách và bỏ số mục trong các tiêu đề hiển thị.
+- Bản 4.11 chuyển dòng hướng dẫn liên hệ xuống trên các biểu tượng mạng xã hội ở footer.
+- Bản 4.10 đưa thông tin doanh nghiệp, các liên kết chính sách và Giới thiệu vào ba cột footer có sẵn.
+- Bản 4.9 thêm tám mục tại `/pages/dieu-khoan-dich-vu` và thông tin doanh nghiệp tại `/pages/about-us-1`. Bản xem trước lấy nội dung chính sách từ theme. Khi xem trước trên Haravan, kiểm tra các trang `/pages/dieu-khoan-dich-vu`, `/pages/chinh-sach-bao-mat`, `/pages/chinh-sach-doi-tra` và `/pages/about-us-1` đã được tạo và hiển thị công khai. Dùng đường dẫn xác nhận trong cấu hình footer để hiện dấu “Đã thông báo Bộ Công Thương” sau khi được xác nhận.
+- Bản 4.8 khôi phục nền kem toàn trang, viền nâu cho các ô màu, trái tim đỏ luôn hiện trên nút “bring me home” và nút thêm nhanh màu nâu dùng SVG của theme.
+- Mỗi lần đóng gói theme mới, tăng phiên bản trong tên ZIP, ví dụ `mc-v4.6.zip` cho bản chỉnh sửa hoặc `mc-v5.zip` cho bản phát hành lớn. Chỉ giữ gói ZIP mới nhất trong `output/`.
 - Bản này áp dụng lại cách căn huy hiệu giỏ hàng, khung banner forest responsive và giới hạn lá rơi ở trang chủ. Template danh sách bộ sưu tập bỏ dòng placeholder hiện ra trên giao diện.
 - Chạy `npm run build:preview` để dựng lại demo từ Liquid. Kiểm tra tại `http://127.0.0.1:4182`. Trang checkout mô phỏng dùng trường `cart.note` cho Tên Instagram. Nhãn, vị trí và kiểm tra bắt buộc trong checkout Haravan thật phụ thuộc cấu hình của shop.
 - Khi có ZIP mới xuất từ Haravan, dùng ZIP mới làm nguồn chính, đối chiếu các chỉnh sửa đã duyệt và dựng lại demo từ theme đó.
+- Bộ lọc tạo ô màu và lọc sản phẩm từ cùng danh sách biến thể Haravan của danh mục. Mã màu và ảnh mẫu lấy từ cấu hình màu Haravan. Khi cần làm mới demo, đồng bộ các giá trị cấu hình từ Haravan và dựng lại bản xem trước.
+- Cấu hình **Banner cuối trang dùng chung** trong phần Trang chủ áp dụng ảnh desktop, ảnh mobile và nơ cho các trang dùng layout chính. Khi tắt cấu hình này, trang sản phẩm và danh mục dùng banner riêng nếu đã bật.
 
 ## Lịch sử các bản trước
 

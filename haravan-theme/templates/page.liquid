@@ -12,7 +12,11 @@
 			{%- endif -%}
 			<div class="colleft-pageDetail {% if settings.page_menu_show or settings.page_banner_show %}colleft-pageDetail-menu{% endif %}">
 				<div class="wrapper-pageDetail">
-					<div class="content-pageDetail typeList-style">{{ page.content }}</div>
+					<div class="content-pageDetail typeList-style">
+						{%- assign help_content_handle = page.handle -%}
+						{%- assign help_content = page.content -%}
+						{%- include 'store-help-content' -%}
+					</div>
 				</div>
 			</div>
 		</div>

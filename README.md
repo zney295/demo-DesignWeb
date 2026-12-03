@@ -1,6 +1,6 @@
 # Mandy Crimson — frontend cục bộ
 
-Bản theme Liquid hiện hành nằm trong `haravan-theme/`, dựa trên ZIP `mc-v3_6a2d6edb8f6842cdbdb723f0d20da609.zip` xuất từ Haravan. Xem [hướng dẫn theme Haravan](HARAVAN-THEME.md).
+Bản theme Liquid hiện hành nằm trong `haravan-theme/`, dựa trên ZIP `mc-v4.5_b332b7f77dbf47019d171f67c609eb72.zip` xuất từ Haravan. Xem [hướng dẫn theme Haravan](HARAVAN-THEME.md).
 
 `dist/` lưu bản chụp storefront ngày 03/11/2026 và các trang mô phỏng như checkout. Mã giao diện Haravan được chỉnh trong `haravan-theme/`.
 
@@ -18,18 +18,14 @@ Sau khi đã dựng demo, có thể mở lại bằng **start.cmd**. `python ser
 
 Sau mỗi lần dựng, tài nguyên theme đổi mã phiên bản theo nội dung. Localhost trả `Cache-Control: no-store`. Bản xuất Pages cập nhật cả service worker khi bản dựng hoặc dữ liệu mẫu thay đổi.
 
-## Chỉnh sửa
+## Bản chụp HTML cũ
 
-Đã áp dụng feedback Canva 6 trang: xem `feedback/CHECKLIST.md`. Thay ảnh dấu cộng tại **http://127.0.0.1:4173/__editor/**. Giao diện checkout thử ở `/checkout`, trang Coming soon ở `/pages/coming-soon`. Các sửa đổi dùng `custom.css` và `custom.js`.
+Thay ảnh dấu cộng tại **http://127.0.0.1:4173/__editor/**. Giao diện checkout thử ở `/checkout`, trang Coming soon ở `/pages/coming-soon`. Checklist Canva cũ còn trong lịch sử Git (`git show 840b020:feedback/CHECKLIST.md`).
 
-Trang chủ, `/page-2` và 190 trang storefront dùng chung vùng nơ–ảnh biển–footer. Thanh trắng chỉ thay header điều hướng khi nơ chạm mép header; việc ảnh vừa xuất hiện ở cuối màn hình không làm header biến mất. Checkout và công cụ sửa ảnh giữ bố cục riêng.
-
-Ảnh cuối trang dùng ảnh lá mùa thu trong khung ngang 16:9, căn giữa để loại mốc ngày ở góc dưới; không có chữ hay nút đè lên ảnh. About us không chèn ảnh trước footer. Thanh trắng có nơ cao bằng 75% header điều hướng (64,5px trên desktop / 48px trên điện thoại); footer cách ảnh 1px. Trên mobile, footer có đủ chiều cao để ảnh cuộn hẳn khỏi màn hình. Header điều hướng dùng lại logic gốc của theme; script nơ chỉ điều khiển vùng nơ–footer. Thanh nơ nằm dưới lớp giỏ hàng, tìm kiếm và menu. Nơ dùng CSS sticky qua ảnh và footer, dùng kích thước tăng 12% so với gốc: clamp(98.56px, 8.4vw, 156.8px), giữ đúng tỷ lệ ảnh và không thu nhỏ khi cuộn; mobile dùng nơ 88px. Với màn hình rộng từ 1440px, ảnh cuối trang cao tối đa 640px hoặc 75svh.
-
-Banner ren hồng gốc nằm giữa New Arrivals và Make it yours. New Arrivals đưa đủ 37 ảnh sản phẩm khác nhau vào carousel để thử hiệu ứng. `/data/preview-media.json` cung cấp ảnh minh họa cho thẻ thiếu ảnh hoặc trùng ảnh trong cùng danh sách; thẻ này có nhãn **Ảnh minh họa**. Ảnh hover dùng ảnh khác trong kho để thử chuyển cảnh. JSON catalog, tên, giá và tồn kho không thay đổi; ảnh minh họa không phải ảnh xác thực của sản phẩm thiếu ảnh.
+Trang chủ và `/page-2` dùng chung vùng nơ, ảnh cuối trang và footer. New Arrivals dùng `dist/data/preview-media.json` cho ảnh minh họa của thẻ thiếu ảnh hoặc trùng ảnh.
 
 - `dist/index.html`: trang chủ.
-- `dist/custom.css`: CSS tùy chỉnh, được nạp sau CSS gốc trên mọi trang.
+- `dist/custom.css` và `dist/custom.js` chứa phần tùy chỉnh dùng chung.
 - `dist/footer-reveal.css`, `dist/footer-reveal.js`: khung ảnh biển responsive, nơ ghim header và footer trượt lên trên ảnh. Ảnh gốc ở `dist/assets/custom/girlhood-seaside.jpg`.
 - `scripts/apply_autumn_images.py`: dùng sáu ảnh mùa thu, các khung marketing và liên kết bộ sưu tập trong trang chủ.
 - `dist/page-2/index.html`, `dist/bow-comparison.css`, `dist/bow-comparison.js`: bản đã chọn, nơ ghim trên thanh trắng riêng.

@@ -149,9 +149,9 @@ WEBDS.Index = {
             + (sale ? '<span class="badge-percent-sale glass">-' + sale + '%</span>' : '')
             + (data.available === false ? '<span class="badge-soldout">Hết hàng</span>' : '')
           + '</div>'
-          + '<div class="product-loop--img">' + picture('img-first', first) + picture('img-second', second) + '</div>'
+          + '<div class="product-loop--img' + (first && second && first !== second ? ' has-hover-image' : '') + '">' + picture('img-first', first) + picture('img-second', second) + '</div>'
           + '<a href="' + url + '" class="product-loop--link" aria-label="' + data.title + '"></a>'
-          + '<div class="product-loop--btn"><button class="product-btn glass js-wishlist" data-id="' + data.id + '" data-handle="' + data.handle + '"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 15" fill="none"><path d="M11.666 0C10.9153 0.0116766 10.181 0.221235 9.53716 0.607514C8.89336 0.993793 8.3629 1.54311 7.99932 2.2C7.63575 1.54311 7.10528 0.993793 6.46148 0.607514C5.81768 0.221235 5.08335 0.0116766 4.33265 0C3.13595 0.0519938 2.00846 0.575503 1.19651 1.45616C0.384561 2.33681 -0.0458459 3.50302 -0.000678848 4.7C-0.000678848 7.73133 3.18999 11.042 5.86599 13.2867C6.46347 13.7888 7.21889 14.064 7.99932 14.064C8.77975 14.064 9.53518 13.7888 10.1327 13.2867C12.8087 11.042 15.9993 7.73133 15.9993 4.7C16.0445 3.50302 15.6141 2.33681 14.8021 1.45616C13.9902 0.575503 12.8627 0.0519938 11.666 0ZM9.27599 12.2667C8.91864 12.5676 8.46649 12.7326 7.99932 12.7326C7.53215 12.7326 7.08 12.5676 6.72265 12.2667C3.29732 9.39267 1.33265 6.63533 1.33265 4.7C1.28708 3.85648 1.5769 3.02915 2.1389 2.39847C2.70089 1.76778 3.48948 1.3849 4.33265 1.33333C5.17583 1.3849 5.96441 1.76778 6.52641 2.39847C7.08841 3.02915 7.37823 3.85648 7.33265 4.7C7.33265 4.87681 7.40289 5.04638 7.52792 5.1714C7.65294 5.29643 7.82251 5.36667 7.99932 5.36667C8.17613 5.36667 8.3457 5.29643 8.47073 5.1714C8.59575 5.04638 8.66599 4.87681 8.66599 4.7C8.62041 3.85648 8.91023 3.02915 9.47223 2.39847C10.0342 1.76778 10.8228 1.3849 11.666 1.33333C12.5092 1.3849 13.2977 1.76778 13.8597 2.39847C14.4217 3.02915 14.7116 3.85648 14.666 4.7C14.666 6.63533 12.7013 9.39267 9.27599 12.264V12.2667Z" fill="#333333"/></svg></button></div>'
+          + '<div class="product-loop--btn"><button class="product-btn js-wishlist" data-id="' + data.id + '" data-handle="' + data.handle + '" aria-label="Yêu thích" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
         + '</div>'
         + '<div class="product-loop--body">'
           + '<div class="product-loop--info">'
@@ -167,10 +167,12 @@ WEBDS.Index = {
               var availVariants = (data.variants || []).filter(function(v){ return v.available; });
               var plusVariantId = (availVariants[0] || variant || {}).id || '';
               var plusAvailable = data.available === false ? 'false' : 'true';
+              var plusLabel = plusAvailable === 'true' ? 'Thêm vào giỏ' : 'Hết hàng';
+              var plusDisabled = plusAvailable === 'true' ? '' : ' disabled';
               if (plusBtnImg) {
-                return '<button type="button" class="product-btn product-btn--plus has-img add-to-cart" data-variantid="' + plusVariantId + '" data-available="' + plusAvailable + '" aria-label="Thêm vào giỏ"><img src="' + plusBtnImg + '" width="32" height="32" alt=""></button>';
+                return '<button type="button" class="product-btn product-btn--plus has-img add-to-cart" data-variantid="' + plusVariantId + '" data-available="' + plusAvailable + '" aria-label="' + plusLabel + '"' + plusDisabled + '><img src="' + plusBtnImg + '" width="32" height="32" alt=""></button>';
               }
-              return '<button type="button" class="product-btn product-btn--plus add-to-cart" data-variantid="' + plusVariantId + '" data-available="' + plusAvailable + '" aria-label="Thêm vào giỏ"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.5 0h3v6.5H16v3H9.5V16h-3V9.5H0v-3h6.5z" fill="currentColor"/></svg></button>';
+              return '<button type="button" class="product-btn product-btn--plus add-to-cart" data-variantid="' + plusVariantId + '" data-available="' + plusAvailable + '" aria-label="' + plusLabel + '"' + plusDisabled + '><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.5 0h3v6.5H16v3H9.5V16h-3V9.5H0v-3h6.5z" fill="currentColor"/></svg></button>';
             })() + '</div>'
           + '</div>'
         + '</div>'
@@ -220,16 +222,20 @@ WEBDS.Index = {
     var target = '#slider-newarrival';
     var $section = $(target);
     if (!$section.length) return;
-    var size = $section.find('.products-slide .swiper-slide').length;
-    var perview = Number($section.find('.swiper').attr('data-perview')) || 3.3;
+    var $slider = $section.find('.swiper');
+    var size = $slider.find('.products-slide .swiper-slide').length;
     if (size === 0) return;
-    new Swiper(target + ' .swiper', {
-      loop: false,
+    var perview = Number($slider.attr('data-perview')) || 3.3;
+    var maxSlidesPerView = Math.max(2.6, perview);
+    var canLoop = size > maxSlidesPerView;
+    new Swiper($slider[0], {
+      loop: canLoop,
+      loopedSlides: Math.ceil(maxSlidesPerView),
       slidesPerView: 2.25,
       spaceBetween: 8,
       speed: 800,
       mousewheel: {forceToAxis: true},
-      freeMode: {enabled: true, sticky: true},
+      freeMode: {enabled: !canLoop, sticky: true},
       grabCursor: true,
       navigation: {
         nextEl: target + ' .swiper-next',
@@ -249,6 +255,18 @@ WEBDS.Index = {
     });
     if ($(window).width() > 991 && size > perview) {
       $section.find('.swiper-navcontrol').removeClass('d-none');
+    }
+    if (canLoop) {
+      // Swiper 8 clones slides at the ends. Keep both copies of each card in sync.
+      $(document).on('click', target + ' .swatch-item', function(){
+        var slideIndex = $(this).closest('.swiper-slide').attr('data-swiper-slide-index');
+        var variantId = $(this).attr('data-variant-id');
+        $slider.find('.swiper-slide[data-swiper-slide-index="' + slideIndex + '"] .swatch-item[data-variant-id="' + variantId + '"]')
+          .not(this).each(function(){ WEBDS.Global.selectSwatch(this); });
+      });
+      $(document).on('click', target + ' .js-wishlist', function(){
+        WEBDS.Wishlist.checkActiveWishlist($section);
+      });
     }
     WEBDS.Wishlist.checkActiveWishlist($section);
   },
@@ -327,7 +345,11 @@ WEBDS.Product = {
             });
       
         // * Nếu current variant tồn tại => dùng current // Nếu không => lấy variant available đầu tiên
-        var initialVariant = currentExists ? current : self.findFirstAvailable();
+        var requestedId = new URLSearchParams(window.location.search).get('variant');
+        var requestedVariant = requestedId && self.state.variants.find(function (variant) {
+          return String(variant.id) === requestedId;
+        });
+        var initialVariant = requestedVariant || (currentExists ? current : self.findFirstAvailable());
       
         //* Nếu không có available -> lấy variant đầu tiên
         if (!initialVariant) {
@@ -911,13 +933,13 @@ WEBDS.Product = {
        * ================================================= */
       if (productInfo.available &&variant.available) {
           $productInfo.removeClass('isSoldout');
-          $addCart.removeClass('disabled').prop('disabled',false).find('span.text').html('ADD TO CART');
+          $addCart.removeClass('disabled').prop('disabled',false).find('span.text').text($addCart.attr('data-add-label'));
           $quantityBtn.removeClass('disabled').prop('disabled',false);
           $quantityInput.prop('readonly',false);
       } 
       else {
           $productInfo.addClass('isSoldout');
-          $addCart.addClass('disabled').prop('disabled',true).find('span.text').html('SOLD OUT');
+          $addCart.addClass('disabled').prop('disabled',true).find('span.text').text(window.textMainVi.text3.toUpperCase());
           $quantityBtn.addClass('disabled').prop('disabled',true);
           $quantityInput.prop('readonly',true);
       }   
@@ -1117,7 +1139,7 @@ WEBDS.Product = {
 							$('#btn-addtocart').addClass('added');
 							$('#btn-addtocart').removeClass('loading');
 							$('.productdetail-fixed').removeClass('is-show');
-							$('html,body').addClass('open-sidebar-cart lock-scroll');
+							WEBDS.Global.openCartDrawer();
 							setTimeout(function(){
 								$('#btn-addtocart').removeClass('added'); 
 							},5000);
@@ -1301,8 +1323,22 @@ WEBDS.Collection = {
 	paramTracking: [],
 	init: function() {	
 		var that = this;
-		var paramSearch = window.location.search.replace('?','');
-		if(!$.isEmptyObject(paramUrl)){
+		var restoreColor = paramUrl.color && $('#filter-color').length;
+		if (restoreColor) {
+			that.loadCollectionColors(function(){
+				var selectedColors = new Set(new URLSearchParams(window.location.search).get('color').split(','));
+				$('#filter-color input').each(function(){
+					var checked = selectedColors.has(this.value);
+					$(this).prop('checked', checked).closest('li').toggleClass('active', checked);
+				});
+				var $colorBar = $('#collection-page .colorbar');
+				if ($colorBar.find('#filter-color input:checked').length) {
+					$colorBar.addClass('is-open').find('.js-colorbar-toggle').attr('aria-expanded', 'true');
+				}
+				that.stringFilter(paramUrl.page);
+			});
+		}
+		else if(!$.isEmptyObject(paramUrl)){
 			var count_param = Object.keys(paramUrl).length;
 			if(paramUrl.hasOwnProperty('sort_by')){
 				if(count_param == 1){
@@ -1338,7 +1374,67 @@ WEBDS.Collection = {
 		that.actionStyle();
 		that.actionFilter();
     that.pagination();
-    that.colorBar();
+		if (!restoreColor) that.loadCollectionColors();
+	},
+	loadCollectionColors: function(complete){
+		var that = this;
+		var $filter = $('#collection-page #filter-color');
+		if (!$filter.length) return;
+
+		var collectionUrl = $('#collection-page').attr('data-handle').replace(/\/$/, '');
+		var colors = new Map();
+		var productsSeen = new Map();
+		var pageSize = 250;
+
+		function loadPage(page){
+			$.getJSON(collectionUrl + '/products.json', {limit: pageSize, page: page}).done(function(data){
+				var products = data.products || [];
+				var previousCount = productsSeen.size;
+				products.forEach(function(product){
+					if (productsSeen.has(product.id)) return;
+					var productColors = new Set();
+					productsSeen.set(product.id, {product: product, colors: productColors});
+					var colorIndex = (product.options || []).findIndex(function(option){
+						var name = typeof option === 'string' ? option : option && option.name;
+						return /^(colou?r|màu(?: sắc)?|mau(?: sac)?)$/i.test((name || '').trim());
+					});
+					if (colorIndex === -1) return;
+					var optionKey = 'option' + (colorIndex + 1);
+					(product.variants || []).forEach(function(variant){
+						var color = String(variant[optionKey] || '').trim();
+						var key = color.toLowerCase();
+						if (!color) return;
+						productColors.add(key);
+						if (!colors.has(key)) colors.set(key, color);
+					});
+				});
+				var total = Number(data.total) || Number(default_products);
+				if (productsSeen.size > previousCount && (total ? productsSeen.size < total : products.length === pageSize)) {
+					loadPage(page + 1);
+				}
+				else finish();
+			}).fail(finish);
+		}
+
+		function finish(){
+			that.colorCatalog = Array.from(productsSeen.values());
+			var $list = $filter.find('ul');
+			colors.forEach(function(color){
+				var id = 'data-color-p' + $list.find('input').length;
+				var $background = $('<span>', {class: 'bg swatch-bg--color', 'data-color': WEBDS.Helper.change_alias(color)}).text(color);
+				$('<li>').append(
+					$('<input>', {type: 'checkbox', id: id, name: 'color-filter', value: color}),
+					$('<label>', {for: id, title: color}).append($background.attr('aria-hidden', 'true'), $('<span>').text(color))
+				).appendTo($list);
+			});
+			if (colors.size) {
+				$filter.addClass('has-data').closest('.collection-colorbar').removeClass('d-none');
+				that.colorBar();
+			}
+			if (complete) complete();
+		}
+
+		loadPage(1);
 	},
   cateNav: function(){
     var $nav = $('.collection-cate .cate-nav');
@@ -1389,6 +1485,16 @@ WEBDS.Collection = {
       var open = !$bar.hasClass('is-open');
       $bar.toggleClass('is-open', open);
       $btn.attr('aria-expanded', open ? 'true' : 'false');
+    });
+    $bar.find('.js-colorbar-clear').on('click', function(){
+      $bar.find('#filter-color input:checked').prop('checked', false).closest('li').removeClass('active');
+      var url = new URL(window.location.href);
+      if (url.searchParams.has('color')) {
+        url.searchParams.delete('color');
+        url.searchParams.delete('page');
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      }
+      WEBDS.Collection.stringFilter();
     });
     $(window).on('scroll resize', update);
     update();
@@ -1450,25 +1556,6 @@ WEBDS.Collection = {
       }			
     }
     
-		//Render Color		
-		var indexColor = 0;
-		//$.each(color_filter,function(i,v){//
-		$.each(color_code,function(i,v){
-			var style_bg = 'style="background-color: '+color_code[i]+'"';
-			if( i == 'Nhiều màu' || i == 'Hoạ tiết'){
-				style_bg = 'style="background: url('+color_code[i]+') no-repeat; background-size: 150% 150%; background-position: center;"';
-			}
-			var html_color =  '';
-					html_color += '<li class="">';
-					//html_color += 		'<input type="checkbox" id="data-color-p' + indexColor + '" value="' + i + '" name="color-filter" data-color="'+ WEBDS.Helper.change_alias(i) + '" />';
-					html_color += 		'<input type="checkbox" id="data-color-p' + indexColor + '" value="' + i + '" name="color-filter" data-color="(variant:product='+i+')" />';
-					html_color += 		'<label for="data-color-p'+ indexColor +'" title="'+i+'">'+ '<span class="bg" '+style_bg+'></span><span>' +i+'</span></label>';
-					html_color += '</li>';
-			indexColor ++;
-			$('.filter-color ul').append(html_color);
-			$('.filter-color').addClass('has-data');
-		});
-		
 		//Render Size	
 		$.each(data_size,function(i,v){
 			var html_size =  '';
@@ -1498,9 +1585,19 @@ WEBDS.Collection = {
 		}
     
 	},
-	getCollectionItem: function(page,filter){
+	getCollectionItem: function(page,filter,scrollToResults){
 		var handleColl = $('#collection-page').attr('data-handle');
 		var idColl = $('#collection-page').attr('data-id');
+		var requestId = this.requestId = (this.requestId || 0) + 1;
+		var filterColors = new Set($('#filter-color input:checked').map(function(){
+			return this.value.trim().toLowerCase();
+		}).get());
+		if (filterColors.size && this.colorCatalog) {
+			this.showColorResults(page, filterColors);
+			if (scrollToResults) this.scrollToProducts();
+			return;
+		}
+		$('.collection-pagi').removeClass('filter');
 		var sortby = default_sort != 'manual' ? $('.sortBy input[value="'+default_sort+'"]').attr('data-filter') : '(price:product=asc)';
 		if($('.sortBy li.active').length > 0) sortby = $('.sortBy li.active input').attr('data-filter');
 
@@ -1528,6 +1625,7 @@ WEBDS.Collection = {
 		$('.js-ResultCount').html(default_products+' Sản phẩm');
 
 		$.get(url_get).done(function(data){
+			if (requestId !== WEBDS.Collection.requestId) return;
 			
 			if(WEBDS.Collection.strFilter == '' && url_get.indexOf('search') > -1) {
 				WEBDS.Collection.strFilter = '(collectionid:product'+(idColl == '0'?'>=':'=')+idColl+')&sortby='+sortby;
@@ -1617,14 +1715,7 @@ WEBDS.Collection = {
 				}
         /* End Phân trang */
 
-				var html_loop = '';
-				data.products.map((item,ind) => {
-					var number_loop = num_per_page*(page - 1) + (ind + 1);
-          html_loop += `<div class="product-tile product-loop pr${number_loop}">` + WEBDS.Global.renderLoop(item,number_loop) + `</div>`;
-				});
-				
-				if(page == 1) $('#collection-page .grid-products').html(html_loop);
-				else $('#collection-page .grid-products').append(html_loop);
+				WEBDS.Collection.renderCollectionCards(data.products, page, filterColors);
 			}
 			else{
 				$('.gridcount-section .ajax-render .grid-products').html('<div class="grid-empty alert-info">Chưa có sản phẩm nào trong danh mục này</div>');
@@ -1632,11 +1723,62 @@ WEBDS.Collection = {
 				$('.js-ResultCount').html('0 Sản phẩm');
 			}
 			
-			WEBDS.Collection.pagination();
 			$('.js-ResultCount').removeClass('d-none');
+			if (scrollToResults) WEBDS.Collection.scrollToProducts();
 		});
 	},
-	stringFilter: function(){	
+	showColorResults: function(page, filterColors){
+		var matches = this.colorCatalog.filter(function(entry){
+			return Array.from(entry.colors).some(function(color){ return filterColors.has(color); });
+		}).map(function(entry){ return entry.product; });
+		var totalPages = Math.ceil(matches.length / num_per_page);
+		var currentPage = Math.min(Math.max(Number(page) || 1, 1), totalPages || 1);
+		var start = (currentPage - 1) * num_per_page;
+		this.renderCollectionCards(matches.slice(start, start + num_per_page), currentPage, filterColors);
+		$('.js-ResultCount').text(matches.length + ' Sản phẩm').removeClass('d-none');
+
+		var $pagination = $('.collection-pagi').addClass('filter').empty()
+			.attr({'data-current': currentPage, 'data-pages': totalPages}).toggleClass('d-none', totalPages <= 1);
+		if (totalPages <= 1) return;
+		var $links = $('<div>', {id: 'pagination', class: 'pagination-wrapper'}).appendTo($pagination);
+		var selectedColors = $('#filter-color input:checked').map(function(){ return this.value; }).get().join(',');
+		function pageLink(number, text){
+			var params = new URLSearchParams({color: selectedColors, page: number});
+			return $('<a>', {class: 'page-node', href: '?' + params, 'data-link': number}).text(text);
+		}
+		if (currentPage > 1) $links.append(pageLink(currentPage - 1, 'Trang trước'));
+		$links.append($('<span>', {class: 'page-node current', 'aria-current': 'page'}).text(currentPage + ' / ' + totalPages));
+		if (currentPage < totalPages) $links.append(pageLink(currentPage + 1, 'Trang sau'));
+	},
+	renderCollectionCards: function(products, page, filterColors){
+		var html = products.map(function(product, index){
+			var number = num_per_page * (page - 1) + index + 1;
+			return '<div class="product-tile product-loop pr' + number + '">' + WEBDS.Global.renderLoop(product, number) + '</div>';
+		}).join('');
+		var $grid = $('#collection-page .grid-products').empty();
+		if (!html) {
+			$grid.html('<div class="grid-empty alert-info">Chưa có sản phẩm nào trong danh mục này</div>');
+			return;
+		}
+		var $cards = $(html);
+		if (filterColors.size) {
+			$cards.each(function(){
+				var $match = $(this).find('.swatch-item').filter(function(){
+					return filterColors.has(this.getAttribute('data-color').trim().toLowerCase());
+				}).first();
+				if ($match.length) WEBDS.Global.selectSwatch($match[0]);
+			});
+		}
+		$grid.append($cards);
+	},
+	scrollToProducts: function(){
+		var $results = $('#collection-page .collection-body');
+		if (!$results.length) return;
+		var headerHeight = $('.main-header--inner').outerHeight() || 0;
+		var filterHeight = $('.collection-colorbar:visible .colorbar').outerHeight() || 0;
+		WEBDS.Helper.smoothScroll(Math.max(0, $results.offset().top - headerHeight - filterHeight), 500);
+	},
+	stringFilter: function(page){
 		var $this = this;
 		var idColl = $('#collection-page').attr('data-id');
 		var query = [];
@@ -1694,26 +1836,20 @@ WEBDS.Collection = {
 		}
     
     /* Filter Color */
-		if($('#filter-color input:checked').length > 0){
-			var temp = [];
-			var picked = [];
-			$('#filter-color input:checked').each(function(){
-				/*var aliasColor = $(this).val();
-				var valueColor = '(variantonhand_p1:product ** '+ aliasColor +')';
-				temp.push(valueColor);
-				picked.push(aliasColor);
-				*/
-				var color = $(this).attr('data-color');
-				temp.push(color);
-				picked.push($(this).val());
-			});
-			query.push('('+temp.join('||')+')');
+		var $colorFilter = $('#filter-color');
+		var $checkedColors = $colorFilter.find('input:checked');
+		$colorFilter.find('.js-colorbar-clear').prop('disabled', !$checkedColors.length);
+		if ($checkedColors.length) {
+			var picked = $checkedColors.map(function(){ return this.value; }).get();
 			var index_group = $('#filter-color').parents('.filter-group').index();
 			$('.filter-tag:eq('+index_group+') b').text(picked.join(','));
 			$('.filter-tag:eq('+index_group+')').addClass('opened');
 			change_url.push('color='+picked.join(','));
       WEBDS.Collection.picked.color = picked;
-		}	
+		}
+		else {
+			WEBDS.Collection.picked.color = [];
+		}
     		
 		/* Filter Price */
 		if($('#filter-price input:checked').length > 0){
@@ -1763,7 +1899,7 @@ WEBDS.Collection = {
 		else $('.layered-filter--tags-wrapper').addClass('d-none');
 
 		//$('#collection-page .products-grid').html('');
-		WEBDS.Collection.getCollectionItem(1,query.length > 0 || $('.sortBy li.active').length > 0?true:false);
+		WEBDS.Collection.getCollectionItem(Number(page) || 1,query.length > 0 || $('.sortBy li.active').length > 0, true);
 
 		//history.pushState(null, "", window.location.pathname+( change_url.length > 0 || $this.paramTracking.length > 0 ? '?'+change_url.join('&')+$this.paramTracking.join('&') : '') );
 
@@ -1773,8 +1909,6 @@ WEBDS.Collection = {
 		//logFilter[change_url.join('&')] = WEBDS.Collection.strFilter;
 		//sessionStorage.setItem('query',JSON.stringify(logFilter));
 		
-		var x = $('.collection-wrapper .collection-head').offset().top;
-		WEBDS.Helper.smoothScroll(x-140, 500);
 	},
 	backUpSidebar: function(){
 		var $this = this;
@@ -1976,6 +2110,7 @@ WEBDS.Collection = {
 		$(document).on('click','.collection-pagi #pagination a',function(e){
       var link = $(this).attr("data-link");
       if(link != '' && link != undefined){
+			e.preventDefault();
   			var total = Number($(".collection-pagi").attr('data-pages'));
   			var cur_page = Number($(".collection-pagi").attr('data-current'));
         var picked = [];
@@ -1992,11 +2127,11 @@ WEBDS.Collection = {
 				history.pushState(null, "", window.location.pathname + '?' + picked.join('&') );
 				*/
 				
-				history.pushState(null, "", window.location.pathname );
+				var href = $(this).closest('.collection-pagi').hasClass('filter') && /^\?color=/.test(this.getAttribute('href'))
+					? this.getAttribute('href') : window.location.pathname;
+				history.pushState(null, "", href);
 				
-  			WEBDS.Collection.getCollectionItem(link,true);
-  			var x = $('.collection-wrapper .collection-head').offset().top;
-  			WEBDS.Helper.smoothScroll(x-140, 500);
+			WEBDS.Collection.getCollectionItem(link,true,true);
       }
       else{
         window.location.href = $(this).attr('href');

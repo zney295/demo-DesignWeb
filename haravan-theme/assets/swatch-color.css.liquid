@@ -98,23 +98,24 @@
 .swatch-bg--color[data-color*='bien'] {background: #14B4F0;}
 
 /*.swatch-bg--color[data-color*=''] {background: ;}*/
-{%- for i in (1..20) -%}
-{%- capture show_color -%}use_color_filter_{{ i }}{%- endcapture -%} 
+{%- for i in (1..21) -%}
+{%- capture show_color -%}use_color_filter_{{ i }}{%- endcapture -%}
 {%- capture name_color -%}name_color_filter_{{ i }}{%- endcapture -%}
 {%- capture code_color -%}code_color_filter_{{ i }}{%- endcapture -%}
 {%- assign set_name_color = settings[name_color] | downcase | handleize -%}
-{%- if settings[show_color] -%}
-.swatch-bg--color[data-color*='{{ set_name_color }}'] {background: {{ settings[code_color] }};}
-{%- endif -%}
-{%- endfor -%}
-{%- if settings.use_color_filter_21 -%}
-.swatch-bg--color[data-color*='{{settings.name_color_filter_21 | downcase | handleize}}'] {
-  background-image: url({{ settings.code_color_filter_21 }});
-  background-size: 150% 150%;
-	background-position: center;	
-  background-repeat: no-repeat;
+{%- assign swatch_value = settings[code_color] | strip -%}
+{%- if settings[show_color] and set_name_color != blank and swatch_value != blank -%}
+{%- assign url_prefix = swatch_value | split: '//' | first -%}
+{%- assign relative_url = swatch_value | slice: 0, 2 -%}
+.swatch-bg--color[data-color='{{ set_name_color }}'] {
+  {%- if url_prefix == 'https:' or url_prefix == 'http:' or relative_url == '//' %}
+  --named-swatch-image: url({{ swatch_value | json }});
+  background: var(--named-swatch-image) center / contain no-repeat;
+  {%- else %}
+  --named-swatch-color: {{ swatch_value }};
+  background: var(--named-swatch-color);
+  {%- endif %}
+  --named-swatch-label-size: 0px;
 }
 {%- endif -%}
-
-
-
+{%- endfor -%}

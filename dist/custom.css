@@ -1,64 +1,266 @@
 /* Thêm CSS tùy chỉnh ở đây. File này được nạp sau CSS của theme gốc. */
 
 /* Canva feedback, pages 1 and 4: clean buttons and aligned product details. */
-.product-loop .product-loop--wrap .product-loop--body { padding: 10px 0 6px; gap: 8px; }
-.product-loop .product-loop--wrap .product-loop--body .product-loop--info { align-items: center; gap: 12px; }
-.product-loop .product-loop--wrap .product-loop--body .product-loop--detail { gap: 4px; }
+.product-loop .product-loop--wrap .product-loop--body {
+  padding: 10px 0 6px;
+  gap: 8px;
+}
+
+.product-loop .product-loop--wrap .product-loop--body .product-loop--info {
+  align-items: center;
+  gap: 12px;
+}
+
+.product-loop .product-loop--wrap .product-loop--body .product-loop--detail {
+  gap: 4px;
+}
+
 .product-loop .product-loop--wrap .product-btn--plus,
-.product-loop .product-loop--wrap .product-btn--plus:hover { box-shadow: none !important; background: transparent !important; padding: 0; cursor: pointer; }
-.product-loop .product-loop--wrap .product-btn--plus img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.product-loop .product-loop--wrap .product-btn--plus:focus-visible { outline: 2px solid #a53b74; outline-offset: 4px; }
-.preview-image-label { position: absolute; left: 8px; bottom: 8px; z-index: 3; padding: 2px 6px; background: #ffffffe6; color: #555; font-size: 11px; pointer-events: none; }
-.product-loop .product-loop--wrap .product-btn--plus[disabled] { opacity: .4; cursor: not-allowed; }
-.product-loop .product-loop--wrap .product-btn--plus.is-adding { opacity: .6; animation: quick-add-pulse .7s ease-in-out infinite alternate; }
-@keyframes quick-add-pulse { to { transform: scale(.85); } }
-.section-newarrival .product-loop .product-loop--wrap .product-loop--body { position: static; padding-top: 8px; min-height: 32px; pointer-events: auto; }
-.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--info { display: none; }
-.section-newarrival .product-loop--head > .product-loop--btn.plus { position: absolute; right: 12px; bottom: 12px; z-index: 5; }
-.section-newarrival .product-loop--head > .product-loop--btn.plus .product-btn--plus { width: 32px; height: 32px; border: 0; }
-.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--info { padding: 12px; }
-.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch { display: flex; gap: 8px; pointer-events: auto; }
-.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item { width: 28px; height: 16px; padding: 2px; border: 0; border-radius: 3px; }
-.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item span { display: block; width: 100%; height: 100%; border-radius: 3px; }
-.product-loop--swatch button.swatch-item { background: transparent; cursor: pointer; }
-.product-loop--swatch button.swatch-item:disabled { opacity: .4; cursor: not-allowed; }
-.product-loop--swatch button.swatch-item:focus-visible { outline: 2px solid #a53b74; }
-body:not(.temp-index) .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item { border-radius: 0; }
-body:not(.temp-index) .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item span { border-radius: 0; }
+.product-loop .product-loop--wrap .product-btn--plus:hover {
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0;
+  cursor: pointer;
+}
+
+.product-loop .product-loop--wrap .product-btn--plus img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-loop .product-loop--wrap .product-btn--plus:focus-visible {
+  outline: 2px solid #a53b74;
+  outline-offset: 4px;
+}
+
+.preview-image-label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 2px 6px;
+  background: #ffffffe6;
+  color: #555;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.product-loop .product-loop--wrap .product-btn--plus[disabled] {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.product-loop .product-loop--wrap .product-btn--plus.is-adding {
+  opacity: .6;
+  animation: quick-add-pulse .7s ease-in-out infinite alternate;
+}
+
+@keyframes quick-add-pulse {
+  to {
+    transform: scale(.85);
+  }
+}
+
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body {
+  position: static;
+  padding-top: 8px;
+  min-height: 32px;
+  pointer-events: auto;
+}
+
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--info {
+  display: none;
+}
+
+.section-newarrival .product-loop--head>.product-loop--btn.plus {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+}
+
+.section-newarrival .product-loop--head>.product-loop--btn.plus .product-btn--plus {
+  width: 32px;
+  height: 32px;
+  border: 0;
+}
+
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--info {
+  padding: 12px;
+}
+
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item {
+  width: 28px;
+  height: 16px;
+  padding: 2px;
+  border: 0;
+  border-radius: 3px;
+}
+
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.product-loop--swatch button.swatch-item {
+  background: transparent;
+  cursor: pointer;
+}
+
+.product-loop--swatch button.swatch-item:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.product-loop--swatch button.swatch-item:focus-visible {
+  outline: 2px solid #a53b74;
+}
+
+body:not(.temp-index) .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item {
+  border-radius: 0;
+}
+
+body:not(.temp-index) .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item span {
+  border-radius: 0;
+}
+
 @media (min-width: 992px) {
-  .section-newarrival .s-heading .desc { margin: 12px 0 20px; }
+  .section-newarrival .s-heading .desc {
+    margin: 12px 0 20px;
+  }
 }
 
 body:not(.temp-collection) .collection-colorbar,
-body:not(.temp-collection) .colorbar.is-fixed { display: none !important; }
+body:not(.temp-collection) .colorbar.is-fixed {
+  display: none !important;
+}
 
 /* Page 5: every Help panel is already in the document; switching does no IO. */
-.help-panel[hidden] { display: none !important; }
-.js-help-shell .content-pageDetail { transition: none; }
-.menuList-support a:focus-visible { outline: 2px solid #c96c96; outline-offset: 2px; }
-.local-feedback-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10000; max-width: calc(100% - 32px); padding: 12px 20px; background: #fff5f8; color: #402531; border: 1px solid #e9b8ca; border-radius: 8px; box-shadow: 0 4px 18px #0001; }
-.coming-soon-page { min-height: 66vh; display: grid; place-content: center; text-align: center; padding: 60px 20px; }
-.coming-soon-page h1 { font-size: clamp(42px, 7vw, 90px); font-weight: 400; }
-@media (prefers-reduced-motion: reduce) { .product-loop .product-loop--wrap .product-btn--plus { animation: none !important; transition: none; } }
+.help-panel[hidden] {
+  display: none !important;
+}
+
+.js-help-shell .content-pageDetail {
+  transition: none;
+}
+
+.menuList-support a:focus-visible {
+  outline: 2px solid #c96c96;
+  outline-offset: 2px;
+}
+
+.local-feedback-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  background: #fff5f8;
+  color: #402531;
+  border: 1px solid #e9b8ca;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px #0001;
+}
+
+.coming-soon-page {
+  min-height: 66vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.coming-soon-page h1 {
+  font-size: clamp(42px, 7vw, 90px);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-loop .product-loop--wrap .product-btn--plus {
+    animation: none !important;
+    transition: none;
+  }
+}
 
 /* Supplied autumn campaign photographs. */
-#homepage-slider img[data-campaign-image] { object-fit: cover; object-position: 50% 45%; }
-#homepage-slider img[data-campaign-image="park"] { object-position: 50% 65%; }
-#homepage-slider img[data-campaign-image="bookshop"] { object-position: 62% 50%; }
-#homepage-slider .caption-title, #homepage-slider .caption-desc { text-shadow: 0 2px 16px #0008; }
-.section-newarrival .s-media img[src*="/autumn/wardrobe.jpg"] { object-position: 47% 50%; }
-.section-lookbook img[src*="/autumn/bookshop.jpg"] { object-position: 65% center; }
-.section-lookbook img[src*="/autumn/park.jpg"] { object-position: 48% 70%; }
-.layout-aboutus img[src*="/autumn/bookshop.jpg"] { object-position: 62% center; }
+#homepage-slider img[data-campaign-image] {
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+#homepage-slider img[data-campaign-image="park"] {
+  object-position: 50% 65%;
+}
+
+#homepage-slider img[data-campaign-image="bookshop"] {
+  object-position: 62% 50%;
+}
+
+#homepage-slider .caption-title,
+#homepage-slider .caption-desc {
+  text-shadow: 0 2px 16px #0008;
+}
+
+.section-newarrival .s-media img[src*="/autumn/wardrobe.jpg"] {
+  object-position: 47% 50%;
+}
+
+.section-lookbook img[src*="/autumn/bookshop.jpg"] {
+  object-position: 65% center;
+}
+
+.section-lookbook img[src*="/autumn/park.jpg"] {
+  object-position: 48% 70%;
+}
+
+.layout-aboutus img[src*="/autumn/bookshop.jpg"] {
+  object-position: 62% center;
+}
+
 /* Preserve the source lace divider's natural, shallow proportions. */
-.section-bannergif > a { display: block; }
-.section-bannergif > a > img { display: block; width: 100%; height: auto; }
-.section-lookbook .lookbook-card:focus-visible { outline: 2px solid #35252e; outline-offset: 5px; }
-.section-lookbook .lookbook-card:focus-visible .lookbook-card--btn { transform: translate(-50%, 0); }
+.section-bannergif>a {
+  display: block;
+}
+
+.section-bannergif>a>img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section-lookbook .lookbook-card:focus-visible {
+  outline: 2px solid #35252e;
+  outline-offset: 5px;
+}
+
+.section-lookbook .lookbook-card:focus-visible .lookbook-card--btn {
+  transform: translate(-50%, 0);
+}
+
 @media (max-width: 991px) {
-  #homepage-slider img[data-campaign-image="leaves"] { object-position: 48% 45%; }
-  #homepage-slider img[data-campaign-image="park"] { object-position: 48% 65%; }
-  #homepage-slider img[data-campaign-image="bookshop"] { object-position: 65% 50%; }
+  #homepage-slider img[data-campaign-image="leaves"] {
+    object-position: 48% 45%;
+  }
+
+  #homepage-slider img[data-campaign-image="park"] {
+    object-position: 48% 65%;
+  }
+
+  #homepage-slider img[data-campaign-image="bookshop"] {
+    object-position: 65% 50%;
+  }
 }
 
 /* Maple sprites: evenly staggered falls, individual sway and occasional gusts. */
@@ -70,6 +272,7 @@ body:not(.temp-collection) .colorbar.is-fixed { display: none !important; }
   pointer-events: none;
   user-select: none;
 }
+
 #leaves .autumn-leaf {
   position: absolute;
   top: -52px;
@@ -79,20 +282,29 @@ body:not(.temp-collection) .colorbar.is-fixed { display: none !important; }
   opacity: 0;
   animation: autumn-maple-fall var(--leaf-cycle) var(--leaf-phase) linear infinite;
 }
+
 #leaves .autumn-leaf__wind,
 #leaves .autumn-leaf__sprite {
   display: block;
   width: 100%;
   height: 100%;
 }
+
 #leaves .autumn-leaf__sprite {
   object-fit: contain;
   transform-origin: 50% 65%;
   filter: saturate(1.55) hue-rotate(-14deg) brightness(1.12);
   animation: autumn-maple-sway var(--sway-duration) var(--sway-phase) ease-in-out infinite alternate;
 }
-#leaves .autumn-leaf:nth-child(3n) .autumn-leaf__sprite { filter: brightness(.83) saturate(.8); }
-#leaves .autumn-leaf:nth-child(3n + 1) .autumn-leaf__sprite { filter: saturate(1.35) hue-rotate(-6deg) brightness(1.03); }
+
+#leaves .autumn-leaf:nth-child(3n) .autumn-leaf__sprite {
+  filter: brightness(.83) saturate(.8);
+}
+
+#leaves .autumn-leaf:nth-child(3n + 1) .autumn-leaf__sprite {
+  filter: saturate(1.35) hue-rotate(-6deg) brightness(1.03);
+}
+
 #leaves .autumn-leaf.is-caught .autumn-leaf__wind {
   offset-path: var(--gust-path);
   offset-anchor: 0 0;
@@ -100,30 +312,220 @@ body:not(.temp-collection) .colorbar.is-fixed { display: none !important; }
   offset-rotate: 0deg;
   animation: autumn-maple-gust var(--gust-duration) var(--gust-delay) cubic-bezier(.33, 0, .32, 1) both;
 }
-#leaves.is-paused * { animation-play-state: paused; }
+
+#leaves.is-paused * {
+  animation-play-state: paused;
+}
+
 @keyframes autumn-maple-fall {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  3% { transform: translate3d(0, 54px, 0); opacity: var(--leaf-opacity); }
-  10% { transform: translate3d(4px, 58px, 0); }
-  15% { transform: translate3d(0, 86px, 0); }
-  92% { opacity: var(--leaf-opacity); }
-  100% { transform: translate3d(var(--leaf-drift), calc(100vh + 104px), 0); opacity: 0; }
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  3% {
+    transform: translate3d(0, 54px, 0);
+    opacity: var(--leaf-opacity);
+  }
+
+  10% {
+    transform: translate3d(4px, 58px, 0);
+  }
+
+  15% {
+    transform: translate3d(0, 86px, 0);
+  }
+
+  92% {
+    opacity: var(--leaf-opacity);
+  }
+
+  100% {
+    transform: translate3d(var(--leaf-drift), calc(100vh + 104px), 0);
+    opacity: 0;
+  }
 }
+
 @keyframes autumn-maple-sway {
-  from { transform: perspective(300px) translate3d(-10px, 0, 0) rotate(calc(var(--leaf-tilt) - 18deg)) rotateY(-28deg); }
-  to { transform: perspective(300px) translate3d(12px, -5px, 0) rotate(calc(var(--leaf-tilt) + 20deg)) rotateY(38deg); }
+  from {
+    transform: perspective(300px) translate3d(-10px, 0, 0) rotate(calc(var(--leaf-tilt) - 18deg)) rotateY(-28deg);
+  }
+
+  to {
+    transform: perspective(300px) translate3d(12px, -5px, 0) rotate(calc(var(--leaf-tilt) + 20deg)) rotateY(38deg);
+  }
 }
+
 @keyframes autumn-maple-gust {
-  from { offset-distance: 0%; transform: rotate(0deg); }
-  to { offset-distance: 100%; transform: rotate(var(--gust-spin)); }
+  from {
+    offset-distance: 0%;
+    transform: rotate(0deg);
+  }
+
+  to {
+    offset-distance: 100%;
+    transform: rotate(var(--gust-spin));
+  }
 }
+
 @media (max-width: 767px) {
-  #leaves .autumn-leaf { width: calc(var(--leaf-size) * .8); height: calc(var(--leaf-size) * .8); }
-  #leaves .autumn-leaf:nth-child(even) { display: none; }
+  #leaves .autumn-leaf {
+    width: calc(var(--leaf-size) * .8);
+    height: calc(var(--leaf-size) * .8);
+  }
+
+  #leaves .autumn-leaf:nth-child(even) {
+    display: none;
+  }
+
   #leaves .autumn-leaf:nth-child(even),
-  #leaves .autumn-leaf:nth-child(even) * { animation: none; }
+  #leaves .autumn-leaf:nth-child(even) * {
+    animation: none;
+  }
 }
-@media (prefers-reduced-motion: reduce), print {
-  #leaves { display: none; }
-  #leaves * { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce),
+print {
+  #leaves {
+    display: none;
+  }
+
+  #leaves * {
+    animation: none !important;
+  }
+}
+
+
+/* Đảm bảo nút dấu cộng luôn hiển thị hình ảnh / icon dấu cộng */
+.product-btn--plus img {
+  display: block !important;
+}
+
+.product-btn--plus::after {
+  display: none !important;
+}
+
+
+/* ĐỒNG BỘ KHUNG CHỌN MÀU NÂU Ở TẤT CẢ VỊ TRÍ */
+.product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item.selected,
+.product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item:hover,
+.product-loop--swatch .swatch-item.selected,
+.product-loop--swatch .swatch-item:hover,
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item.selected,
+.section-newarrival .product-loop .product-loop--wrap .product-loop--body .product-loop--swatch .swatch-item:hover,
+.qv-variant-values .qv-swatch-element label.sd,
+.qv-variant-values .qv-swatch-element:hover label:not(.soldout),
+.select-swap .swatch-element label.sd,
+.select-swap .swatch-element:hover label:not(.soldout),
+.select-swap--color .swatch-element label.sd,
+.select-swap--color .swatch-element:hover label:not(.soldout),
+.filter-color .checkbox-list li input:checked + label {
+  border: 1px solid #3b190c !important;
+  border-color: #3b190c !important;
+}
+
+.product-loop--swatch button.swatch-item:focus-visible {
+  outline-color: #3b190c !important;
+}
+
+
+/* ===================================================
+   1. ĐỒNG BỘ MÀU NỀN KEM TOÀN TRANG (#faf5f1)
+   =================================================== */
+body,
+html,
+.mainBody-theme,
+.mainBody-theme-container,
+.main-body,
+.main-header,
+.main-header--inner,
+.main-header--inner.hSticky.hSticky-nav,
+.section-mainslider,
+.section-collection,
+.section-newarrival,
+.section-slogan,
+.section-lookbook,
+.banner-thanks--bar,
+.banner-thanks--media,
+.footer,
+#footer,
+.site-footer,
+.main-footer,
+.main-footer--grid {
+  background-color: #faf5f1 !important;
+}
+
+/* ===================================================
+   2. GIỮ KHUNG TRẮNG CHỖ "BRING ME HOME" VÀ TRÁI TIM ĐỎ
+   =================================================== */
+.section-lookbook .lookbook-card--btn,
+.lookbook-card--btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border-radius: 4px !important;
+  padding: 8px 16px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+.lookbook-card--heart,
+.lookbook-card--btn svg {
+  display: inline-block !important;
+  width: 14px !important;
+  height: 13px !important;
+  fill: #e31c23 !important;
+  color: #e31c23 !important;
+  flex-shrink: 0 !important;
+  vertical-align: middle !important;
+}
+
+.lookbook-card--btn-text {
+  display: inline-block !important;
+  color: #3b190c !important;
+  font-weight: 600 !important;
+}
+
+/* ===================================================
+   3. KHUNG CHỌN MÀU NÂU (#3b190c) Ở TẤT CẢ VỊ TRÍ
+   =================================================== */
+.swatch-item.selected,
+.swatch-item:hover,
+.swatch-item:focus,
+[data-colour-palette] button.selected,
+[data-colour-palette] button:hover,
+[data-colour-palette] button:focus,
+.product-loop--swatch .swatch-item.selected,
+.product-loop--swatch .swatch-item:hover,
+.product-loop--swatch button.selected {
+  border: 1.5px solid #3b190c !important;
+  border-color: #3b190c !important;
+  box-shadow: 0 0 0 1px #3b190c !important;
+}
+
+/* ===================================================
+   4. BỘ LỌC MÀU (FILTER BY COLOR) TRÊN PREVIEW
+   =================================================== */
+.colorbar.is-open .colorbar--panel,
+.colorbar--panel.is-open {
+  max-height: 80px !important;
+  margin-top: 14px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.colorbar--btn {
+  border: 1px solid #3b190c !important;
+  color: #3b190c !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  cursor: pointer !important;
+}
+
+.colorbar--btn:hover,
+.colorbar--btn[aria-expanded="true"] {
+  background: #3b190c !important;
+  color: #ffffff !important;
 }

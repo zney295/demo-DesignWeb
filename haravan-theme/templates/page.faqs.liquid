@@ -38,7 +38,11 @@
     					<div class="item-faq" data-help-handle="{{ pageset }}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
     						<div class="header-faq" itemprop="name">{{ settings[title] }}</div>
     						<div class="content-faq" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-    							<div itemprop="text">{{ pages[pageset].content }}</div>
+								<div itemprop="text">
+                          {%- assign help_content_handle = pageset -%}
+                          {%- assign help_content = pages[pageset].content -%}
+                          {%- include 'store-help-content' -%}
+                        </div>
     						</div>
     					</div>
     					{%- endif -%}

@@ -5,6 +5,26 @@
 <!--[if gt IE 8]><!-->
 <html lang="vi">
 	<!--<![endif]-->
+	{%- assign help_page_handle = '' -%}
+	{%- assign coming_soon_page = false -%}
+	{%- if template contains 'page' -%}
+		{%- case page.handle -%}
+			{%- when 'faqs', 'orders', 'shipping', 'payment', 'returns-exchanges' -%}
+				{%- assign help_page_handle = page.handle -%}
+			{%- when 'dieu-khoan-dich-vu', 'terms', 'chinh-sach-bao-mat' -%}
+				{%- assign help_page_handle = 'terms' -%}
+			{%- when 'chinh-sach-doi-tra' -%}
+				{%- assign help_page_handle = 'returns-exchanges' -%}
+			{%- when 'coming-soon', 'garment-care', 'laundry', 'sustainable' -%}
+				{%- assign coming_soon_page = true -%}
+				{%- assign page_title = 'Coming soon' -%}
+		{%- endcase -%}
+		{%- if help_page_handle != blank -%}
+			{%- assign store_page_handle = help_page_handle -%}
+			{%- capture breadcrumb_page_title -%}{%- include 'store-page-label' -%}{%- endcapture -%}
+			{%- assign page_title = breadcrumb_page_title -%}
+		{%- endif -%}
+	{%- endif -%}
 	<head>
 		{%- include 'meta-head' -%}
 		{%- include 'dns-head' -%}
@@ -22,36 +42,48 @@
 			
 		{%- include 'schema' -%}
 	</head>
-	{%- assign show_bow_banner = false -%}
 	{%- assign bt_variant = '' -%}
-	{%- if template == 'index' and settings.home_bannerfull_show -%}
-		{%- assign show_bow_banner = true -%}
-		{%- if settings.home_bannerfull_logo != blank -%}
-			{%- assign bt_logo = settings.home_bannerfull_logo -%}
-		{%- else -%}
-			{%- assign bt_logo = settings.product_bannerfull_logo -%}
-		{%- endif -%}
-		{%- assign bt_text = settings.home_bannerfull_img -%}
-		{%- assign bt_text_mb = settings.home_bannerfull_img_mb -%}
+	{%- assign bt_show_image = false -%}
+	{%- if settings.home_bannerfull_show -%}
+		{%- assign bt_show_image = true -%}
+		{%- assign bt_logo = settings.home_bannerfull_logo | default: settings.product_bannerfull_logo -%}
+		{%- assign bt_text = settings.home_bannerfull_img | default: settings.home_bannerfull_img_mb -%}
+		{%- assign bt_text_mb = settings.home_bannerfull_img_mb | default: bt_text -%}
 	{%- elsif template contains 'product' and settings.product_bannerfull_show -%}
-		{%- assign show_bow_banner = true -%}
+		{%- assign bt_show_image = true -%}
 		{%- assign bt_logo = settings.product_bannerfull_logo -%}
 		{%- assign bt_text = settings.product_bannerfull_text -%}
 		{%- assign bt_text_mb = settings.product_bannerfull_text_mb -%}
 	{%- elsif template contains 'collection' and settings.collection_bannerfull_show -%}
-		{%- assign show_bow_banner = true -%}
+		{%- assign bt_show_image = true -%}
 		{%- assign bt_logo = settings.collection_bannerfull_logo -%}
 		{%- assign bt_text = settings.collection_bannerfull_text -%}
 		{%- assign bt_text_mb = settings.collection_bannerfull_text_mb -%}
-	{%- elsif template contains 'about-us' and settings.pageabout_s_intro3_show -%}
-		{%- assign show_bow_banner = true -%}
-		{%- assign bt_variant = 'letter' -%}
-		{%- assign bt_logo = settings.product_bannerfull_logo -%}
 	{%- endif -%}
+	{%- if template contains 'about-us' -%}
+		{%- assign bt_show_image = false -%}
+		{%- if settings.pageabout_s_intro3_show -%}
+			{%- assign bt_variant = 'letter' -%}
+			{%- assign bt_logo = bt_logo | default: settings.product_bannerfull_logo -%}
+		{%- endif -%}
+	{%- endif -%}
+	{%- assign show_bow_banner = false -%}
+	{%- if bt_show_image or bt_variant == 'letter' -%}
+		{%- assign show_bow_banner = true -%}
+	{%- endif -%}
+	{%- if help_page_handle != blank or coming_soon_page -%}{%- assign show_bow_banner = false -%}{%- endif -%}
 	<body class="mainBody-theme temp-{{template | handle}}"{% if show_bow_banner %} data-bow-variant="header"{% endif %} itemscope itemtype="http://schema.org/Website">
 		<div class="mainBody-theme-container">
 			{%-include 'header'-%}
-			<main class="main-body">{{ content_for_layout }}</main>
+			<main class="main-body">
+				{%- if help_page_handle != blank -%}
+					{%- include 'store-help-page' -%}
+				{%- elsif coming_soon_page -%}
+					{%- include 'store-coming-soon' -%}
+				{%- else -%}
+					{{ content_for_layout }}
+				{%- endif -%}
+			</main>
 			{%- if show_bow_banner -%}
 				{%- include 'banner-thanks' -%}
 			{%- else -%}

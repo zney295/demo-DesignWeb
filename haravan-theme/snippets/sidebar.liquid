@@ -3,7 +3,7 @@
 		<div class="sidebar-nav">
 			<div class="sidebar-head">
         <h4>Giỏ hàng của bạn</h4>
-				<button class="close-sidebar" data-id="sidebar-cart"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 11 11" fill="none"><path d="M10.5 0.5L0.5 10.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.5 0.5L10.5 10.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+				<button type="button" class="close-sidebar" data-id="sidebar-cart" aria-label="Đóng giỏ hàng"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></button>
 			</div>
 			<div class="sidebar-body">
 				<div class="list-sidebar-cart ajaxSidebarcart"></div>
@@ -100,11 +100,17 @@
 				<li><a class="sidebar-menu--row" href="/pages/danh-sach-yeu-thich">Favourites</a></li>
 				{%- if settings.header_sidebar_menu2 != blank -%}
 				{%- for link in linklists[settings.header_sidebar_menu2].links -%}
+				{%- assign store_page_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last -%}
+				{%- if link.handle == 'help' -%}{%- assign store_page_handle = 'help' -%}{%- endif -%}
+				{%- capture sidebar_label -%}{%- include 'store-page-label' -%}{%- endcapture -%}
+				{%- assign sidebar_label = sidebar_label | default: link.title -%}
+				{%- assign sidebar_link_url = link.url -%}
+				{%- if store_page_handle == 'garment-care' -%}{%- assign sidebar_link_url = '/pages/coming-soon' -%}{%- endif -%}
 				{%- if linklists[link.handle].links == empty -%}
-				<li class="{% if link.active %}active{% endif %}"><a class="sidebar-menu--row" href="{{link.url}}" title="{{link.title}}">{{link.title}}</a></li>
+				<li class="{% if link.active %}active{% endif %}"><a class="sidebar-menu--row" href="{{ sidebar_link_url | escape }}" title="{{ sidebar_label | escape }}">{{ sidebar_label | escape }}</a></li>
 				{%- else -%}
 				<li class="has-sub {% if link.active %}active{% endif %}">
-					<div class="sidebar-menu--row"><a href="{{link.url}}" title="{{link.title}}">{{link.title}}</a><button type="button" class="sidebar-menu--toggle js-sidebar-menu-toggle" aria-label="Toggle {{link.title}}">{%- assign icon = 'plus' -%}{%- include 'icon-mc' -%}{%- assign icon = 'minus' -%}{%- include 'icon-mc' -%}</button></div>
+					<div class="sidebar-menu--row"><a href="{{ sidebar_link_url | escape }}" title="{{ sidebar_label | escape }}">{{ sidebar_label | escape }}</a><button type="button" class="sidebar-menu--toggle js-sidebar-menu-toggle" aria-label="Mở hoặc đóng {{ sidebar_label | escape }}">{%- assign icon = 'plus' -%}{%- include 'icon-mc' -%}{%- assign icon = 'minus' -%}{%- include 'icon-mc' -%}</button></div>
 					<ul class="sidebar-menu--child">
 						{%- for link2 in linklists[link.handle].links -%}
 						<li><a class="sidebar-menu--row" href="{{link2.url}}" title="{{link2.title}}">{{link2.title}}</a></li>

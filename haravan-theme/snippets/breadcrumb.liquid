@@ -6,7 +6,7 @@
 		</li>
 		{% if template contains 'page' %}
 		<li class="active" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
-			<span itemprop="item" content="{{shop.url}}{{page.url}}"><strong itemprop="name">{{page.title}}</strong></span>
+			<span itemprop="item" content="{{shop.url}}{{page.url}}"><strong itemprop="name">{% if breadcrumb_page_title != blank %}{{ breadcrumb_page_title | escape }}{% else %}{{page.title}}{% endif %}</strong></span>
 			<meta itemprop="position" content="2" />
 		</li>
 		{% elseif template contains 'search' %}

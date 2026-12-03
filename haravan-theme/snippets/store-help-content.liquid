@@ -1,0 +1,43 @@
+{%- assign policy_copy_topic = '' -%}
+{%- case help_content_handle -%}
+  {%- when 'shipping' -%}
+    {%- assign policy_copy_topic = 'chinh-sach-giao-hang' -%}
+  {%- when 'payment' -%}
+    {%- assign policy_copy_topic = 'chinh-sach-thanh-toan' -%}
+  {%- when 'returns-exchanges' -%}
+    {%- assign policy_copy_topic = 'chinh-sach-doi-tra' -%}
+{%- endcase -%}
+{%- if policy_copy_topic != blank -%}
+  <div class="policy-copy">
+    {%- include 'store-policy-copy' -%}
+  </div>
+{%- elsif help_content_handle == 'faqs' -%}
+  <p><strong>Khi nào tôi nhận được đơn hàng?</strong></p>
+  <p>Thời gian giao hàng tại Thành phố Hồ Chí Minh dự kiến từ 1 đến 2 ngày sau khi đặt hàng. Các khu vực khác dự kiến từ 3 đến 4 ngày. Thời gian này không tính Chủ nhật và ngày lễ. Xem <a class="a-link" href="/pages/shipping" data-help-link>chính sách giao hàng</a>.</p>
+  <p><strong>Tôi theo dõi đơn hàng bằng cách nào?</strong></p>
+  <p>Nếu đã có tài khoản, bạn có thể đăng nhập để xem trạng thái đơn hàng. Khi đơn được gửi đi, bạn sẽ nhận được email có liên kết theo dõi.</p>
+  <p><strong>Tôi có thể thanh toán bằng cách nào?</strong></p>
+  <p>Bạn có thể thanh toán tiền mặt khi nhận hàng hoặc chuyển khoản ngân hàng. Xem <a class="a-link" href="/pages/payment" data-help-link>chính sách thanh toán</a>.</p>
+  <p><strong>Sản phẩm tôi thích có được bổ sung lại không?</strong></p>
+  <p>Chúng tôi chưa thể báo trước sản phẩm nào sẽ có lại trên website hoặc tại cửa hàng. Bạn có thể theo dõi các sản phẩm mới được cập nhật thường xuyên.</p>
+  <p><strong>Tôi có thể nhận nhãn dán ở đâu?</strong></p>
+  <p>Khi có sẵn, nhãn dán được gửi kèm đơn hàng trực tuyến. Bạn cũng có thể hỏi tại cửa hàng.</p>
+  <p><strong>Tôi có thể hỏi thêm về kích cỡ, chất liệu hoặc kiểu dáng không?</strong></p>
+  <p>Hãy liên hệ với chúng tôi để được tư vấn thêm về sản phẩm và cách phối đồ.</p>
+  <p><strong>Tôi nên làm gì khi đơn hàng gặp vấn đề?</strong></p>
+  <p>Bạn có thể gửi yêu cầu đổi trả trong vòng 03 ngày kể từ ngày nhận hàng. Xem <a class="a-link" href="/pages/returns-exchanges" data-help-link>chính sách đổi trả &amp; hoàn tiền</a>.</p>
+{%- elsif help_content_handle == 'orders' -%}
+  <p><strong>Tôi đặt hàng bằng cách nào?</strong></p>
+  <p>Chọn sản phẩm và phân loại bạn muốn mua, sau đó thêm vào giỏ hàng. Vào giỏ hàng, chọn thanh toán, điền thông tin giao hàng và xác nhận đơn.</p>
+  <p><strong>Tôi có thể thay đổi hoặc huỷ đơn sau khi đặt không?</strong></p>
+  <p>Hãy liên hệ với chúng tôi sớm nhất có thể nếu bạn muốn thay đổi hoặc huỷ đơn. Đơn hàng đã được xử lý hoặc gửi đi có thể không còn thay đổi được.</p>
+  <p><strong>Làm sao để biết đơn hàng đã được xác nhận?</strong></p>
+  <p>Khi đặt hàng thành công, bạn sẽ nhận được email xác nhận có thông tin đơn hàng. Nếu chưa thấy, hãy kiểm tra thư mục thư rác.</p>
+{%- elsif help_content_handle == 'shipping-return' -%}
+  <ul>
+    <li><a href="/pages/shipping" data-help-link>Chính sách giao hàng</a></li>
+    <li><a href="/pages/returns-exchanges" data-help-link>Chính sách đổi trả &amp; hoàn tiền</a></li>
+  </ul>
+{%- else -%}
+  {{ help_content }}
+{%- endif -%}

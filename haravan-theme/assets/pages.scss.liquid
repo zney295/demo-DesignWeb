@@ -81,6 +81,41 @@
 		.menuList-links li a {font-size: 16px;}
 	}
 }
+.store-help-page {
+  .policy-copy {max-width: 84ch; font-size: 16px; line-height: 1.6;}
+  .content-pageDetail {scroll-margin-top: calc(var(--height-header, 86px) + 16px);}
+  .menuList-support .icon::before {
+    content: "";
+    border-block: 5px solid transparent;
+    border-left: 6px solid var(--skin-layout-text-color);
+  }
+  a:focus-visible {outline: 2px solid currentColor; outline-offset: 3px;}
+  .help-policy-title, .help-term h2 {font-family: var(--skin-layout-heading-font); font-size: clamp(24px, 2vw, 30px); font-weight: 500;}
+}
+.store-help-page .help-terms-nav {
+  list-style: none;
+  margin: 8px 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  a {padding: 8px 12px; font-size: 15px;}
+  a[aria-current] {font-weight: 600; text-decoration: underline; text-underline-offset: 0.17em;}
+}
+.help-term {
+  scroll-margin-top: calc(var(--height-header, 86px) + 16px);
+  &[hidden] {display: none;}
+  &:not([hidden]) + &:not([hidden]) {margin-top: 32px; padding-top: 24px; border-top: 1px solid #c9bcb2;}
+}
+.policy-copy {
+  overflow-wrap: anywhere;
+  h3 {margin: 24px 0 8px; font-size: 1.15em;}
+  h4 {margin: 16px 0 8px; font-size: 1em;}
+  p, ul {margin: 0 0 12px;}
+  ul {list-style: disc; padding-left: 1.25em;}
+  li + li {margin-top: 4px;}
+}
+.policy-copy a {color: inherit; text-decoration: underline; text-underline-offset: 0.17em;}
+
 .layout-pageDetail {
   padding-bottom: 40px;
   .heading-pageDetail {
